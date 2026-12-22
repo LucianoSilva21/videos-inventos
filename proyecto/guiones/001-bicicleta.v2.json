@@ -1,8 +1,57 @@
-{"tema":"La bicicleta","scenes":[
- {"text":"La primera bicicleta no tenía pedales.","art":"draisine","speed":0.98,"pause":0.45,"emph":["pedales"]},
- {"text":"Y ni siquiera se llamaba bicicleta.","art":"draisine","speed":1.0,"pause":0.5},
- {"text":"En 1817, un alemán, Karl von Drais, construyó una máquina casi toda de madera.","say":"En mil ochocientos diecisiete, un alemán, Karl von Drais, construyó una máquina casi toda de madera.","art":"draisine","tag":"1817","speed":1.03,"pause":0.35,"emph":["madera."]},
- {"text":"¿Cómo avanzaba? Empujando el suelo con los pies.","art":"draisine","speed":1.04,"pause":0.5,"emph":["pies."]},
- {"text":"Los pedales llegaron décadas después, sobre la rueda delantera.","art":"velocipede","speed":1.03,"pause":0.45,"emph":["pedales"]},
- {"text":"¿Te animarías a andar sin pedales?","art":"both","speed":0.97,"pause":0.1}
-]}
+{
+ "tema": "La bicicleta",
+ "scenes": [
+  {
+   "text": "La primera bicicleta no tenía pedales.",
+   "art": "draisine",
+   "speed": 0.98,
+   "pause": 0.45,
+   "emph": [
+    "pedales"
+   ],
+   "slam": "SIN\nPEDALES"
+  },
+  {
+   "text": "Y ni siquiera se llamaba bicicleta.",
+   "art": "draisine",
+   "speed": 1.0,
+   "pause": 0.5
+  },
+  {
+   "text": "En 1817, un alemán, Karl von Drais, construyó una máquina casi toda de madera.",
+   "say": "En mil ochocientos diecisiete, un alemán, Karl von Drais, construyó una máquina casi toda de madera.",
+   "art": "draisine",
+   "tag": "1817",
+   "speed": 1.03,
+   "pause": 0.35,
+   "emph": [
+    "madera."
+   ]
+  },
+  {
+   "text": "¿Cómo avanzaba? Empujando el suelo con los pies.",
+   "art": "draisine",
+   "speed": 1.04,
+   "pause": 0.5,
+   "emph": [
+    "pies."
+   ],
+   "slam": "¿CÓMO?"
+  },
+  {
+   "text": "Los pedales llegaron décadas después, sobre la rueda delantera.",
+   "art": "velocipede",
+   "speed": 1.03,
+   "pause": 0.45,
+   "emph": [
+    "pedales"
+   ]
+  },
+  {
+   "text": "¿Te animarías a andar sin pedales?",
+   "art": "both",
+   "speed": 0.97,
+   "pause": 0.1
+  }
+ ]
+}

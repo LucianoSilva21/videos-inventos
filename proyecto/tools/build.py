@@ -76,7 +76,7 @@ def main(path):
                               "emph": w.lower().strip(".,?!¿¡") in emph})
         voice.append(s); voice.append(np.zeros(int(pause * SR), dtype=np.float32))
         cur = start + dur + pause
-        scenes.append({"start": round(start - 0.0, 3), "end": round(cur, 3), "art": sc["art"], "tag": sc.get("tag", "")})
+        scenes.append({"start": round(start - 0.0, 3), "end": round(cur, 3), "art": sc["art"], "tag": sc.get("tag", ""), "slam": sc.get("slam", "")})
     scenes[0]["start"] = 0.0
     total = round(cur + 1.5, 3)
     v = np.concatenate(voice); v = np.concatenate([v, np.zeros(int(1.5 * SR), dtype=np.float32)])
