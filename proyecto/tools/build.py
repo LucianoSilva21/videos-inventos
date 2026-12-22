@@ -59,11 +59,14 @@ def main(path):
     name = os.path.splitext(os.path.basename(path))[0]
     root = os.path.dirname(os.path.dirname(os.path.abspath(path)))
     k = Kokoro(*ensure_model()); rng = np.random.default_rng(7)
+    # estilo CONSTANTE: evita que el timbre cambie segun el largo de cada frase
+    _rows = k.voices[VOICE][:, 0, :]
+    VSTYLE = np.tile(_rows[50:130].mean(0, keepdims=True)[None], (510, 1, 1)).astype(np.float32)
     voice, scenes, words_out = [], [], []
     cur = 0.25; voice.append(np.zeros(int(cur * SR), dtype=np.float32))
     for sc in g["scenes"]:
         say = sc.get("say", sc["text"])
-        s, _ = k.create(say, voice=VOICE, speed=sc.get("speed", 1.0), lang="es")
+        s, _ = k.create(say, voice=VSTYLE, speed=1.0, lang="es")
         s = trim(s.astype(np.float32)); dur = len(s) / SR; pause = sc.get("pause", 0.4)
         start = cur
         ws = sc["text"].split(); wt = weights(ws); bounds = np.concatenate([[0], np.cumsum(wt) / wt.sum()]) * dur
