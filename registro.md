@@ -8,6 +8,7 @@ TIKTOK: no automatizable (TikTok rechaza el enlace de GitHub). Publicar a mano e
 
 ## Videos
 - 001 | La bicicleta (v2 con voz, animaciones y jinete) | "La primera bicicleta no tenía pedales" | 2026-12-22 | publico (YouTube, Instagram) | YouTube 21otP6fk4Y0 | https://www.youtube.com/watch?v=21otP6fk4Y0 | Instagram media 17908521480609307 | gancho: afirmación sorprendente + slam | 23 s
+- 002 | La rueda | "La rueda quizás no nació para viajar 🏺 #Shorts" | 2026-12-22 | publico (solo Instagram) | YouTube: NO SUBIDO, límite de Windsor de 1 subida por día en el plan gratuito (ya se usó con el 001); reintentar o subir a mano | Instagram media 18082983701443854 (is_ai_generated true) | gancho: pregunta/afirmación hipotética + slam "¿PARA VIAJAR?" | 29 s | enlace raw para TikTok/YouTube a mano: https://raw.githubusercontent.com/LucianoSilva21/videos-inventos/main/videos/002-rueda.mp4
 - (retirado) piloto viejo mudo: YouTube cqn60e7_JKw pasado a privado; Reel viejo de Instagram 18121431478830619 sigue publicado, Luciano lo borra a mano desde la app.
 
 ## Aprendizajes
