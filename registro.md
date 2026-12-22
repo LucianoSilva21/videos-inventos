@@ -11,3 +11,9 @@ TIKTOK: no automatizable (TikTok rechaza el enlace de GitHub). Publicar a mano e
 
 ## Aprendizajes
 (vacío hasta tener al menos 10 videos publicados)
+
+## Notas de Luciano (instrucciones del dueño, tienen prioridad)
+- Voz de hombre, cálida y agradable, menos grave, que no se note que es un robot.
+- Sin estática ni ruido sintético en la voz. Sin música ni efectos sintéticos.
+- Más dinamismo y retención: gancho fuerte, frases cortas, cortes cada 2-4 segundos.
+- Todos los videos con el formato nuevo (v2). El piloto 001 viejo sigue público hasta que Luciano decida reemplazarlo.
