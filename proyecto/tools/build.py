@@ -80,9 +80,10 @@ def main(path):
     tmp = os.path.join(root, "out"); os.makedirs(tmp, exist_ok=True)
     sf.write(f"{tmp}/{name}-voz.wav", v, SR)
     # voz: calida (graves +, agudos suaves), comprimida, sala muy leve
-    chain = ("deesser=i=0.6:m=0.5:f=0.5,deesser=i=0.4:m=0.4:f=0.65,highpass=f=85,equalizer=f=160:t=q:w=1:g=-1.5,"
-             "equalizer=f=2800:t=q:w=1.2:g=1.5,lowpass=f=8200,lowpass=f=8200,lowpass=f=8200,"
-             "agate=threshold=0.012:ratio=4:attack=4:release=70:range=0.1:detection=rms,"
+    # prioridad: cero estatica. Se acepta una voz algo mas plana: corte de agudos fuerte, de-esser doble y compuerta.
+    chain = ("deesser=i=0.8:m=0.7:f=0.45,deesser=i=0.6:m=0.5:f=0.6,highpass=f=85,equalizer=f=160:t=q:w=1:g=-1,"
+             "lowpass=f=5400,lowpass=f=5400,lowpass=f=5400,lowpass=f=5400,"
+             "agate=threshold=0.014:ratio=5:attack=3:release=60:range=0.06:detection=rms,"
              "acompressor=threshold=-21dB:ratio=2.2:attack=10:release=150:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7,aresample=44100")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"{tmp}/{name}-voz.wav", "-af", chain, f"{tmp}/{name}-voz2.wav"], check=True)
     os.makedirs(os.path.join(root, "public", "audio"), exist_ok=True)
