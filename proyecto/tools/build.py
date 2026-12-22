@@ -8,7 +8,7 @@ import numpy as np, soundfile as sf
 SR = 24000
 MODEL_DIR = os.path.expanduser("~/kokoro")
 BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
-VOICE = "em_alex"
+VOICE = "ef_dora"
 
 def ensure_model():
     os.makedirs(MODEL_DIR, exist_ok=True)
@@ -66,7 +66,7 @@ def main(path):
     cur = 0.25; voice.append(np.zeros(int(cur * SR), dtype=np.float32))
     for sc in g["scenes"]:
         say = sc.get("say", sc["text"])
-        s, _ = k.create(say, voice=VSTYLE, speed=1.0, lang="es")
+        s, _ = k.create(say, voice=VSTYLE, speed=0.96, lang="es")
         s = trim(s.astype(np.float32)); dur = len(s) / SR; pause = sc.get("pause", 0.4)
         start = cur
         ws = sc["text"].split(); wt = weights(ws); bounds = np.concatenate([[0], np.cumsum(wt) / wt.sum()]) * dur
@@ -84,10 +84,8 @@ def main(path):
     sf.write(f"{tmp}/{name}-voz.wav", v, SR)
     # voz: calida (graves +, agudos suaves), comprimida, sala muy leve
     # prioridad: cero estatica. Se acepta una voz algo mas plana: corte de agudos fuerte, de-esser doble y compuerta.
-    chain = ("deesser=i=0.8:m=0.7:f=0.45,deesser=i=0.6:m=0.5:f=0.6,highpass=f=85,equalizer=f=160:t=q:w=1:g=-1,"
-             "lowpass=f=5400,lowpass=f=5400,lowpass=f=5400,lowpass=f=5400,"
-             "agate=threshold=0.014:ratio=5:attack=3:release=60:range=0.06:detection=rms,"
-             "acompressor=threshold=-21dB:ratio=2.2:attack=10:release=150:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7,aresample=44100")
+    chain = ("equalizer=f=220:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1:g=-1.5,lowpass=f=7000,"
+             "alimiter=limit=0.85,loudnorm=I=-16:TP=-2,aresample=44100")  # voz ef_dora aprobada por Luciano (muestra w_D)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"{tmp}/{name}-voz.wav", "-af", chain, f"{tmp}/{name}-voz2.wav"], check=True)
     os.makedirs(os.path.join(root, "public", "audio"), exist_ok=True)
     out = os.path.join(root, "public", "audio", f"{name}.mp3")
