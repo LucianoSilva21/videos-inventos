@@ -1,0 +1,338 @@
+{
+ "scenes": [
+  {
+   "start": 0.0,
+   "end": 3.183,
+   "art": "draisine",
+   "tag": ""
+  },
+  {
+   "start": 3.183,
+   "end": 5.78,
+   "art": "draisine",
+   "tag": ""
+  },
+  {
+   "start": 5.78,
+   "end": 11.61,
+   "art": "draisine",
+   "tag": "1817"
+  },
+  {
+   "start": 11.61,
+   "end": 14.645,
+   "art": "draisine",
+   "tag": ""
+  },
+  {
+   "start": 14.645,
+   "end": 18.554,
+   "art": "velocipede",
+   "tag": ""
+  },
+  {
+   "start": 18.554,
+   "end": 20.798,
+   "art": "both",
+   "tag": ""
+  }
+ ],
+ "words": [
+  {
+   "w": "La",
+   "start": 0.25,
+   "end": 0.432,
+   "emph": false
+  },
+  {
+   "w": "primera",
+   "start": 0.432,
+   "end": 0.916,
+   "emph": false
+  },
+  {
+   "w": "bicicleta",
+   "start": 0.916,
+   "end": 1.522,
+   "emph": false
+  },
+  {
+   "w": "no",
+   "start": 1.522,
+   "end": 1.704,
+   "emph": false
+  },
+  {
+   "w": "tenía",
+   "start": 1.704,
+   "end": 2.067,
+   "emph": false
+  },
+  {
+   "w": "pedales.",
+   "start": 2.067,
+   "end": 2.733,
+   "emph": true
+  },
+  {
+   "w": "Y",
+   "start": 3.183,
+   "end": 3.294,
+   "emph": false
+  },
+  {
+   "w": "ni",
+   "start": 3.294,
+   "end": 3.459,
+   "emph": false
+  },
+  {
+   "w": "siquiera",
+   "start": 3.459,
+   "end": 3.956,
+   "emph": false
+  },
+  {
+   "w": "se",
+   "start": 3.956,
+   "end": 4.121,
+   "emph": false
+  },
+  {
+   "w": "llamaba",
+   "start": 4.121,
+   "end": 4.563,
+   "emph": false
+  },
+  {
+   "w": "bicicleta.",
+   "start": 4.563,
+   "end": 5.28,
+   "emph": false
+  },
+  {
+   "w": "En",
+   "start": 5.78,
+   "end": 5.955,
+   "emph": false
+  },
+  {
+   "w": "1817,",
+   "start": 5.955,
+   "end": 6.946,
+   "emph": false
+  },
+  {
+   "w": "un",
+   "start": 6.946,
+   "end": 7.121,
+   "emph": false
+  },
+  {
+   "w": "alemán,",
+   "start": 7.121,
+   "end": 7.645,
+   "emph": false
+  },
+  {
+   "w": "Karl",
+   "start": 7.645,
+   "end": 7.937,
+   "emph": false
+  },
+  {
+   "w": "von",
+   "start": 7.937,
+   "end": 8.17,
+   "emph": false
+  },
+  {
+   "w": "Drais,",
+   "start": 8.17,
+   "end": 8.636,
+   "emph": false
+  },
+  {
+   "w": "construyó",
+   "start": 8.636,
+   "end": 9.219,
+   "emph": false
+  },
+  {
+   "w": "una",
+   "start": 9.219,
+   "end": 9.453,
+   "emph": false
+  },
+  {
+   "w": "máquina",
+   "start": 9.453,
+   "end": 9.919,
+   "emph": false
+  },
+  {
+   "w": "casi",
+   "start": 9.919,
+   "end": 10.211,
+   "emph": false
+  },
+  {
+   "w": "toda",
+   "start": 10.211,
+   "end": 10.502,
+   "emph": false
+  },
+  {
+   "w": "de",
+   "start": 10.502,
+   "end": 10.677,
+   "emph": false
+  },
+  {
+   "w": "madera.",
+   "start": 10.677,
+   "end": 11.26,
+   "emph": true
+  },
+  {
+   "w": "¿Cómo",
+   "start": 11.61,
+   "end": 11.854,
+   "emph": false
+  },
+  {
+   "w": "avanzaba?",
+   "start": 11.854,
+   "end": 12.439,
+   "emph": false
+  },
+  {
+   "w": "Empujando",
+   "start": 12.439,
+   "end": 12.926,
+   "emph": false
+  },
+  {
+   "w": "el",
+   "start": 12.926,
+   "end": 13.072,
+   "emph": false
+  },
+  {
+   "w": "suelo",
+   "start": 13.072,
+   "end": 13.365,
+   "emph": false
+  },
+  {
+   "w": "con",
+   "start": 13.365,
+   "end": 13.56,
+   "emph": false
+  },
+  {
+   "w": "los",
+   "start": 13.56,
+   "end": 13.755,
+   "emph": false
+  },
+  {
+   "w": "pies.",
+   "start": 13.755,
+   "end": 14.145,
+   "emph": true
+  },
+  {
+   "w": "Los",
+   "start": 14.645,
+   "end": 14.851,
+   "emph": false
+  },
+  {
+   "w": "pedales",
+   "start": 14.851,
+   "end": 15.264,
+   "emph": true
+  },
+  {
+   "w": "llegaron",
+   "start": 15.264,
+   "end": 15.729,
+   "emph": false
+  },
+  {
+   "w": "décadas",
+   "start": 15.729,
+   "end": 16.142,
+   "emph": false
+  },
+  {
+   "w": "después,",
+   "start": 16.142,
+   "end": 16.658,
+   "emph": false
+  },
+  {
+   "w": "sobre",
+   "start": 16.658,
+   "end": 16.968,
+   "emph": false
+  },
+  {
+   "w": "la",
+   "start": 16.968,
+   "end": 17.123,
+   "emph": false
+  },
+  {
+   "w": "rueda",
+   "start": 17.123,
+   "end": 17.433,
+   "emph": false
+  },
+  {
+   "w": "delantera.",
+   "start": 17.433,
+   "end": 18.104,
+   "emph": false
+  },
+  {
+   "w": "¿Te",
+   "start": 18.554,
+   "end": 18.733,
+   "emph": false
+  },
+  {
+   "w": "animarías",
+   "start": 18.733,
+   "end": 19.328,
+   "emph": false
+  },
+  {
+   "w": "a",
+   "start": 19.328,
+   "end": 19.447,
+   "emph": false
+  },
+  {
+   "w": "andar",
+   "start": 19.447,
+   "end": 19.805,
+   "emph": false
+  },
+  {
+   "w": "sin",
+   "start": 19.805,
+   "end": 20.043,
+   "emph": false
+  },
+  {
+   "w": "pedales?",
+   "start": 20.043,
+   "end": 20.698,
+   "emph": false
+  }
+ ],
+ "audio": "audio/001-bicicleta.v2.mp3",
+ "total": 22.298
+}

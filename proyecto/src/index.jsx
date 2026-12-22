@@ -1,9 +1,8 @@
 import React from "react";
-import {registerRoot, Composition, AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, Easing, staticFile, continueRender, delayRender} from "remotion";
+import {registerRoot, Composition, AbsoluteFill, Audio, useCurrentFrame, useVideoConfig, interpolate, spring, Easing, staticFile, continueRender, delayRender} from "remotion";
+import {C, Art} from "./art.jsx";
 
-const C = {navy: "#0b1226", amber: "#ffb020", cream: "#f6f0e2", muted: "#bec8e1", line: "#283660"};
-
-// --- fonts (local files, no network) ---
+// ---- fuentes locales ----
 const style = document.createElement("style");
 style.textContent = `@font-face{font-family:Poppins;font-weight:700;src:url(${staticFile("Poppins-Bold.ttf")})}
 @font-face{font-family:Poppins;font-weight:500;src:url(${staticFile("Poppins-Medium.ttf")})}`;
@@ -11,107 +10,107 @@ document.head.appendChild(style);
 const fontHandle = delayRender("fonts");
 Promise.all([document.fonts.load("700 40px Poppins"), document.fonts.load("500 40px Poppins")]).then(() => continueRender(fontHandle));
 
-// --- art library: each returns SVG shapes centred on (0,0) ---
-const Wheel = ({r, w, spokes = 8, spin = 0}) => (
-  <g>
-    <circle r={r} fill="none" stroke={C.amber} strokeWidth={w} />
-    <circle r={r * 0.1} fill={C.amber} />
-    <g transform={`rotate(${spin})`}>
-      {Array.from({length: spokes}).map((_, i) => {
-        const a = (i * 2 * Math.PI) / spokes;
-        return <line key={i} x1={0} y1={0} x2={Math.cos(a) * (r - w / 2)} y2={Math.sin(a) * (r - w / 2)} stroke={C.amber} strokeWidth={Math.max(2, w / 3)} />;
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const easeOut = Easing.out(Easing.cubic);
+
+// ---- fondo vivo ----
+const Background = ({t}) => (
+  <AbsoluteFill style={{background: `radial-gradient(circle at ${50 + Math.sin(t * 0.5) * 8}% ${36 + Math.cos(t * 0.4) * 5}%, #17235a 0%, ${C.navy} 70%)`}}>
+    <svg width={1080} height={1920} style={{position: "absolute"}}>
+      {Array.from({length: 22}).map((_, i) => {
+        const x = (i * 197) % 1080, spd = 18 + (i % 5) * 9, y = (((i * 263) % 1920) - t * spd + 4000) % 1920;
+        return <circle key={i} cx={x + Math.sin(t + i) * 14} cy={y} r={3 + (i % 4) * 2} fill={C.amber} opacity={0.10 + (i % 3) * 0.06} />;
       })}
-    </g>
-  </g>
-);
-const L = (p) => <line strokeLinecap="round" stroke={C.cream} {...p} />;
-
-const Draisine = ({t}) => {
-  const spin = t * 140, top = -150;
-  return (
-    <g>
-      <g transform="translate(-165,0)"><Wheel r={110} w={14} spin={spin} /></g>
-      <g transform="translate(165,0)"><Wheel r={110} w={14} spin={spin} /></g>
-      <L x1={-165} y1={top} x2={165} y2={top} strokeWidth={16} />
-      <L x1={165} y1={top} x2={155} y2={0} strokeWidth={14} />
-      <L x1={155} y1={top} x2={115} y2={top - 90} strokeWidth={12} />
-      <L x1={75} y1={top - 90} x2={155} y2={top - 90} strokeWidth={12} />
-      <rect x={-125} y={top - 28} width={110} height={22} rx={10} fill={C.cream} />
-    </g>
-  );
-};
-const Velocipede = ({t}) => {
-  const spin = t * 90, fy = -60, crank = t * 120;
-  return (
-    <g>
-      <g transform="translate(165,-60)"><Wheel r={150} w={14} spin={spin} spokes={12} />
-        <g transform={`rotate(${crank})`}><line x1={0} y1={0} x2={60} y2={0} stroke={C.amber} strokeWidth={12} strokeLinecap="round" /><circle cx={60} cy={0} r={16} fill={C.amber} /></g></g>
-      <g transform="translate(-165,0)"><Wheel r={90} w={12} spin={spin * 1.6} /></g>
-      <L x1={-165} y1={-110} x2={165} y2={fy - 105} strokeWidth={16} />
-      <L x1={165} y1={fy - 150} x2={165} y2={fy - 230} strokeWidth={12} />
-      <L x1={95} y1={fy - 230} x2={195} y2={fy - 230} strokeWidth={12} />
-    </g>
-  );
-};
-const Modern = ({t}) => {
-  const spin = t * 160, bx = -170, fx = 170, mid = [-10, 0], seat = [-70, -150], head = [130, -160];
-  const seg = (a, b) => <L x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} strokeWidth={11} />;
-  return (
-    <g>
-      <g transform={`translate(${bx},0)`}><Wheel r={100} w={11} spokes={14} spin={spin} /></g>
-      <g transform={`translate(${fx},0)`}><Wheel r={100} w={11} spokes={14} spin={spin} /></g>
-      {seg([bx, 0], mid)}{seg([bx, 0], seat)}{seg(mid, seat)}{seg(mid, head)}{seg(seat, head)}{seg(head, [fx, 0])}
-      <L x1={head[0] - 20} y1={head[1] - 30} x2={head[0] + 30} y2={head[1] - 30} strokeWidth={10} />
-      <L x1={seat[0] - 30} y1={seat[1] - 12} x2={seat[0] + 30} y2={seat[1] - 12} strokeWidth={12} />
-    </g>
-  );
-};
-const ART = {draisine: Draisine, velocipede: Velocipede, modern: Modern};
-
-const Art = ({kind, t}) => {
-  if (kind === "both") return (<><g transform="translate(540,470) scale(0.8)"><Draisine t={t} /></g><g transform="translate(540,800) scale(0.8)"><Modern t={t} /></g></>);
-  const A = ART[kind]; return <g transform="translate(540,700) scale(1.35)"><A t={t} /></g>;
-};
-
-const Lines = ({text, size, weight, color, gap = 1.25}) => (
-  <>{text.split("\n").map((l, i) => <div key={i} style={{fontSize: size, fontWeight: weight, color, lineHeight: gap}}>{l}</div>)}</>
+    </svg>
+  </AbsoluteFill>
 );
 
-const Stage = ({s, start, end, total}) => {
-  const f = useCurrentFrame(), {fps} = useVideoConfig(), t = f / fps;
-  const ease = Easing.out(Easing.cubic);
-  const inn = interpolate(t, [start, start + 0.45], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease});
-  const out = end >= total ? 1 : interpolate(t, [end - 0.3, end], [1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
-  const op = Math.min(inn, out), dy = (1 - inn) * 40, both = s.art === "both";
+// ---- subtitulos por palabra ----
+const makeChunks = (words) => {
+  const chunks = []; let cur = [];
+  words.forEach((w, i) => {
+    cur.push(w);
+    const end = /[.?!,;:]$/.test(w.w) || cur.length >= 3 || (cur.length === 2 && w.w.length > 8);
+    if (end || i === words.length - 1) { chunks.push(cur); cur = []; }
+  });
+  return chunks;
+};
+const Captions = ({words, t, fps}) => {
+  const chunks = React.useMemo(() => makeChunks(words), [words]);
+  let idx = -1;
+  chunks.forEach((c, i) => { if (t >= c[0].start - 0.03) idx = i; });
+  if (idx < 0) return null;
+  const c = chunks[idx], cs = c[0].start;
+  const next = chunks[idx + 1], last = c[c.length - 1];
+  if (!next && t > last.end + 0.6) return null;
+  const pop = spring({frame: (t - cs) * fps, fps, config: {damping: 11, stiffness: 180}});
   return (
-    <AbsoluteFill style={{opacity: op, transform: `translateY(${dy}px)`}}>
-      <svg width={1080} height={1920} style={{position: "absolute"}}><Art kind={s.art} t={t} /></svg>
-      <div style={{position: "absolute", top: both ? 1130 : 1010, width: "100%", textAlign: "center", fontFamily: "Poppins", padding: "0 60px", boxSizing: "border-box"}}>
-        {s.year ? <div style={{fontSize: 54, fontWeight: 700, color: C.amber, marginBottom: 12}}>{s.year}</div> : null}
-        <Lines text={s.title} size={s.title.includes("\n") ? 82 : 88} weight={700} color={C.cream} gap={1.2} />
-        {s.caption ? <div style={{marginTop: 30}}><Lines text={s.caption} size={44} weight={500} color={C.muted} gap={1.4} /></div> : null}
-      </div>
-    </AbsoluteFill>
+    <div style={{position: "absolute", top: 1090, left: 70, right: 70, textAlign: "center", fontFamily: "Poppins", fontWeight: 700, fontSize: 104, lineHeight: 1.12, transform: `scale(${0.8 + 0.2 * pop})`, opacity: clamp01(pop * 1.5), textShadow: "0 6px 24px rgba(0,0,0,.55)"}}>
+      {c.map((w, i) => {
+        const spoken = t >= w.start, active = t >= w.start && t < w.end + 0.05;
+        const color = w.emph ? C.amber : active ? C.amber : spoken ? C.cream : "rgba(246,240,226,.38)";
+        return <span key={i} style={{color, display: "inline-block", margin: "0 14px", transform: active ? "scale(1.07)" : "scale(1)"}}>{w.w}</span>;
+      })}
+    </div>
   );
 };
 
-const Invento = ({stages}) => {
-  const f = useCurrentFrame(), {fps} = useVideoConfig();
-  const total = stages[stages.length - 1].end, t = f / fps, prog = t / total;
+// ---- escena (dibujo + camara) ----
+const SceneArt = ({sc, t}) => {
+  const a0 = sc.start - 0.15, a1 = sc.last ? 1e9 : sc.end + 0.25;
+  if (t < a0 || t > a1) return null;
+  const enter = easeOut(clamp01((t - a0) / 0.45)), exit = easeOut(clamp01((t - (sc.end - 0.05)) / 0.3));
+  const ex = sc.last ? 0 : exit, x = (1 - enter) * 700 - ex * 700, op = Math.min(enter, 1 - ex);
+  const p = clamp01((t - sc.start) / Math.max(0.5, (sc.last ? sc.end + 1.5 : sc.end) - sc.start));
+  const s = 1 + 0.12 * p, dx = (p - 0.5) * 36 * (sc.dir || 1), bump = 1 + 0.03 * Math.exp(-((t - sc.start) * 6));
   return (
-    <AbsoluteFill style={{background: `radial-gradient(circle at 50% 36%, #152046 0%, ${C.navy} 70%)`}}>
-      {stages.map((s, i) => <Stage key={i} s={s} start={s.start} end={s.end} total={total} />)}
+    <svg width={1080} height={1920} style={{position: "absolute", opacity: op, transform: `translateX(${x}px)`}}>
+      <g transform={`translate(540 700) scale(${s * bump}) translate(${-540 + dx} -700)`}><Art kind={sc.art} t={t} /></g>
+    </svg>
+  );
+};
+const Tag = ({sc, t, fps}) => {
+  if (!sc.tag || t < sc.start || t > sc.end + 0.1) return null;
+  const pop = spring({frame: (t - sc.start) * fps, fps, config: {damping: 9, stiffness: 160}});
+  return <div style={{position: "absolute", top: 210, width: "100%", textAlign: "center", fontFamily: "Poppins", fontWeight: 700, fontSize: 118, color: C.amber, transform: `scale(${0.5 + 0.5 * pop})`, opacity: clamp01(pop * 2)}}>{sc.tag}</div>;
+};
+
+const Invento2 = ({scenes, words, audio, total}) => {
+  const f = useCurrentFrame(), {fps} = useVideoConfig(), t = f / fps, prog = clamp01(t / total);
+  const cta = clamp01((t - (total - 1.5)) / 0.4);
+  return (
+    <AbsoluteFill>
+      <Background t={t} />
+      {scenes.map((sc, i) => <SceneArt key={i} sc={{...sc, dir: i % 2 ? -1 : 1, last: i === scenes.length - 1}} t={t} />)}
+      {scenes.map((sc, i) => <Tag key={i} sc={sc} t={t} fps={fps} />)}
+      <Captions words={words} t={t} fps={fps} />
+      <div style={{position: "absolute", top: 1390, width: "100%", textAlign: "center", fontFamily: "Poppins", fontWeight: 700, fontSize: 52, color: C.amber, letterSpacing: 4, opacity: cta, transform: `translateY(${(1 - cta) * 20}px)`}}>SEGUINOS · ASÍ NACIÓ</div>
       <svg width={1080} height={1920} style={{position: "absolute"}}>
         <line x1={140} y1={1560} x2={940} y2={1560} stroke={C.line} strokeWidth={6} />
         <line x1={140} y1={1560} x2={140 + 800 * prog} y2={1560} stroke={C.amber} strokeWidth={6} />
-        {[0, 1, 2, 3, 4].map((k) => <circle key={k} cx={140 + 200 * k} cy={1560} r={12} fill={prog >= k / 4 ? C.amber : C.line} />)}
       </svg>
+      <Audio src={staticFile(audio)} />
     </AbsoluteFill>
   );
 };
 
-const DEFAULT = {stages: [{start: 0, end: 3, art: "draisine", year: "", title: "Demo", caption: ""}]};
+// ---- version 1 (sin voz), se mantiene por compatibilidad ----
+const Invento = ({stages}) => {
+  const f = useCurrentFrame(), {fps} = useVideoConfig(), t = f / fps, total = stages[stages.length - 1].end;
+  return (
+    <AbsoluteFill><Background t={t} />
+      {stages.map((s, i) => <SceneArt key={i} sc={{...s, dir: 1}} t={t} />)}
+    </AbsoluteFill>
+  );
+};
+
 registerRoot(() => (
-  <Composition id="Invento" component={Invento} width={1080} height={1920} fps={30} durationInFrames={90} defaultProps={DEFAULT}
-    calculateMetadata={({props}) => ({durationInFrames: Math.round(props.stages[props.stages.length - 1].end * 30)})} />
+  <>
+    <Composition id="Invento2" component={Invento2} width={1080} height={1920} fps={30} durationInFrames={90}
+      defaultProps={{scenes: [{start: 0, end: 2, art: "draisine"}], words: [], audio: "audio/demo.mp3", total: 2}}
+      calculateMetadata={({props}) => ({durationInFrames: Math.ceil(props.total * 30)})} />
+    <Composition id="Invento" component={Invento} width={1080} height={1920} fps={30} durationInFrames={90}
+      defaultProps={{stages: [{start: 0, end: 3, art: "draisine"}]}}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.stages[props.stages.length - 1].end * 30)})} />
+  </>
 ));
