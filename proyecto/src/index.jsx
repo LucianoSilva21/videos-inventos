@@ -1,6 +1,6 @@
 import React from "react";
 import {registerRoot, Composition, AbsoluteFill, Audio, useCurrentFrame, useVideoConfig, interpolate, spring, Easing, staticFile, continueRender, delayRender} from "remotion";
-import {C, Art} from "./art.jsx";
+import {C, Art, GROUND, SPEED, SC} from "./art.jsx";
 
 // ---- fuentes locales ----
 const style = document.createElement("style");
@@ -59,13 +59,16 @@ const Captions = ({words, t, fps}) => {
 // ---- escena (dibujo + camara) ----
 const Motion = ({t, kind}) => {
   if (kind === "both") return null;
+  const sp = (SPEED[kind] || 300) * SC;
   return (
     <g>
-      <line x1={0} y1={852} x2={1080} y2={852} stroke={C.line} strokeWidth={8} strokeDasharray="70 55" strokeDashoffset={-t * 650} />
+      <rect x={0} y={GROUND} width={1080} height={1920 - GROUND} fill="#0d1636" opacity={0.7} />
+      <line x1={0} y1={GROUND} x2={1080} y2={GROUND} stroke={C.line} strokeWidth={6} />
+      <line x1={0} y1={GROUND + 24} x2={1080} y2={GROUND + 24} stroke={C.line} strokeWidth={8} strokeDasharray="70 55" strokeDashoffset={-t * sp} opacity={0.8} />
       {Array.from({length: 7}).map((_, i) => {
-        const y = 520 + i * 52 + (i % 2) * 18, sp = 900 + i * 170, len = 90 + (i % 3) * 60;
-        const x = 1250 - ((t * sp + i * 311) % 1500);
-        return <line key={i} x1={x} y1={y} x2={x + len} y2={y} stroke={C.cream} strokeWidth={5} strokeLinecap="round" opacity={0.16} />;
+        const y = GROUND - 430 + i * 55 + (i % 2) * 20, v = sp * (1.6 + i * 0.25), len = 90 + (i % 3) * 60;
+        const x = 1250 - ((t * v + i * 311) % 1500);
+        return <line key={i} x1={x} y1={y} x2={x + len} y2={y} stroke={C.cream} strokeWidth={5} strokeLinecap="round" opacity={0.13} />;
       })}
     </g>
   );
@@ -83,7 +86,7 @@ const SceneArt = ({sc, t}) => {
   const s = 1 + 0.12 * p, dx = (p - 0.5) * 36 * (sc.dir || 1), bob = Math.sin(t * 13) * 4;
   return (
     <svg width={1080} height={1920} style={{position: "absolute", opacity: op}}>
-      <g transform={`translate(540 700) rotate(${rot}) scale(${sIn * s}) translate(${-540 + dx} ${-700 + bob})`}>
+      <g transform={`translate(540 885) rotate(${rot}) scale(${sIn * s}) translate(${-540 + dx} ${-885 + bob})`}>
         <Motion t={t} kind={sc.art} /><Art kind={sc.art} t={t} />
       </g>
     </svg>
@@ -110,8 +113,8 @@ const Burst = ({starts, t}) => {
     <>
       <AbsoluteFill style={{background: "#fff", opacity: (first ? 0.3 : 0.25) * Math.exp(-dt * 20), pointerEvents: "none"}} />
       <svg width={1080} height={1920} style={{position: "absolute"}}>
-        <circle cx={540} cy={700} r={90 + dt * 2200} fill="none" stroke={C.amber} strokeWidth={18 * Math.exp(-dt * 5)} opacity={0.85 * Math.exp(-dt * 6)} />
-        <circle cx={540} cy={700} r={40 + dt * 1500} fill="none" stroke={C.cream} strokeWidth={8 * Math.exp(-dt * 6)} opacity={0.6 * Math.exp(-dt * 7)} />
+        <circle cx={540} cy={885} r={90 + dt * 2200} fill="none" stroke={C.amber} strokeWidth={18 * Math.exp(-dt * 5)} opacity={0.85 * Math.exp(-dt * 6)} />
+        <circle cx={540} cy={885} r={40 + dt * 1500} fill="none" stroke={C.cream} strokeWidth={8 * Math.exp(-dt * 6)} opacity={0.6 * Math.exp(-dt * 7)} />
       </svg>
     </>
   );
@@ -119,7 +122,7 @@ const Burst = ({starts, t}) => {
 const Tag = ({sc, t, fps}) => {
   if (!sc.tag || t < sc.start || t > sc.end + 0.1) return null;
   const pop = spring({frame: (t - sc.start) * fps, fps, config: {damping: 9, stiffness: 160}});
-  return <div style={{position: "absolute", top: 210, width: "100%", textAlign: "center", fontFamily: "Poppins", fontWeight: 700, fontSize: 118, color: C.amber, transform: `scale(${0.5 + 0.5 * pop})`, opacity: clamp01(pop * 2)}}>{sc.tag}</div>;
+  return <div style={{position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Poppins", fontWeight: 700, fontSize: 118, color: C.amber, transform: `scale(${0.5 + 0.5 * pop})`, opacity: clamp01(pop * 2)}}>{sc.tag}</div>;
 };
 
 const Invento2 = ({scenes, words, audio, total}) => {
