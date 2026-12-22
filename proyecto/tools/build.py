@@ -9,19 +9,21 @@ SR = 24000
 MODEL_DIR = os.path.expanduser("~/kokoro")
 BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 VOICE = "em_alex"
-PITCH = 0.96  # <1 = voz un poco mas grave y calida
 
 def ensure_model():
     os.makedirs(MODEL_DIR, exist_ok=True)
-    for local, remote in (("kokoro.onnx", "kokoro-v1.0.int8.onnx"), ("voices.bin", "voices-v1.0.bin")):
+    for local, remote in (("kokoro-fp32.onnx", "kokoro-v1.0.onnx"), ("voices.bin", "voices-v1.0.bin")):
         p = os.path.join(MODEL_DIR, local)
         if not os.path.exists(p) or os.path.getsize(p) < 1e6:
             urllib.request.urlretrieve(BASE + remote, p)
-    return os.path.join(MODEL_DIR, "kokoro.onnx"), os.path.join(MODEL_DIR, "voices.bin")
+    return os.path.join(MODEL_DIR, "kokoro-fp32.onnx"), os.path.join(MODEL_DIR, "voices.bin")
 
 def trim(s, thr=0.012):
     idx = np.where(np.abs(s) > thr)[0]
-    return s[idx[0]:idx[-1] + 1] if len(idx) else s
+    s = s[idx[0]:idx[-1] + 1] if len(idx) else s
+    f = int(0.012 * SR); r = np.linspace(0, 1, f, dtype=np.float32)
+    s = s.copy(); s[:f] *= r; s[-f:] *= r[::-1]
+    return s
 
 def weights(words):
     out = []
@@ -78,20 +80,14 @@ def main(path):
     tmp = os.path.join(root, "out"); os.makedirs(tmp, exist_ok=True)
     sf.write(f"{tmp}/{name}-voz.wav", v, SR)
     # voz: calida (graves +, agudos suaves), comprimida, sala muy leve
-    chain = (f"asetrate={int(SR*PITCH)},aresample={SR},atempo={1/PITCH:.4f},highpass=f=75,equalizer=f=170:t=q:w=1:g=3,"
-             "equalizer=f=320:t=q:w=1.2:g=-1.5,equalizer=f=2800:t=q:w=1.2:g=1.5,equalizer=f=6500:t=q:w=1:g=-3.5,"
-             "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3,aecho=0.8:0.3:40:0.10,loudnorm=I=-15:TP=-1.5:LRA=7,aresample=44100")
+    chain = ("deesser=i=0.6:m=0.5:f=0.5,deesser=i=0.4:m=0.4:f=0.65,highpass=f=85,equalizer=f=160:t=q:w=1:g=-1.5,"
+             "equalizer=f=2800:t=q:w=1.2:g=1.5,lowpass=f=8200,lowpass=f=8200,lowpass=f=8200,"
+             "agate=threshold=0.012:ratio=4:attack=4:release=70:range=0.1:detection=rms,"
+             "acompressor=threshold=-21dB:ratio=2.2:attack=10:release=150:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7,aresample=44100")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"{tmp}/{name}-voz.wav", "-af", chain, f"{tmp}/{name}-voz2.wav"], check=True)
-    # musica de fondo suave + whoosh en cada corte de escena
-    sr = 44100; n = int(total * sr); bed = pad(total, sr)[:n] * 0.5
-    for sc in scenes:
-        i = int(max(sc["start"] - 0.12, 0) * sr); w = whoosh(int(0.42 * sr), rng); e = min(i + len(w), n); bed[i:e] += w[:e - i] * 0.35
-    sf.write(f"{tmp}/{name}-bed.wav", bed.astype(np.float32), sr)
     os.makedirs(os.path.join(root, "public", "audio"), exist_ok=True)
     out = os.path.join(root, "public", "audio", f"{name}.mp3")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"{tmp}/{name}-voz2.wav", "-i", f"{tmp}/{name}-bed.wav", "-filter_complex",
-        "[1:a]highpass=f=60,lowpass=f=5500,volume=0.10[b];[0:a]volume=1.0[v];[v][b]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95",
-        "-t", str(total), "-b:a", "160k", out], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"{tmp}/{name}-voz2.wav", "-t", str(total), "-b:a", "192k", out], check=True)
     json.dump({"scenes": scenes, "words": words_out, "audio": f"audio/{name}.mp3", "total": total},
               open(os.path.join(root, "guiones", f"{name}.props.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("ok", name, "duracion", total, "s")

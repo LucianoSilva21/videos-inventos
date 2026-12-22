@@ -8,31 +8,31 @@
   },
   {
    "start": 3.183,
-   "end": 5.78,
+   "end": 5.748,
    "art": "draisine",
    "tag": ""
   },
   {
-   "start": 5.78,
-   "end": 11.61,
+   "start": 5.748,
+   "end": 11.576,
    "art": "draisine",
    "tag": "1817"
   },
   {
-   "start": 11.61,
-   "end": 14.645,
+   "start": 11.576,
+   "end": 14.685,
    "art": "draisine",
    "tag": ""
   },
   {
-   "start": 14.645,
-   "end": 18.554,
+   "start": 14.685,
+   "end": 18.594,
    "art": "velocipede",
    "tag": ""
   },
   {
-   "start": 18.554,
-   "end": 20.798,
+   "start": 18.594,
+   "end": 20.838,
    "art": "both",
    "tag": ""
   }
@@ -59,12 +59,12 @@
   {
    "w": "no",
    "start": 1.522,
-   "end": 1.704,
+   "end": 1.703,
    "emph": false
   },
   {
    "w": "tenía",
-   "start": 1.704,
+   "start": 1.703,
    "end": 2.067,
    "emph": false
   },
@@ -77,262 +77,262 @@
   {
    "w": "Y",
    "start": 3.183,
-   "end": 3.294,
+   "end": 3.292,
    "emph": false
   },
   {
    "w": "ni",
-   "start": 3.294,
-   "end": 3.459,
+   "start": 3.292,
+   "end": 3.455,
    "emph": false
   },
   {
    "w": "siquiera",
-   "start": 3.459,
-   "end": 3.956,
+   "start": 3.455,
+   "end": 3.944,
    "emph": false
   },
   {
    "w": "se",
-   "start": 3.956,
-   "end": 4.121,
+   "start": 3.944,
+   "end": 4.107,
    "emph": false
   },
   {
    "w": "llamaba",
-   "start": 4.121,
-   "end": 4.563,
+   "start": 4.107,
+   "end": 4.541,
    "emph": false
   },
   {
    "w": "bicicleta.",
-   "start": 4.563,
-   "end": 5.28,
+   "start": 4.541,
+   "end": 5.248,
    "emph": false
   },
   {
    "w": "En",
-   "start": 5.78,
-   "end": 5.955,
+   "start": 5.748,
+   "end": 5.923,
    "emph": false
   },
   {
    "w": "1817,",
-   "start": 5.955,
-   "end": 6.946,
+   "start": 5.923,
+   "end": 6.913,
    "emph": false
   },
   {
    "w": "un",
-   "start": 6.946,
-   "end": 7.121,
+   "start": 6.913,
+   "end": 7.088,
    "emph": false
   },
   {
    "w": "alemán,",
-   "start": 7.121,
-   "end": 7.645,
+   "start": 7.088,
+   "end": 7.613,
    "emph": false
   },
   {
    "w": "Karl",
-   "start": 7.645,
-   "end": 7.937,
+   "start": 7.613,
+   "end": 7.904,
    "emph": false
   },
   {
    "w": "von",
-   "start": 7.937,
-   "end": 8.17,
+   "start": 7.904,
+   "end": 8.137,
    "emph": false
   },
   {
    "w": "Drais,",
-   "start": 8.17,
-   "end": 8.636,
+   "start": 8.137,
+   "end": 8.604,
    "emph": false
   },
   {
    "w": "construyó",
-   "start": 8.636,
-   "end": 9.219,
+   "start": 8.604,
+   "end": 9.186,
    "emph": false
   },
   {
    "w": "una",
-   "start": 9.219,
-   "end": 9.453,
+   "start": 9.186,
+   "end": 9.42,
    "emph": false
   },
   {
    "w": "máquina",
-   "start": 9.453,
-   "end": 9.919,
+   "start": 9.42,
+   "end": 9.886,
    "emph": false
   },
   {
    "w": "casi",
-   "start": 9.919,
-   "end": 10.211,
+   "start": 9.886,
+   "end": 10.177,
    "emph": false
   },
   {
    "w": "toda",
-   "start": 10.211,
-   "end": 10.502,
+   "start": 10.177,
+   "end": 10.469,
    "emph": false
   },
   {
    "w": "de",
-   "start": 10.502,
-   "end": 10.677,
+   "start": 10.469,
+   "end": 10.643,
    "emph": false
   },
   {
    "w": "madera.",
-   "start": 10.677,
-   "end": 11.26,
+   "start": 10.643,
+   "end": 11.226,
    "emph": true
   },
   {
    "w": "¿Cómo",
-   "start": 11.61,
-   "end": 11.854,
+   "start": 11.576,
+   "end": 11.827,
    "emph": false
   },
   {
    "w": "avanzaba?",
-   "start": 11.854,
-   "end": 12.439,
+   "start": 11.827,
+   "end": 12.429,
    "emph": false
   },
   {
    "w": "Empujando",
-   "start": 12.439,
-   "end": 12.926,
+   "start": 12.429,
+   "end": 12.931,
    "emph": false
   },
   {
    "w": "el",
-   "start": 12.926,
-   "end": 13.072,
+   "start": 12.931,
+   "end": 13.081,
    "emph": false
   },
   {
    "w": "suelo",
-   "start": 13.072,
-   "end": 13.365,
+   "start": 13.081,
+   "end": 13.382,
    "emph": false
   },
   {
    "w": "con",
-   "start": 13.365,
-   "end": 13.56,
+   "start": 13.382,
+   "end": 13.583,
    "emph": false
   },
   {
    "w": "los",
-   "start": 13.56,
-   "end": 13.755,
+   "start": 13.583,
+   "end": 13.784,
    "emph": false
   },
   {
    "w": "pies.",
-   "start": 13.755,
-   "end": 14.145,
+   "start": 13.784,
+   "end": 14.185,
    "emph": true
   },
   {
    "w": "Los",
-   "start": 14.645,
-   "end": 14.851,
+   "start": 14.685,
+   "end": 14.892,
    "emph": false
   },
   {
    "w": "pedales",
-   "start": 14.851,
-   "end": 15.264,
+   "start": 14.892,
+   "end": 15.305,
    "emph": true
   },
   {
    "w": "llegaron",
-   "start": 15.264,
-   "end": 15.729,
+   "start": 15.305,
+   "end": 15.769,
    "emph": false
   },
   {
    "w": "décadas",
-   "start": 15.729,
-   "end": 16.142,
+   "start": 15.769,
+   "end": 16.182,
    "emph": false
   },
   {
    "w": "después,",
-   "start": 16.142,
-   "end": 16.658,
+   "start": 16.182,
+   "end": 16.698,
    "emph": false
   },
   {
    "w": "sobre",
-   "start": 16.658,
-   "end": 16.968,
+   "start": 16.698,
+   "end": 17.008,
    "emph": false
   },
   {
    "w": "la",
-   "start": 16.968,
-   "end": 17.123,
+   "start": 17.008,
+   "end": 17.163,
    "emph": false
   },
   {
    "w": "rueda",
-   "start": 17.123,
-   "end": 17.433,
+   "start": 17.163,
+   "end": 17.473,
    "emph": false
   },
   {
    "w": "delantera.",
-   "start": 17.433,
-   "end": 18.104,
+   "start": 17.473,
+   "end": 18.144,
    "emph": false
   },
   {
    "w": "¿Te",
-   "start": 18.554,
-   "end": 18.733,
+   "start": 18.594,
+   "end": 18.772,
    "emph": false
   },
   {
    "w": "animarías",
-   "start": 18.733,
-   "end": 19.328,
+   "start": 18.772,
+   "end": 19.368,
    "emph": false
   },
   {
    "w": "a",
-   "start": 19.328,
-   "end": 19.447,
+   "start": 19.368,
+   "end": 19.487,
    "emph": false
   },
   {
    "w": "andar",
-   "start": 19.447,
-   "end": 19.805,
+   "start": 19.487,
+   "end": 19.845,
    "emph": false
   },
   {
    "w": "sin",
-   "start": 19.805,
-   "end": 20.043,
+   "start": 19.845,
+   "end": 20.083,
    "emph": false
   },
   {
    "w": "pedales?",
-   "start": 20.043,
-   "end": 20.698,
+   "start": 20.083,
+   "end": 20.738,
    "emph": false
   }
  ],
  "audio": "audio/001-bicicleta.v2.mp3",
- "total": 22.298
+ "total": 22.338
 }
