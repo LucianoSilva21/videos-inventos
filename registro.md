@@ -24,3 +24,4 @@ TIKTOK: no automatizable (TikTok rechaza el enlace de GitHub). Publicar a mano e
 - Arte (2026-12-22): las bicicletas ahora son dibujos con jinete animado (piernas por cinematica inversa, polvo, sombra, suelo en movimiento). Para inventos nuevos, dibujar en art.jsx con el mismo estilo (sombras, degradados, jinete o accion animada) usando CY/SC/GROUND de art.jsx; el slam va arriba (top 40) y el arte arranca debajo de y~370.
 
 - Semana (22-28 dic): un video por dia, mismo estilo (voz ef_dora, slam, jinete/accion animada). Orden: la rueda, la luz, el telefono, la imprenta, el reloj, la brujula, el avion. Aprendizajes: comparar retencion y vistas del 001 a las 48 h antes de decidir cambios.
+- Instagram (2026-12-22): publicar con is_ai_generated true (etiqueta de contenido hecho con IA), aunque el paso 11 del prompt diga false. Un video nuevo por dia, un invento distinto cada vez, siempre a las 18:35 (Uruguay), para poder analizar la semana completa.
