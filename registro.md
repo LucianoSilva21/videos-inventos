@@ -7,7 +7,8 @@ TIKTOK: no automatizable (TikTok rechaza el enlace de GitHub). Publicar a mano e
 (Para volver a privado, cambiá `MODO: publico` por `MODO: privado`.)
 
 ## Videos
-- 001 | La bicicleta | "La primera bicicleta no tenía pedales" | 2026-12-21 | publico (YouTube, Instagram) | id cqn60e7_JKw | https://www.youtube.com/watch?v=cqn60e7_JKw | gancho: afirmación sorprendente | 26 s
+- 001 | La bicicleta (v2 con voz, animaciones y jinete) | "La primera bicicleta no tenía pedales" | 2026-12-22 | publico (YouTube, Instagram) | YouTube 21otP6fk4Y0 | https://www.youtube.com/watch?v=21otP6fk4Y0 | Instagram media 17908521480609307 | gancho: afirmación sorprendente + slam | 23 s
+- (retirado) piloto viejo mudo: YouTube cqn60e7_JKw pasado a privado; Reel viejo de Instagram 18121431478830619 sigue publicado, Luciano lo borra a mano desde la app.
 
 ## Aprendizajes
 (vacío hasta tener al menos 10 videos publicados)
@@ -16,8 +17,10 @@ TIKTOK: no automatizable (TikTok rechaza el enlace de GitHub). Publicar a mano e
 - Voz de hombre, cálida y agradable, menos grave, que no se note que es un robot.
 - Sin estática ni ruido sintético en la voz: se prefiere una voz más plana antes que cualquier rastro de estática (corte fuerte de agudos en tools/build.py; no relajarlo). Sin música ni efectos sintéticos.
 - Más dinamismo y retención: gancho fuerte, frases cortas, cortes cada 2-4 segundos.
-- Todos los videos con el formato nuevo (v2). El piloto 001 viejo sigue público hasta que Luciano decida reemplazarlo.
+- Todos los videos con el formato nuevo (v2). El piloto 001 viejo fue reemplazado el 2026-12-22.
 
 - Voz fija: ef_dora (estilo constante, vel 0.96, EQ calida, sin WORLD). Aprobada por Luciano como 'muy buen inicio'; todavia busca una voz mas calida/amigable. No cambiar la cadena de audio.
 - Animaciones (pedido de Luciano 2026-12-22): cada video debe captar atencion desde el primer segundo. Usar el campo `slam` en el guion (texto grande que golpea la pantalla; ej. "SIN\nPEDALES") en la escena 1 y en 1 o 2 escenas mas (maximo 2 lineas, texto corto en mayusculas). El render ya incluye golpe de zoom, destello, sacudida en cada corte, suelo y lineas de velocidad en movimiento. Mantener la voz ef_dora con velocidad 0.96 (no cambiarla: una voz mas lenta delata que no es humana).
 - Arte (2026-12-22): las bicicletas ahora son dibujos con jinete animado (piernas por cinematica inversa, polvo, sombra, suelo en movimiento). Para inventos nuevos, dibujar en art.jsx con el mismo estilo (sombras, degradados, jinete o accion animada) usando CY/SC/GROUND de art.jsx; el slam va arriba (top 40) y el arte arranca debajo de y~370.
+
+- Semana (22-28 dic): un video por dia, mismo estilo (voz ef_dora, slam, jinete/accion animada). Orden: la rueda, la luz, el telefono, la imprenta, el reloj, la brujula, el avion. Aprendizajes: comparar retencion y vistas del 001 a las 48 h antes de decidir cambios.
