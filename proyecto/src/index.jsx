@@ -46,11 +46,11 @@ const Captions = ({words, t, fps}) => {
   const pop = spring({frame: (t - cs) * fps, fps, config: {damping: 8, stiffness: 260}});
   const tilt = ((idx % 3) - 1) * 1.4;
   return (
-    <div style={{position: "absolute", top: 1090, left: 70, right: 70, textAlign: "center", fontFamily: "Poppins", fontWeight: 700, fontSize: 104, lineHeight: 1.12, transform: `scale(${0.6 + 0.4 * pop}) rotate(${tilt * pop}deg)`, opacity: clamp01(pop * 2), textShadow: "0 6px 24px rgba(0,0,0,.55)"}}>
+    <div style={{position: "absolute", top: 1090, left: 70, right: 70, textAlign: "center", fontFamily: "Poppins", fontWeight: 700, fontSize: c.reduce((n, w) => n + w.w.length, 0) > 15 ? 92 : 104, lineHeight: 1.12, transform: `scale(${0.6 + 0.4 * pop}) rotate(${tilt * pop}deg)`, opacity: clamp01(pop * 2), textShadow: "0 6px 24px rgba(0,0,0,.55)"}}>
       {c.map((w, i) => {
         const spoken = t >= w.start, active = t >= w.start && t < w.end + 0.05;
         const color = w.emph ? C.amber : active ? C.amber : spoken ? C.cream : "rgba(246,240,226,.38)";
-        return <span key={i} style={{color, display: "inline-block", margin: "0 14px", transform: `translateY(${active ? -8 : 0}px) scale(${w.emph && spoken ? 1.16 : active ? 1.09 : 1})`, textShadow: w.emph && spoken ? "0 0 36px rgba(255,176,32,.7)" : undefined}}>{w.w}</span>;
+        return <span key={i} style={{color, display: "inline-block", margin: "0 24px", transform: `translateY(${active ? -8 : 0}px) scale(${w.emph && spoken ? 1.16 : active ? 1.09 : 1})`, textShadow: w.emph && spoken ? "0 0 36px rgba(255,176,32,.7)" : undefined}}>{w.w}</span>;
       })}
     </div>
   );
@@ -59,6 +59,12 @@ const Captions = ({words, t, fps}) => {
 // ---- escena (dibujo + camara) ----
 const Motion = ({t, kind}) => {
   if (kind === "both") return null;
+  if (kind === "potter") return (
+    <g>
+      <rect x={0} y={GROUND} width={1080} height={1920 - GROUND} fill="#0d1636" opacity={0.7} />
+      <line x1={0} y1={GROUND} x2={1080} y2={GROUND} stroke={C.line} strokeWidth={6} />
+    </g>
+  );
   const sp = (SPEED[kind] || 300) * SC;
   return (
     <g>

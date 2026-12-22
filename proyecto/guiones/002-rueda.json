@@ -1,0 +1,13 @@
+{
+ "tema": "La rueda",
+ "scenes": [
+  {"text": "La rueda quizás no nació para transportar.", "art": "potter", "speed": 0.98, "pause": 0.5, "emph": ["transportar."], "slam": "¿PARA\nVIAJAR?"},
+  {"text": "Primero, se cree, giró bajo las manos de un alfarero.", "art": "potter", "speed": 1.0, "pause": 0.45, "emph": ["alfarero."]},
+  {"text": "Los tornos de alfarero más antiguos superan los cinco mil años.", "say": "Los tornos de alfarero más antiguos superan los cinco mil años.", "art": "potter", "tag": "+5000 años", "speed": 1.03, "pause": 0.4, "emph": ["cinco", "mil"]},
+  {"text": "La rueda con eje más antigua que se conserva está en Eslovenia.", "art": "cart", "speed": 1.02, "pause": 0.45, "emph": ["Eslovenia."], "slam": "ESLOVENIA"},
+  {"text": "Es de fresno y tiene más de cinco mil años.", "art": "cart", "speed": 1.03, "pause": 0.4, "emph": ["fresno"]},
+  {"text": "En México también hubo ruedas, pero solo en juguetes.", "art": "toy", "speed": 1.03, "pause": 0.5, "emph": ["juguetes."], "slam": "SOLO\nJUGUETES"},
+  {"text": "Faltaban animales grandes que tiraran de una carreta.", "art": "toy", "speed": 1.04, "pause": 0.5, "emph": ["animales"]},
+  {"text": "¿Qué otra gran idea estará escondida en un juguete?", "art": "toy", "speed": 0.97, "pause": 0.1, "emph": ["juguete?"]}
+ ]
+}

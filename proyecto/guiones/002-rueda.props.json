@@ -1,0 +1,520 @@
+{
+ "scenes": [
+  {
+   "start": 0.0,
+   "end": 3.361,
+   "art": "potter",
+   "tag": "",
+   "slam": "¿PARA\nVIAJAR?"
+  },
+  {
+   "start": 3.361,
+   "end": 6.859,
+   "art": "potter",
+   "tag": "",
+   "slam": ""
+  },
+  {
+   "start": 6.859,
+   "end": 10.958,
+   "art": "potter",
+   "tag": "+5000 años",
+   "slam": ""
+  },
+  {
+   "start": 10.958,
+   "end": 15.092,
+   "art": "cart",
+   "tag": "",
+   "slam": "ESLOVENIA"
+  },
+  {
+   "start": 15.092,
+   "end": 18.328,
+   "art": "cart",
+   "tag": "",
+   "slam": ""
+  },
+  {
+   "start": 18.328,
+   "end": 21.759,
+   "art": "toy",
+   "tag": "",
+   "slam": "SOLO\nJUGUETES"
+  },
+  {
+   "start": 21.759,
+   "end": 25.207,
+   "art": "toy",
+   "tag": "",
+   "slam": ""
+  },
+  {
+   "start": 25.207,
+   "end": 28.207,
+   "art": "toy",
+   "tag": "",
+   "slam": ""
+  }
+ ],
+ "words": [
+  {
+   "w": "La",
+   "start": 0.25,
+   "end": 0.424,
+   "emph": false
+  },
+  {
+   "w": "rueda",
+   "start": 0.424,
+   "end": 0.772,
+   "emph": false
+  },
+  {
+   "w": "quizás",
+   "start": 0.772,
+   "end": 1.178,
+   "emph": false
+  },
+  {
+   "w": "no",
+   "start": 1.178,
+   "end": 1.352,
+   "emph": false
+  },
+  {
+   "w": "nació",
+   "start": 1.352,
+   "end": 1.701,
+   "emph": false
+  },
+  {
+   "w": "para",
+   "start": 1.701,
+   "end": 1.991,
+   "emph": false
+  },
+  {
+   "w": "transportar.",
+   "start": 1.991,
+   "end": 2.861,
+   "emph": true
+  },
+  {
+   "w": "Primero,",
+   "start": 3.361,
+   "end": 3.887,
+   "emph": false
+  },
+  {
+   "w": "se",
+   "start": 3.887,
+   "end": 4.044,
+   "emph": false
+  },
+  {
+   "w": "cree,",
+   "start": 4.044,
+   "end": 4.412,
+   "emph": false
+  },
+  {
+   "w": "giró",
+   "start": 4.412,
+   "end": 4.675,
+   "emph": false
+  },
+  {
+   "w": "bajo",
+   "start": 4.675,
+   "end": 4.938,
+   "emph": false
+  },
+  {
+   "w": "las",
+   "start": 4.938,
+   "end": 5.148,
+   "emph": false
+  },
+  {
+   "w": "manos",
+   "start": 5.148,
+   "end": 5.463,
+   "emph": false
+  },
+  {
+   "w": "de",
+   "start": 5.463,
+   "end": 5.621,
+   "emph": false
+  },
+  {
+   "w": "un",
+   "start": 5.621,
+   "end": 5.778,
+   "emph": false
+  },
+  {
+   "w": "alfarero.",
+   "start": 5.778,
+   "end": 6.409,
+   "emph": true
+  },
+  {
+   "w": "Los",
+   "start": 6.859,
+   "end": 7.083,
+   "emph": false
+  },
+  {
+   "w": "tornos",
+   "start": 7.083,
+   "end": 7.475,
+   "emph": false
+  },
+  {
+   "w": "de",
+   "start": 7.475,
+   "end": 7.644,
+   "emph": false
+  },
+  {
+   "w": "alfarero",
+   "start": 7.644,
+   "end": 8.148,
+   "emph": false
+  },
+  {
+   "w": "más",
+   "start": 8.148,
+   "end": 8.372,
+   "emph": false
+  },
+  {
+   "w": "antiguos",
+   "start": 8.372,
+   "end": 8.877,
+   "emph": false
+  },
+  {
+   "w": "superan",
+   "start": 8.877,
+   "end": 9.325,
+   "emph": false
+  },
+  {
+   "w": "los",
+   "start": 9.325,
+   "end": 9.549,
+   "emph": false
+  },
+  {
+   "w": "cinco",
+   "start": 9.549,
+   "end": 9.886,
+   "emph": true
+  },
+  {
+   "w": "mil",
+   "start": 9.886,
+   "end": 10.11,
+   "emph": true
+  },
+  {
+   "w": "años.",
+   "start": 10.11,
+   "end": 10.558,
+   "emph": false
+  },
+  {
+   "w": "La",
+   "start": 10.958,
+   "end": 11.126,
+   "emph": false
+  },
+  {
+   "w": "rueda",
+   "start": 11.126,
+   "end": 11.461,
+   "emph": false
+  },
+  {
+   "w": "con",
+   "start": 11.461,
+   "end": 11.684,
+   "emph": false
+  },
+  {
+   "w": "eje",
+   "start": 11.684,
+   "end": 11.907,
+   "emph": false
+  },
+  {
+   "w": "más",
+   "start": 11.907,
+   "end": 12.13,
+   "emph": false
+  },
+  {
+   "w": "antigua",
+   "start": 12.13,
+   "end": 12.577,
+   "emph": false
+  },
+  {
+   "w": "que",
+   "start": 12.577,
+   "end": 12.8,
+   "emph": false
+  },
+  {
+   "w": "se",
+   "start": 12.8,
+   "end": 12.968,
+   "emph": false
+  },
+  {
+   "w": "conserva",
+   "start": 12.968,
+   "end": 13.47,
+   "emph": false
+  },
+  {
+   "w": "está",
+   "start": 13.47,
+   "end": 13.749,
+   "emph": false
+  },
+  {
+   "w": "en",
+   "start": 13.749,
+   "end": 13.917,
+   "emph": false
+  },
+  {
+   "w": "Eslovenia.",
+   "start": 13.917,
+   "end": 14.642,
+   "emph": true
+  },
+  {
+   "w": "Es",
+   "start": 15.092,
+   "end": 15.277,
+   "emph": false
+  },
+  {
+   "w": "de",
+   "start": 15.277,
+   "end": 15.462,
+   "emph": false
+  },
+  {
+   "w": "fresno",
+   "start": 15.462,
+   "end": 15.894,
+   "emph": true
+  },
+  {
+   "w": "y",
+   "start": 15.894,
+   "end": 16.017,
+   "emph": false
+  },
+  {
+   "w": "tiene",
+   "start": 16.017,
+   "end": 16.387,
+   "emph": false
+  },
+  {
+   "w": "más",
+   "start": 16.387,
+   "end": 16.634,
+   "emph": false
+  },
+  {
+   "w": "de",
+   "start": 16.634,
+   "end": 16.819,
+   "emph": false
+  },
+  {
+   "w": "cinco",
+   "start": 16.819,
+   "end": 17.188,
+   "emph": false
+  },
+  {
+   "w": "mil",
+   "start": 17.188,
+   "end": 17.435,
+   "emph": false
+  },
+  {
+   "w": "años.",
+   "start": 17.435,
+   "end": 17.928,
+   "emph": false
+  },
+  {
+   "w": "En",
+   "start": 18.328,
+   "end": 18.482,
+   "emph": false
+  },
+  {
+   "w": "México",
+   "start": 18.482,
+   "end": 18.842,
+   "emph": false
+  },
+  {
+   "w": "también",
+   "start": 18.842,
+   "end": 19.254,
+   "emph": false
+  },
+  {
+   "w": "hubo",
+   "start": 19.254,
+   "end": 19.511,
+   "emph": false
+  },
+  {
+   "w": "ruedas,",
+   "start": 19.511,
+   "end": 19.974,
+   "emph": false
+  },
+  {
+   "w": "pero",
+   "start": 19.974,
+   "end": 20.231,
+   "emph": false
+  },
+  {
+   "w": "solo",
+   "start": 20.231,
+   "end": 20.488,
+   "emph": false
+  },
+  {
+   "w": "en",
+   "start": 20.488,
+   "end": 20.642,
+   "emph": false
+  },
+  {
+   "w": "juguetes.",
+   "start": 20.642,
+   "end": 21.259,
+   "emph": true
+  },
+  {
+   "w": "Faltaban",
+   "start": 21.759,
+   "end": 22.233,
+   "emph": false
+  },
+  {
+   "w": "animales",
+   "start": 22.233,
+   "end": 22.707,
+   "emph": true
+  },
+  {
+   "w": "grandes",
+   "start": 22.707,
+   "end": 23.128,
+   "emph": false
+  },
+  {
+   "w": "que",
+   "start": 23.128,
+   "end": 23.339,
+   "emph": false
+  },
+  {
+   "w": "tiraran",
+   "start": 23.339,
+   "end": 23.76,
+   "emph": false
+  },
+  {
+   "w": "de",
+   "start": 23.76,
+   "end": 23.918,
+   "emph": false
+  },
+  {
+   "w": "una",
+   "start": 23.918,
+   "end": 24.128,
+   "emph": false
+  },
+  {
+   "w": "carreta.",
+   "start": 24.128,
+   "end": 24.707,
+   "emph": false
+  },
+  {
+   "w": "¿Qué",
+   "start": 25.207,
+   "end": 25.426,
+   "emph": false
+  },
+  {
+   "w": "otra",
+   "start": 25.426,
+   "end": 25.7,
+   "emph": false
+  },
+  {
+   "w": "gran",
+   "start": 25.7,
+   "end": 25.973,
+   "emph": false
+  },
+  {
+   "w": "idea",
+   "start": 25.973,
+   "end": 26.247,
+   "emph": false
+  },
+  {
+   "w": "estará",
+   "start": 26.247,
+   "end": 26.63,
+   "emph": false
+  },
+  {
+   "w": "escondida",
+   "start": 26.63,
+   "end": 27.177,
+   "emph": false
+  },
+  {
+   "w": "en",
+   "start": 27.177,
+   "end": 27.341,
+   "emph": false
+  },
+  {
+   "w": "un",
+   "start": 27.341,
+   "end": 27.505,
+   "emph": false
+  },
+  {
+   "w": "juguete?",
+   "start": 27.505,
+   "end": 28.107,
+   "emph": true
+  }
+ ],
+ "audio": "audio/002-rueda.mp3",
+ "total": 29.707
+}

@@ -3,7 +3,7 @@ import React from "react";
 export const C = {navy: "#0b1226", amber: "#ffb020", cream: "#f6f0e2", muted: "#bec8e1", line: "#283660"};
 export const CY = 885, SC = 1.15;          // centro y escala del dibujo en pantalla
 export const GROUND = CY + 110 * SC;       // y del suelo en pantalla
-export const SPEED = {draisine: 300, velocipede: 360, modern: 500}; // px locales/seg
+export const SPEED = {draisine: 300, velocipede: 360, modern: 500, cart: 340, toy: 200}; // px locales/seg
 
 const SKIN = "#f2d2b0", COAT = "#4b63c4", PANTS = "#26336b", SHOE = "#0f1530", DARK = "#0a0f20";
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -156,7 +156,111 @@ export const Modern = ({t, rd = true}) => {
     </g>
   );
 };
-export const ART = {draisine: Draisine, velocipede: Velocipede, modern: Modern};
+
+// ---------- la rueda ----------
+const ClayDefs = () => (
+  <defs>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#8f3f1f" /><stop offset=".45" stopColor="#d4723c" /><stop offset="1" stopColor="#7a3418" /></linearGradient>
+  </defs>
+);
+// torno de alfarero: plato de madera que gira y una vasija que se moldea
+export const Potter = ({t}) => {
+  const spin = t * 3, amp = 40 + 26 * Math.sin(t * 1.4), H = 250, base = 16;
+  const w = (s) => 66 + amp * Math.sin(Math.PI * Math.min(1, s * 1.05)) - (s > 0.6 ? 56 * Math.pow((s - 0.6) / 0.4, 1.5) : 0) + (s > 0.92 ? 22 * ((s - 0.92) / 0.08) : 0);
+  const pt = (s, sgn) => [sgn * w(s), base - s * H];
+  const N = 24, L = [], R = [];
+  for (let i = 0; i <= N; i++) { L.push(pt(i / N, -1)); R.push(pt(i / N, 1)); }
+  const d = "M " + L.map((p) => p.join(" ")).join(" L ") + " L " + R.reverse().map((p) => p.join(" ")).join(" L ") + " Z";
+  const hs = 0.5 + 0.16 * Math.sin(t * 1.4 + 1), hy = base - hs * H, hw = w(hs);
+  const Hand = ({sg}) => (
+    <g>
+      <circle cx={sg * (hw + 30)} cy={hy + 6} r={36} fill={SKIN} stroke={DARK} strokeWidth={3} strokeOpacity={0.4} />
+      {[-28, 0, 28].map((o, i) => <circle key={i} cx={sg * (hw + 2)} cy={hy + o} r={15} fill={SKIN} stroke={DARK} strokeWidth={2} strokeOpacity={0.35} />)}
+      <rect x={sg > 0 ? hw + 50 : -hw - 330} y={hy - 4} width={280} height={44} rx={22} fill={COAT} opacity={0.0} />
+    </g>
+  );
+  return (
+    <g>
+      <Defs /><ClayDefs /><Shadow w={520} />
+      <path d="M -95 110 L 95 110 L 62 40 L -62 40 Z" fill="url(#wood)" stroke={DARK} strokeOpacity={0.5} strokeWidth={4} />
+      <ellipse cx={0} cy={40} rx={190} ry={30} fill="#6b4018" />
+      <rect x={-190} y={22} width={380} height={18} fill="#8a5527" />
+      <ellipse cx={0} cy={22} rx={190} ry={30} fill="url(#wood)" stroke={DARK} strokeOpacity={0.5} strokeWidth={4} />
+      {[0, 1, 2, 3, 4, 5].map((k) => { const a = spin + (k * Math.PI) / 3; return <line key={k} x1={Math.cos(a) * 60} y1={22 + Math.sin(a) * 9} x2={Math.cos(a) * 170} y2={22 + Math.sin(a) * 26} stroke="#5b3a1a" strokeWidth={5} strokeLinecap="round" opacity={0.55} />; })}
+      <path d={d} fill="url(#clay)" stroke={DARK} strokeWidth={4} strokeOpacity={0.5} strokeLinejoin="round" />
+      <ellipse cx={0} cy={base - H} rx={w(1)} ry={10} fill="#4a1d0c" stroke={DARK} strokeOpacity={0.4} strokeWidth={3} />
+      {[0, 1, 2].map((k) => {
+        const phi = spin * 0.9 + (k * 2 * Math.PI) / 3, c = Math.cos(phi);
+        if (c <= 0.05) return null;
+        const pts = Array.from({length: 13}).map((_, i) => { const s = 0.04 + (i / 12) * 0.9; return [Math.sin(phi) * w(s), base - s * H].join(","); }).join(" ");
+        return <polyline key={k} points={pts} fill="none" stroke="#ffd7a8" strokeWidth={5} strokeLinecap="round" opacity={0.35 * c} />;
+      })}
+      <path d={`M ${-w(0.5) + 12} ${base - 0.5 * H} Q ${-w(0.5) + 6} ${base - 0.75 * H} ${-w(0.8) + 8} ${base - 0.9 * H}`} fill="none" stroke="#fff" strokeWidth={5} opacity={0.18} strokeLinecap="round" />
+      <Hand sg={-1} /><Hand sg={1} />
+    </g>
+  );
+};
+// rueda maciza de tablones (como la de Liubliana)
+const SolidWheel = ({r, ang}) => (
+  <g>
+    <circle r={r + 4} fill={DARK} opacity={0.5} />
+    <circle r={r} fill="url(#wood)" stroke="#5b3a1a" strokeWidth={6} />
+    <g transform={`rotate(${(ang * 180) / Math.PI})`}>
+      {[-0.36, 0, 0.36].map((o, i) => <line key={i} x1={-r * 0.97} y1={o * r} x2={r * 0.97} y2={o * r} stroke="#5b3a1a" strokeWidth={4} opacity={0.6} strokeLinecap="round" clipPath="none" />)}
+      <rect x={-r * 0.34} y={-r * 0.12} width={r * 0.68} height={r * 0.24} rx={10} fill={DARK} opacity={0.75} />
+    </g>
+    <circle r={r * 0.2} fill="#8a5527" stroke="#4a2c10" strokeWidth={5} /><circle r={r * 0.07} fill="#4a2c10" />
+    <path d={`M ${-r * 0.8} ${-r * 0.5} A ${r} ${r} 0 0 1 ${-r * 0.2} ${-r * 0.95}`} fill="none" stroke="#fff" strokeWidth={4} opacity={0.25} strokeLinecap="round" />
+  </g>
+);
+// carreta prehistorica empujada a mano
+export const Cart = ({t}) => {
+  const v = SPEED.cart, ang = (v * t) / 110, phase = t % 1, hip = [-330, -172];
+  const foot = (u) => u < 0.5 ? [hip[0] + 85 - 170 * (u / 0.5) + 10, 106] : [hip[0] - 85 + 170 * ((u - 0.5) / 0.5), 106 - 62 * Math.sin(Math.PI * ((u - 0.5) / 0.5))];
+  const R = rider({hip, shoulder: [-296, -338], footA: foot(phase), footB: foot((phase + 0.5) % 1), handA: [-222, -226], hat: null, l1: 160, l2: 150});
+  const bob = Math.sin(t * 13) * 2;
+  return (
+    <g>
+      <Defs /><ClayDefs /><Shadow w={700} /><Dust t={t} x={-120} speed={v} />
+      {R.back}
+      <Tube a={[-150, -118]} b={[-222, -226]} w={14} fill="url(#wood)" />
+      <g transform={`translate(0,${bob})`}>
+        <g transform="translate(70,0)"><SolidWheel r={110} ang={ang} /></g>
+        <rect x={-160} y={-146} width={420} height={34} rx={8} fill="url(#wood)" stroke="#4a2c10" strokeWidth={4} />
+        <rect x={-50} y={-6} width={240} height={14} rx={7} fill="#6b4018" stroke={DARK} strokeOpacity={0.4} />
+        {[[-10, 1], [100, 1.12], [200, 0.9]].map(([x, sc], i) => (
+          <g key={i} transform={`translate(${x},-146) scale(${sc})`}><path d="M -30 0 Q -52 -50 -22 -86 L 22 -86 Q 52 -50 30 0 Z" fill="url(#clay)" stroke={DARK} strokeOpacity={0.5} strokeWidth={3} /><ellipse cx={0} cy={-86} rx={22} ry={6} fill="#4a1d0c" /></g>
+        ))}
+      </g>
+      {R.front}
+    </g>
+  );
+};
+// juguete con ruedas, tirado de un hilo
+export const Toy = ({t}) => {
+  const v = SPEED.toy, ang = (v * t) / 44, bob = Math.sin(t * 9) * 3;
+  return (
+    <g>
+      <Defs /><ClayDefs /><Shadow w={560} /><Dust t={t} x={-190} speed={v} />
+      <g transform={`translate(0,${bob})`}>
+        <line x1={-150} y1={72} x2={150} y2={72} stroke="#4a2c10" strokeWidth={9} strokeLinecap="round" />
+        <rect x={-190} y={8} width={380} height={30} rx={10} fill="url(#wood)" stroke={DARK} strokeOpacity={0.5} strokeWidth={4} />
+        {[-110, 110].map((x, i) => <g key={i}><rect x={x - 14} y={-20} width={28} height={36} rx={8} fill="url(#clay)" stroke={DARK} strokeOpacity={0.45} strokeWidth={3} /></g>)}
+        <path d="M -190 -60 Q -235 -110 -205 -150" fill="none" stroke="#b9561f" strokeWidth={20} strokeLinecap="round" />
+        <ellipse cx={0} cy={-62} rx={170} ry={74} fill="url(#clay)" stroke={DARK} strokeOpacity={0.5} strokeWidth={4} />
+        <path d="M -90 -120 Q -80 -70 -90 -14 M 0 -134 Q 12 -70 0 -6 M 90 -120 Q 100 -70 90 -14" fill="none" stroke={C.amber} strokeWidth={9} strokeLinecap="round" opacity={0.85} />
+        <circle cx={168} cy={-118} r={58} fill="url(#clay)" stroke={DARK} strokeOpacity={0.5} strokeWidth={4} />
+        <ellipse cx={218} cy={-104} rx={30} ry={22} fill="#e0894f" stroke={DARK} strokeOpacity={0.4} strokeWidth={3} />
+        <circle cx={226} cy={-110} r={7} fill={DARK} />
+        <path d="M 140 -168 L 128 -226 L 176 -176 Z" fill="#b9561f" stroke={DARK} strokeOpacity={0.5} strokeWidth={3} strokeLinejoin="round" />
+        <circle cx={186} cy={-132} r={8} fill={DARK} /><circle cx={189} cy={-135} r={2.5} fill="#fff" />
+        {[-120, 120].map((x, i) => <g key={i} transform={`translate(${x},68)`}><Wheel r={44} spokes={6} ang={ang} wood /></g>)}
+        <path d="M 250 -70 Q 330 -40 400 -60" fill="none" stroke={C.cream} strokeWidth={4} opacity={0.8} />
+      </g>
+    </g>
+  );
+};
+export const ART = {draisine: Draisine, velocipede: Velocipede, modern: Modern, potter: Potter, cart: Cart, toy: Toy};
 
 // 'both' = dos dibujos apilados (sin jinete). Devuelve SVG centrado en (540, CY).
 export const Art = ({kind, t}) => {
