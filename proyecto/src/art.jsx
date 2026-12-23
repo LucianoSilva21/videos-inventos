@@ -304,7 +304,71 @@ export const BulbDim = ({t}) => <Bulb t={t} mode="dim" fil="paper" />;
 export const BulbBurn = ({t}) => <Bulb t={t} mode="burn" fil="paper" />;
 export const BulbBamboo = ({t}) => <Bulb t={t} mode="bright" fil="bamboo" />;
 
-export const ART = {draisine: Draisine, velocipede: Velocipede, modern: Modern, potter: Potter, cart: Cart, toy: Toy, bulbflicker: BulbFlicker, bulbdim: BulbDim, bulbburn: BulbBurn, bulbbamboo: BulbBamboo};
+// ---------- telefono ----------
+const Person = ({x, flip = 1, talk = 0, t = 0, hair = "#3a2a1c"}) => (
+  <g transform={`translate(${x},0) scale(${flip},1)`}>
+    <path d="M -62 118 Q -66 40 -34 22 L 34 22 Q 66 40 62 118 Z" fill={COAT} stroke={DARK} strokeOpacity={0.5} strokeWidth={4} />
+    <path d="M -14 22 L 0 70 L 14 22 Z" fill="#f6f0e2" /><path d="M -5 34 L 0 62 L 5 34 Z" fill="#8a3b3b" />
+    <rect x={-13} y={4} width={26} height={22} rx={8} fill={SKIN} />
+    <circle cx={0} cy={-26} r={36} fill={SKIN} stroke={DARK} strokeOpacity={0.45} strokeWidth={4} />
+    <path d="M -37 -30 Q -34 -72 4 -68 Q 40 -66 37 -28 Q 26 -52 -2 -50 Q -26 -50 -37 -30 Z" fill={hair} />
+    <circle cx={14} cy={-28} r={4.5} fill={DARK} />
+    <path d={`M 8 -8 Q 18 ${-4 + talk * Math.abs(Math.sin(t * 11)) * 8} 28 -10`} fill="none" stroke="#7a3b2e" strokeWidth={4} strokeLinecap="round" />
+  </g>
+);
+const Horn = ({t, active}) => (
+  <g>
+    <rect x={-70} y={-40} width={140} height={110} rx={12} fill="url(#wood)" stroke="#4a2c10" strokeWidth={4} />
+    <rect x={-48} y={-22} width={96} height={20} rx={5} fill="#5a3515" opacity={0.7} />
+    <path d="M -70 -16 L -150 -62 L -150 42 L -70 28 Z" fill="url(#brass)" stroke={DARK} strokeOpacity={0.55} strokeWidth={4} strokeLinejoin="round" />
+    <ellipse cx={-150} cy={-10} rx={14} ry={52} fill="#3a2a0e" stroke={DARK} strokeOpacity={0.5} strokeWidth={3} />
+    <ellipse cx={-153} cy={-12} rx={5} ry={36} fill="#000" opacity={0.35} />
+    <circle cx={30} cy={34} r={11} fill="url(#gold)" stroke={DARK} strokeOpacity={0.5} strokeWidth={3} /><circle cx={-8} cy={34} r={11} fill="url(#gold)" stroke={DARK} strokeOpacity={0.5} strokeWidth={3} />
+    {active && [0, 1, 2].map((i) => { const k = ((t * 1.4 + i / 3) % 1); return <path key={i} d={`M ${-170 - k * 110} ${-10 - 20 - k * 70} Q ${-170 - k * 110 - 26} -10 ${-170 - k * 110} ${-10 + 20 + k * 70}`} fill="none" stroke={C.amber} strokeWidth={8} strokeLinecap="round" opacity={1 - k} />; })}
+  </g>
+);
+export const Phone = ({t}) => (
+  <g>
+    <Defs /><GlowDefs /><Shadow w={560} />
+    <g transform="translate(110,-40) scale(1.5)">
+      <rect x={-34} y={70} width={68} height={50} rx={6} fill="#4a2c10" /><rect x={-80} y={112} width={160} height={14} rx={7} fill="#3a2008" />
+      <Horn t={t} active />
+    </g>
+    <Person x={-230} t={t} talk={1} />
+    <path d="M 110 150 Q 190 230 330 215" fill="none" stroke="#161c36" strokeWidth={7} strokeLinecap="round" />
+  </g>
+);
+const PhoneWire = ({t, mode}) => {
+  const bob = Math.sin(t * 6) * 2;
+  const pts = (u) => { const x = -300 + 600 * u, y = -130 + 120 * Math.sin(Math.PI * u) * -1 + 8 * Math.sin(u * 20 - t * 8); return [x, y]; };
+  const path = Array.from({length: 41}).map((_, i) => pts(i / 40)).map((p, i) => `${i ? "L" : "M"} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+  const small = (x, flip) => (
+    <g transform={`translate(${x},20) scale(${flip * 0.9},0.9)`}>
+      <rect x={-52} y={0} width={104} height={74} rx={10} fill="url(#wood)" stroke="#4a2c10" strokeWidth={4} />
+      <circle cx={-18} cy={54} r={8} fill="url(#gold)" /><circle cx={18} cy={54} r={8} fill="url(#gold)" />
+      <path d="M -52 14 L -112 -14 L -112 52 L -52 40 Z" fill="url(#brass)" stroke={DARK} strokeOpacity={0.5} strokeWidth={3} strokeLinejoin="round" />
+    </g>
+  );
+  return (
+    <g>
+      <Defs /><GlowDefs /><Shadow w={760} />
+      <rect x={-30} y={-250} width={60} height={380} fill="#6b3a30" stroke={DARK} strokeOpacity={0.5} strokeWidth={4} />
+      {[-220, -150, -80, -10, 60, 120].map((y, i) => <g key={i}><line x1={-30} y1={y} x2={30} y2={y} stroke="#3a1c18" strokeWidth={4} />{[0, 1].map((j) => <line key={j} x1={-30 + (i % 2 ? 15 : 30) + j * 30} y1={y} x2={-30 + (i % 2 ? 15 : 30) + j * 30} y2={y + 70} stroke="#3a1c18" strokeWidth={3} opacity={0.7} />)}</g>)}
+      <g transform={`translate(0,${bob})`}>
+        <Person x={-300} t={t} talk={mode === "call" ? 1 : 0.3} />
+        <Person x={300} flip={-1} hair="#5a4a3a" t={t} />
+      </g>
+      {small(-170, 1)}{small(170, -1)}
+      <path d={path} fill="none" stroke={DARK} strokeWidth={13} opacity={0.5} strokeLinecap="round" transform="translate(0,90)" />
+      <path d={path} fill="none" stroke="#c9a15a" strokeWidth={7} strokeLinecap="round" transform="translate(0,90)" />
+      {[0, 1, 2, 3].map((i) => { const u = ((t * 0.55 + i / 4) % 1), p = pts(u); return <g key={i} transform={`translate(${p[0]},${p[1] + 90})`}><circle r={30} fill="url(#halo)" /><circle r={9} fill={C.amber} /></g>; })}
+    </g>
+  );
+};
+export const PhoneWireA = ({t}) => <PhoneWire t={t} mode="wait" />;
+export const PhoneWireB = ({t}) => <PhoneWire t={t} mode="call" />;
+
+export const ART = {phone: Phone, phonewire: PhoneWireA, phonecall: PhoneWireB, draisine: Draisine, velocipede: Velocipede, modern: Modern, potter: Potter, cart: Cart, toy: Toy, bulbflicker: BulbFlicker, bulbdim: BulbDim, bulbburn: BulbBurn, bulbbamboo: BulbBamboo};
 
 // 'both' = dos dibujos apilados (sin jinete). Devuelve SVG centrado en (540, CY).
 export const Art = ({kind, t}) => {

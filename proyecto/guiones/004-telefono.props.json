@@ -1,0 +1,351 @@
+{
+ "scenes": [
+  {
+   "start": 0.0,
+   "end": 2.83,
+   "art": "phone",
+   "tag": "",
+   "slam": "NUEVE\nPALABRAS"
+  },
+  {
+   "start": 2.83,
+   "end": 8.409,
+   "art": "phone",
+   "tag": "1876",
+   "slam": ""
+  },
+  {
+   "start": 8.409,
+   "end": 11.698,
+   "art": "phonewire",
+   "tag": "",
+   "slam": ""
+  },
+  {
+   "start": 11.698,
+   "end": 12.799,
+   "art": "phonewire",
+   "tag": "",
+   "slam": ""
+  },
+  {
+   "start": 12.799,
+   "end": 15.583,
+   "art": "phonecall",
+   "tag": "",
+   "slam": "VENGA\nAQUÍ"
+  },
+  {
+   "start": 15.583,
+   "end": 18.77,
+   "art": "phonecall",
+   "tag": "",
+   "slam": ""
+  },
+  {
+   "start": 18.77,
+   "end": 20.536,
+   "art": "phone",
+   "tag": "",
+   "slam": ""
+  }
+ ],
+ "words": [
+  {
+   "w": "La",
+   "start": 0.08,
+   "end": 0.255,
+   "emph": false
+  },
+  {
+   "w": "primera",
+   "start": 0.255,
+   "end": 0.722,
+   "emph": false
+  },
+  {
+   "w": "llamada",
+   "start": 0.722,
+   "end": 1.189,
+   "emph": false
+  },
+  {
+   "w": "tuvo",
+   "start": 1.189,
+   "end": 1.48,
+   "emph": false
+  },
+  {
+   "w": "nueve",
+   "start": 1.48,
+   "end": 1.83,
+   "emph": true
+  },
+  {
+   "w": "palabras.",
+   "start": 1.83,
+   "end": 2.53,
+   "emph": false
+  },
+  {
+   "w": "Boston,",
+   "start": 2.83,
+   "end": 3.439,
+   "emph": false
+  },
+  {
+   "w": "1876.",
+   "start": 3.439,
+   "end": 4.658,
+   "emph": false
+  },
+  {
+   "w": "Alexander",
+   "start": 4.658,
+   "end": 5.334,
+   "emph": false
+  },
+  {
+   "w": "Graham",
+   "start": 5.334,
+   "end": 5.808,
+   "emph": false
+  },
+  {
+   "w": "Bell",
+   "start": 5.808,
+   "end": 6.146,
+   "emph": true
+  },
+  {
+   "w": "habla",
+   "start": 6.146,
+   "end": 6.552,
+   "emph": false
+  },
+  {
+   "w": "frente",
+   "start": 6.552,
+   "end": 7.026,
+   "emph": false
+  },
+  {
+   "w": "a",
+   "start": 7.026,
+   "end": 7.161,
+   "emph": false
+  },
+  {
+   "w": "su",
+   "start": 7.161,
+   "end": 7.364,
+   "emph": false
+  },
+  {
+   "w": "aparato.",
+   "start": 7.364,
+   "end": 8.109,
+   "emph": false
+  },
+  {
+   "w": "Su",
+   "start": 8.409,
+   "end": 8.572,
+   "emph": false
+  },
+  {
+   "w": "ayudante,",
+   "start": 8.572,
+   "end": 9.17,
+   "emph": false
+  },
+  {
+   "w": "Watson,",
+   "start": 9.17,
+   "end": 9.659,
+   "emph": true
+  },
+  {
+   "w": "está",
+   "start": 9.659,
+   "end": 9.931,
+   "emph": false
+  },
+  {
+   "w": "en",
+   "start": 9.931,
+   "end": 10.094,
+   "emph": false
+  },
+  {
+   "w": "el",
+   "start": 10.094,
+   "end": 10.257,
+   "emph": false
+  },
+  {
+   "w": "cuarto",
+   "start": 10.257,
+   "end": 10.637,
+   "emph": false
+  },
+  {
+   "w": "de",
+   "start": 10.637,
+   "end": 10.8,
+   "emph": false
+  },
+  {
+   "w": "al",
+   "start": 10.8,
+   "end": 10.963,
+   "emph": false
+  },
+  {
+   "w": "lado.",
+   "start": 10.963,
+   "end": 11.398,
+   "emph": false
+  },
+  {
+   "w": "¿Qué",
+   "start": 11.698,
+   "end": 11.912,
+   "emph": false
+  },
+  {
+   "w": "le",
+   "start": 11.912,
+   "end": 12.072,
+   "emph": false
+  },
+  {
+   "w": "dice?",
+   "start": 12.072,
+   "end": 12.499,
+   "emph": true
+  },
+  {
+   "w": "«Señor",
+   "start": 12.799,
+   "end": 13.154,
+   "emph": false
+  },
+  {
+   "w": "Watson,",
+   "start": 13.154,
+   "end": 13.686,
+   "emph": false
+  },
+  {
+   "w": "venga",
+   "start": 13.686,
+   "end": 14.041,
+   "emph": true
+  },
+  {
+   "w": "aquí.",
+   "start": 14.041,
+   "end": 14.514,
+   "emph": true
+  },
+  {
+   "w": "Quiero",
+   "start": 14.514,
+   "end": 14.928,
+   "emph": false
+  },
+  {
+   "w": "verlo.»",
+   "start": 14.928,
+   "end": 15.283,
+   "emph": false
+  },
+  {
+   "w": "Una",
+   "start": 15.583,
+   "end": 15.819,
+   "emph": false
+  },
+  {
+   "w": "pared",
+   "start": 15.819,
+   "end": 16.172,
+   "emph": false
+  },
+  {
+   "w": "ya",
+   "start": 16.172,
+   "end": 16.349,
+   "emph": false
+  },
+  {
+   "w": "no",
+   "start": 16.349,
+   "end": 16.526,
+   "emph": false
+  },
+  {
+   "w": "alcanzaba",
+   "start": 16.526,
+   "end": 17.115,
+   "emph": false
+  },
+  {
+   "w": "para",
+   "start": 17.115,
+   "end": 17.41,
+   "emph": false
+  },
+  {
+   "w": "frenar",
+   "start": 17.41,
+   "end": 17.822,
+   "emph": false
+  },
+  {
+   "w": "una",
+   "start": 17.822,
+   "end": 18.058,
+   "emph": false
+  },
+  {
+   "w": "voz.",
+   "start": 18.058,
+   "end": 18.47,
+   "emph": true
+  },
+  {
+   "w": "¿A",
+   "start": 18.77,
+   "end": 18.889,
+   "emph": false
+  },
+  {
+   "w": "quién",
+   "start": 18.889,
+   "end": 19.246,
+   "emph": false
+  },
+  {
+   "w": "llamaste",
+   "start": 19.246,
+   "end": 19.781,
+   "emph": true
+  },
+  {
+   "w": "vos",
+   "start": 19.781,
+   "end": 20.019,
+   "emph": false
+  },
+  {
+   "w": "hoy?",
+   "start": 20.019,
+   "end": 20.436,
+   "emph": false
+  }
+ ],
+ "audio": "audio/004-telefono.mp3",
+ "total": 21.536
+}

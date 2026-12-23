@@ -1,0 +1,12 @@
+{
+ "tema": "El teléfono",
+ "scenes": [
+  {"text": "La primera llamada tuvo nueve palabras.", "art": "phone", "speed": 1.0, "pause": 0.3, "emph": ["nueve"], "slam": "NUEVE\nPALABRAS"},
+  {"text": "Boston, 1876. Alexander Graham Bell habla frente a su aparato.", "say": "Boston, mil ochocientos setenta y seis. Alexander Graham Bell habla frente a su aparato.", "art": "phone", "tag": "1876", "speed": 1.0, "pause": 0.3, "emph": ["Bell"]},
+  {"text": "Su ayudante, Watson, está en el cuarto de al lado.", "art": "phonewire", "speed": 1.0, "pause": 0.3, "emph": ["Watson,"]},
+  {"text": "¿Qué le dice?", "art": "phonewire", "speed": 1.0, "pause": 0.3, "emph": ["dice?"]},
+  {"text": "«Señor Watson, venga aquí. Quiero verlo.»", "art": "phonecall", "speed": 1.0, "pause": 0.3, "emph": ["venga", "aquí."], "slam": "VENGA\nAQUÍ"},
+  {"text": "Una pared ya no alcanzaba para frenar una voz.", "art": "phonecall", "speed": 1.0, "pause": 0.3, "emph": ["voz."]},
+  {"text": "¿A quién llamaste vos hoy?", "art": "phone", "speed": 1.0, "pause": 0.1, "emph": ["llamaste"]}
+ ]
+}
