@@ -46,7 +46,7 @@ const Captions = ({words, t, fps}) => {
   const pop = spring({frame: (t - cs) * fps, fps, config: {damping: 8, stiffness: 260}});
   const tilt = ((idx % 3) - 1) * 1.4;
   return (
-    <div style={{position: "absolute", top: 1090, left: 70, right: 70, textAlign: "center", fontFamily: "Poppins", fontWeight: 700, fontSize: c.reduce((n, w) => n + w.w.length, 0) > 15 ? 92 : 104, lineHeight: 1.12, transform: `scale(${0.6 + 0.4 * pop}) rotate(${tilt * pop}deg)`, opacity: clamp01(pop * 2), textShadow: "0 6px 24px rgba(0,0,0,.55)"}}>
+    <div style={{position: "absolute", top: 1260, left: 70, right: 70, textAlign: "center", fontFamily: "Poppins", fontWeight: 700, fontSize: c.reduce((n, w) => n + w.w.length, 0) > 15 ? 92 : 104, lineHeight: 1.12, transform: `scale(${0.6 + 0.4 * pop}) rotate(${tilt * pop}deg)`, opacity: clamp01(pop * 2), textShadow: "0 6px 24px rgba(0,0,0,.55)"}}>
       {c.map((w, i) => {
         const spoken = t >= w.start, active = t >= w.start && t < w.end + 0.05;
         const color = w.emph ? C.amber : active ? C.amber : spoken ? C.cream : "rgba(246,240,226,.38)";
@@ -92,7 +92,7 @@ const SceneArt = ({sc, t}) => {
   const s = 1 + 0.12 * p, dx = (p - 0.5) * 36 * (sc.dir || 1), bob = Math.sin(t * 13) * 4;
   return (
     <svg width={1080} height={1920} style={{position: "absolute", opacity: op}}>
-      <g transform={`translate(540 885) rotate(${rot}) scale(${sIn * s}) translate(${-540 + dx} ${-885 + bob})`}>
+      <g transform={`translate(540 1055) rotate(${rot}) scale(${sIn * s}) translate(${-540 + dx} ${-1055 + bob})`}>
         <Motion t={t} kind={sc.art} /><Art kind={sc.art} t={t} />
       </g>
     </svg>
@@ -105,7 +105,7 @@ const Slam = ({sc, t, fps}) => {
   const pop = spring({frame: dt * fps, fps, config: {damping: 7, stiffness: 240}});
   const shakeX = Math.sin(dt * 90) * 10 * Math.exp(-dt * 12);
   return (
-    <div style={{position: "absolute", top: 40, width: "100%", textAlign: "center", whiteSpace: "pre-line", fontFamily: "Poppins", fontWeight: 700, fontSize: 124, lineHeight: 1.0, color: C.amber, letterSpacing: -2,
+    <div style={{position: "absolute", top: 210, width: "100%", textAlign: "center", whiteSpace: "pre-line", fontFamily: "Poppins", fontWeight: 700, fontSize: 124, lineHeight: 1.0, color: C.amber, letterSpacing: -2,
       transform: `translateX(${shakeX}px) scale(${1.7 - 0.7 * pop}) rotate(${(1 - pop) * -5}deg)`, opacity: 1,
       textShadow: `0 0 50px rgba(255,176,32,.55), 0 10px 0 rgba(0,0,0,.35)`}}>{sc.slam}</div>
   );
@@ -119,8 +119,8 @@ const Burst = ({starts, t}) => {
     <>
       <AbsoluteFill style={{background: "#fff", opacity: (first ? 0.3 : 0.25) * Math.exp(-dt * 20), pointerEvents: "none"}} />
       <svg width={1080} height={1920} style={{position: "absolute"}}>
-        <circle cx={540} cy={885} r={90 + dt * 2200} fill="none" stroke={C.amber} strokeWidth={18 * Math.exp(-dt * 5)} opacity={0.85 * Math.exp(-dt * 6)} />
-        <circle cx={540} cy={885} r={40 + dt * 1500} fill="none" stroke={C.cream} strokeWidth={8 * Math.exp(-dt * 6)} opacity={0.6 * Math.exp(-dt * 7)} />
+        <circle cx={540} cy={1055} r={90 + dt * 2200} fill="none" stroke={C.amber} strokeWidth={18 * Math.exp(-dt * 5)} opacity={0.85 * Math.exp(-dt * 6)} />
+        <circle cx={540} cy={1055} r={40 + dt * 1500} fill="none" stroke={C.cream} strokeWidth={8 * Math.exp(-dt * 6)} opacity={0.6 * Math.exp(-dt * 7)} />
       </svg>
     </>
   );
@@ -128,12 +128,12 @@ const Burst = ({starts, t}) => {
 const Tag = ({sc, t, fps}) => {
   if (!sc.tag || t < sc.start || t > sc.end + 0.1) return null;
   const pop = spring({frame: (t - sc.start) * fps, fps, config: {damping: 9, stiffness: 160}});
-  return <div style={{position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Poppins", fontWeight: 700, fontSize: 118, color: C.amber, transform: `scale(${0.5 + 0.5 * pop})`, opacity: clamp01(pop * 2)}}>{sc.tag}</div>;
+  return <div style={{position: "absolute", top: 290, width: "100%", textAlign: "center", fontFamily: "Poppins", fontWeight: 700, fontSize: 118, color: C.amber, transform: `scale(${0.5 + 0.5 * pop})`, opacity: clamp01(pop * 2)}}>{sc.tag}</div>;
 };
 
 const Invento2 = ({scenes, words, audio, total}) => {
   const f = useCurrentFrame(), {fps} = useVideoConfig(), t = f / fps, prog = clamp01(t / total);
-  const cta = clamp01((t - (total - 1.5)) / 0.4);
+  const cta = clamp01((t - (total - 1.1)) / 0.3);
   const starts = scenes.map((sc) => sc.start);
   let sdt = 99; starts.forEach((st) => { const d = t - st; if (d >= 0 && d < sdt) sdt = d; });
   const amp = 16 * Math.exp(-sdt * 9), shx = Math.sin(sdt * 75) * amp, shy = Math.cos(sdt * 91) * amp * 0.7;
@@ -148,11 +148,7 @@ const Invento2 = ({scenes, words, audio, total}) => {
       </AbsoluteFill>
       <Burst starts={starts} t={t} />
       <Captions words={words} t={t} fps={fps} />
-      <div style={{position: "absolute", top: 1390, width: "100%", textAlign: "center", fontFamily: "Poppins", fontWeight: 700, fontSize: 52, color: C.amber, letterSpacing: 4, opacity: cta, transform: `translateY(${(1 - cta) * 20}px)`}}>SEGUINOS · ASÍ NACIÓ</div>
-      <svg width={1080} height={1920} style={{position: "absolute"}}>
-        <line x1={140} y1={1560} x2={940} y2={1560} stroke={C.line} strokeWidth={6} />
-        <line x1={140} y1={1560} x2={140 + 800 * prog} y2={1560} stroke={C.amber} strokeWidth={6} />
-      </svg>
+      <div style={{position: "absolute", top: 1540, width: "100%", textAlign: "center", fontFamily: "Poppins", fontWeight: 700, fontSize: 52, color: C.amber, letterSpacing: 4, opacity: cta, transform: `translateY(${(1 - cta) * 20}px)`}}>SEGUINOS · ASÍ NACIÓ</div>
       <Audio src={staticFile(audio)} />
     </AbsoluteFill>
   );

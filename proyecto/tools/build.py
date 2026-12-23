@@ -63,7 +63,7 @@ def main(path):
     _rows = k.voices[VOICE][:, 0, :]
     VSTYLE = np.tile(_rows[50:130].mean(0, keepdims=True)[None], (510, 1, 1)).astype(np.float32)
     voice, scenes, words_out = [], [], []
-    cur = 0.25; voice.append(np.zeros(int(cur * SR), dtype=np.float32))
+    cur = 0.08; voice.append(np.zeros(int(cur * SR), dtype=np.float32))
     for sc in g["scenes"]:
         say = sc.get("say", sc["text"])
         s, _ = k.create(say, voice=VSTYLE, speed=0.96, lang="es")
@@ -78,8 +78,10 @@ def main(path):
         cur = start + dur + pause
         scenes.append({"start": round(start - 0.0, 3), "end": round(cur, 3), "art": sc["art"], "tag": sc.get("tag", ""), "slam": sc.get("slam", "")})
     scenes[0]["start"] = 0.0
-    total = round(cur + 1.5, 3)
-    v = np.concatenate(voice); v = np.concatenate([v, np.zeros(int(1.5 * SR), dtype=np.float32)])
+    total = round(cur + 1.0, 3)
+    if total > 23.5:
+        print(f"DEMASIADO LARGO: {total} s. Objetivo 18-22 s: recorta el guion (menos escenas o frases mas cortas)."); sys.exit(2)
+    v = np.concatenate(voice); v = np.concatenate([v, np.zeros(int(1.0 * SR), dtype=np.float32)])
     tmp = os.path.join(root, "out"); os.makedirs(tmp, exist_ok=True)
     sf.write(f"{tmp}/{name}-voz.wav", v, SR)
     # voz: calida (graves +, agudos suaves), comprimida, sala muy leve

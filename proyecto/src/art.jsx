@@ -1,7 +1,7 @@
 import React from "react";
 
 export const C = {navy: "#0b1226", amber: "#ffb020", cream: "#f6f0e2", muted: "#bec8e1", line: "#283660"};
-export const CY = 885, SC = 1.15;          // centro y escala del dibujo en pantalla
+export const CY = 1055, SC = 1.15;          // centro y escala del dibujo en pantalla
 export const GROUND = CY + 110 * SC;       // y del suelo en pantalla
 export const SPEED = {draisine: 300, velocipede: 360, modern: 500, cart: 340, toy: 200}; // px locales/seg
 
@@ -264,6 +264,6 @@ export const ART = {draisine: Draisine, velocipede: Velocipede, modern: Modern, 
 
 // 'both' = dos dibujos apilados (sin jinete). Devuelve SVG centrado en (540, CY).
 export const Art = ({kind, t}) => {
-  if (kind === "both") return (<><g transform="translate(540,520) scale(0.85)"><Draisine t={t} rd={false} /></g><g transform="translate(540,930) scale(0.85)"><Modern t={t} rd={false} /></g></>);
+  if (kind === "both") return (<><g transform="translate(540,690) scale(0.85)"><Draisine t={t} rd={false} /></g><g transform="translate(540,1100) scale(0.85)"><Modern t={t} rd={false} /></g></>);
   const A = ART[kind] || Draisine; return <g transform={`translate(540,${CY}) scale(${SC})`}><A t={t} /></g>;
 };
