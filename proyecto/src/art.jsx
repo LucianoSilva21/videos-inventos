@@ -260,7 +260,51 @@ export const Toy = ({t}) => {
     </g>
   );
 };
-export const ART = {draisine: Draisine, velocipede: Velocipede, modern: Modern, potter: Potter, cart: Cart, toy: Toy};
+
+// ---------- bombilla ----------
+const GlowDefs = () => (
+  <defs>
+    <radialGradient id="halo"><stop offset="0" stopColor="#ffd36b" stopOpacity=".9" /><stop offset=".5" stopColor="#ffb020" stopOpacity=".25" /><stop offset="1" stopColor="#ffb020" stopOpacity="0" /></radialGradient>
+    <radialGradient id="inner"><stop offset="0" stopColor="#fff4c8" stopOpacity="1" /><stop offset="1" stopColor="#ffb020" stopOpacity=".35" /></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#cfe0ff" stopOpacity=".30" /><stop offset="1" stopColor="#7d93d6" stopOpacity=".10" /></linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#8a6a2a" /><stop offset=".4" stopColor="#e8c068" /><stop offset="1" stopColor="#6e5120" /></linearGradient>
+  </defs>
+);
+const intensity = (mode, t) => {
+  if (mode === "flicker") { const f = Math.sin(t * 23) * Math.sin(t * 7.7); return f > 0.55 ? 1 : f > 0 ? 0.4 : 0.08; }
+  if (mode === "dim") return 0.4 + 0.12 * Math.sin(t * 13) * Math.sin(t * 4);
+  if (mode === "burn") { const ph = t % 3.2; return ph < 2.4 ? 0.88 + 0.08 * Math.sin(t * 9) : ph < 2.9 ? Math.max(0.05, 0.88 * (1 - (ph - 2.4) / 0.5) * (0.6 + 0.4 * Math.sin(t * 40))) : 0.05 + 0.8 * ((ph - 2.9) / 0.3); }
+  return 0.96 + 0.04 * Math.sin(t * 4);
+};
+const Bulb = ({t, mode, fil}) => {
+  const I = clamp(intensity(mode, t), 0, 1), cy = -110;
+  const glassPath = "M -60 20 L -60 -8 C -122 -38 -140 -78 -140 -110 A 140 140 0 1 1 140 -110 C 140 -78 122 -38 60 -8 L 60 20 Z";
+  const fpath = fil === "bamboo" ? "M -22 -56 C -30 -150 30 -150 22 -56" : "M -22 -56 C -34 -118 34 -118 22 -56";
+  const hot = `rgb(${Math.round(90 + 165 * I)},${Math.round(58 + 180 * I)},${Math.round(30 + 150 * I)})`;
+  return (
+    <g transform="translate(0 110) scale(1.55) translate(0 -110)">
+      <GlowDefs /><Defs /><Shadow w={420} />
+      <circle cx={0} cy={cy} r={480} fill="url(#halo)" opacity={0.55 * I} />
+      {Array.from({length: 14}).map((_, i) => { const a = (i * 2 * Math.PI) / 14 + t * 0.25, r1 = 175, r2 = 175 + 70 * I * (i % 2 ? 0.7 : 1); return <line key={i} x1={Math.cos(a) * r1} y1={cy + Math.sin(a) * r1} x2={Math.cos(a) * r2} y2={cy + Math.sin(a) * r2} stroke={C.amber} strokeWidth={7} strokeLinecap="round" opacity={0.55 * I} />; })}
+      <path d={glassPath} fill="url(#inner)" opacity={0.12 + 0.55 * I} />
+      <path d={glassPath} fill="url(#glass)" stroke="#dfe8ff" strokeWidth={5} strokeOpacity={0.55} strokeLinejoin="round" />
+      <line x1={-14} y1={20} x2={-22} y2={-56} stroke="#8a93b0" strokeWidth={5} strokeLinecap="round" /><line x1={14} y1={20} x2={22} y2={-56} stroke="#8a93b0" strokeWidth={5} strokeLinecap="round" />
+      <path d={fpath} fill="none" stroke={C.amber} strokeWidth={(fil === "bamboo" ? 26 : 18) + 22 * I} strokeLinecap="round" opacity={0.35 * I} />
+      <path d={fpath} fill="none" stroke={hot} strokeWidth={fil === "bamboo" ? 14 : 8} strokeLinecap="round" />
+      {fil === "bamboo" && [0.3, 0.6].map((k, i) => <circle key={i} cx={(i ? 24 : -26) * 0.9} cy={-56 - 78 * k} r={4} fill="#fff" opacity={0.25 + 0.4 * I} />)}
+      <path d="M -108 -150 A 110 110 0 0 1 -50 -224" fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={0.3} />
+      <ellipse cx={-84} cy={-96} rx={9} ry={26} fill="#fff" opacity={0.16} transform="rotate(25 -84 -96)" />
+      <rect x={-62} y={18} width={124} height={92} rx={14} fill="url(#brass)" stroke={DARK} strokeOpacity={0.55} strokeWidth={4} />
+      {[0, 1, 2, 3].map((i) => <line key={i} x1={-62} y1={36 + i * 20} x2={62} y2={30 + i * 20} stroke={DARK} strokeOpacity={0.35} strokeWidth={5} />)}
+    </g>
+  );
+};
+export const BulbFlicker = ({t}) => <Bulb t={t} mode="flicker" fil="paper" />;
+export const BulbDim = ({t}) => <Bulb t={t} mode="dim" fil="paper" />;
+export const BulbBurn = ({t}) => <Bulb t={t} mode="burn" fil="paper" />;
+export const BulbBamboo = ({t}) => <Bulb t={t} mode="bright" fil="bamboo" />;
+
+export const ART = {draisine: Draisine, velocipede: Velocipede, modern: Modern, potter: Potter, cart: Cart, toy: Toy, bulbflicker: BulbFlicker, bulbdim: BulbDim, bulbburn: BulbBurn, bulbbamboo: BulbBamboo};
 
 // 'both' = dos dibujos apilados (sin jinete). Devuelve SVG centrado en (540, CY).
 export const Art = ({kind, t}) => {

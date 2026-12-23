@@ -1,0 +1,314 @@
+{
+ "scenes": [
+  {
+   "start": 0.0,
+   "end": 2.538,
+   "art": "bulbflicker",
+   "tag": "",
+   "slam": "NO FUE\nEDISON"
+  },
+  {
+   "start": 2.538,
+   "end": 7.836,
+   "art": "bulbdim",
+   "tag": "1878",
+   "slam": ""
+  },
+  {
+   "start": 7.836,
+   "end": 11.069,
+   "art": "bulbburn",
+   "tag": "13,5 h",
+   "slam": ""
+  },
+  {
+   "start": 11.069,
+   "end": 13.934,
+   "art": "bulbbamboo",
+   "tag": "",
+   "slam": "BAMBÚ"
+  },
+  {
+   "start": 13.934,
+   "end": 15.893,
+   "art": "bulbbamboo",
+   "tag": "",
+   "slam": ""
+  },
+  {
+   "start": 15.893,
+   "end": 18.156,
+   "art": "bulbbamboo",
+   "tag": "",
+   "slam": ""
+  }
+ ],
+ "words": [
+  {
+   "w": "Edison",
+   "start": 0.08,
+   "end": 0.516,
+   "emph": false
+  },
+  {
+   "w": "no",
+   "start": 0.516,
+   "end": 0.704,
+   "emph": true
+  },
+  {
+   "w": "inventó",
+   "start": 0.704,
+   "end": 1.202,
+   "emph": false
+  },
+  {
+   "w": "la",
+   "start": 1.202,
+   "end": 1.389,
+   "emph": false
+  },
+  {
+   "w": "bombilla.",
+   "start": 1.389,
+   "end": 2.138,
+   "emph": true
+  },
+  {
+   "w": "Antes,",
+   "start": 2.538,
+   "end": 3.075,
+   "emph": false
+  },
+  {
+   "w": "el",
+   "start": 3.075,
+   "end": 3.276,
+   "emph": false
+  },
+  {
+   "w": "inglés",
+   "start": 3.276,
+   "end": 3.745,
+   "emph": false
+  },
+  {
+   "w": "Joseph",
+   "start": 3.745,
+   "end": 4.215,
+   "emph": false
+  },
+  {
+   "w": "Swan",
+   "start": 4.215,
+   "end": 4.551,
+   "emph": true
+  },
+  {
+   "w": "ya",
+   "start": 4.551,
+   "end": 4.752,
+   "emph": false
+  },
+  {
+   "w": "había",
+   "start": 4.752,
+   "end": 5.154,
+   "emph": false
+  },
+  {
+   "w": "mostrado",
+   "start": 5.154,
+   "end": 5.758,
+   "emph": false
+  },
+  {
+   "w": "una",
+   "start": 5.758,
+   "end": 6.027,
+   "emph": false
+  },
+  {
+   "w": "en",
+   "start": 6.027,
+   "end": 6.228,
+   "emph": false
+  },
+  {
+   "w": "1878.",
+   "start": 6.228,
+   "end": 7.436,
+   "emph": false
+  },
+  {
+   "w": "La",
+   "start": 7.836,
+   "end": 8.009,
+   "emph": false
+  },
+  {
+   "w": "primera",
+   "start": 8.009,
+   "end": 8.472,
+   "emph": false
+  },
+  {
+   "w": "de",
+   "start": 8.472,
+   "end": 8.645,
+   "emph": false
+  },
+  {
+   "w": "Edison",
+   "start": 8.645,
+   "end": 9.05,
+   "emph": false
+  },
+  {
+   "w": "duró",
+   "start": 9.05,
+   "end": 9.339,
+   "emph": false
+  },
+  {
+   "w": "trece",
+   "start": 9.339,
+   "end": 9.686,
+   "emph": true
+  },
+  {
+   "w": "horas",
+   "start": 9.686,
+   "end": 10.033,
+   "emph": false
+  },
+  {
+   "w": "y",
+   "start": 10.033,
+   "end": 10.149,
+   "emph": false
+  },
+  {
+   "w": "media.",
+   "start": 10.149,
+   "end": 10.669,
+   "emph": true
+  },
+  {
+   "w": "Con",
+   "start": 11.069,
+   "end": 11.275,
+   "emph": false
+  },
+  {
+   "w": "bambú,",
+   "start": 11.275,
+   "end": 11.685,
+   "emph": true
+  },
+  {
+   "w": "pasó",
+   "start": 11.685,
+   "end": 11.942,
+   "emph": false
+  },
+  {
+   "w": "de",
+   "start": 11.942,
+   "end": 12.096,
+   "emph": false
+  },
+  {
+   "w": "las",
+   "start": 12.096,
+   "end": 12.302,
+   "emph": false
+  },
+  {
+   "w": "mil",
+   "start": 12.302,
+   "end": 12.507,
+   "emph": false
+  },
+  {
+   "w": "doscientas",
+   "start": 12.507,
+   "end": 13.072,
+   "emph": false
+  },
+  {
+   "w": "horas.",
+   "start": 13.072,
+   "end": 13.534,
+   "emph": false
+  },
+  {
+   "w": "Esa",
+   "start": 13.934,
+   "end": 14.184,
+   "emph": false
+  },
+  {
+   "w": "sí",
+   "start": 14.184,
+   "end": 14.371,
+   "emph": false
+  },
+  {
+   "w": "se",
+   "start": 14.371,
+   "end": 14.558,
+   "emph": false
+  },
+  {
+   "w": "pudo",
+   "start": 14.558,
+   "end": 14.87,
+   "emph": false
+  },
+  {
+   "w": "vender.",
+   "start": 14.87,
+   "end": 15.493,
+   "emph": true
+  },
+  {
+   "w": "¿Qué",
+   "start": 15.893,
+   "end": 16.115,
+   "emph": false
+  },
+  {
+   "w": "intento",
+   "start": 16.115,
+   "end": 16.559,
+   "emph": false
+  },
+  {
+   "w": "tuyo",
+   "start": 16.559,
+   "end": 16.836,
+   "emph": false
+  },
+  {
+   "w": "está",
+   "start": 16.836,
+   "end": 17.114,
+   "emph": false
+  },
+  {
+   "w": "por",
+   "start": 17.114,
+   "end": 17.335,
+   "emph": false
+  },
+  {
+   "w": "funcionar?",
+   "start": 17.335,
+   "end": 18.056,
+   "emph": true
+  }
+ ],
+ "audio": "audio/003-luz.mp3",
+ "total": 19.156
+}

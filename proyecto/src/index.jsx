@@ -71,7 +71,7 @@ const Motion = ({t, kind}) => {
       <rect x={0} y={GROUND} width={1080} height={1920 - GROUND} fill="#0d1636" opacity={0.7} />
       <line x1={0} y1={GROUND} x2={1080} y2={GROUND} stroke={C.line} strokeWidth={6} />
       <line x1={0} y1={GROUND + 24} x2={1080} y2={GROUND + 24} stroke={C.line} strokeWidth={8} strokeDasharray="70 55" strokeDashoffset={-t * sp} opacity={0.8} />
-      {Array.from({length: 7}).map((_, i) => {
+      {!String(kind).startsWith("bulb") && Array.from({length: 7}).map((_, i) => {
         const y = GROUND - 430 + i * 55 + (i % 2) * 20, v = sp * (1.6 + i * 0.25), len = 90 + (i % 3) * 60;
         const x = 1250 - ((t * v + i * 311) % 1500);
         return <line key={i} x1={x} y1={y} x2={x + len} y2={y} stroke={C.cream} strokeWidth={5} strokeLinecap="round" opacity={0.13} />;
