@@ -368,7 +368,100 @@ const PhoneWire = ({t, mode}) => {
 export const PhoneWireA = ({t}) => <PhoneWire t={t} mode="wait" />;
 export const PhoneWireB = ({t}) => <PhoneWire t={t} mode="call" />;
 
-export const ART = {phone: Phone, phonewire: PhoneWireA, phonecall: PhoneWireB, draisine: Draisine, velocipede: Velocipede, modern: Modern, potter: Potter, cart: Cart, toy: Toy, bulbflicker: BulbFlicker, bulbdim: BulbDim, bulbburn: BulbBurn, bulbbamboo: BulbBamboo};
+// ---------- imprenta ----------
+const FONT = "Poppins, sans-serif";
+const PaperDefs = () => (
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fbf4e0" /><stop offset="1" stopColor="#dccfa8" /></linearGradient>
+    <linearGradient id="lead" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c3cbe0" /><stop offset="1" stopColor="#5b6788" /></linearGradient>
+    <radialGradient id="flame"><stop offset="0" stopColor="#fff4c8" /><stop offset=".5" stopColor="#ffb020" /><stop offset="1" stopColor="#ff6a00" stopOpacity="0" /></radialGradient>
+  </defs>
+);
+const Lines = ({x, y, w, n, k = 1, gap = 18}) => (
+  <g>{Array.from({length: n}).map((_, i) => <rect key={i} x={x} y={y + i * gap} width={w * (i % 3 === 2 ? 0.7 : 1) * clamp(k * n - i, 0, 1)} height={6} rx={3} fill="#3a2a1c" opacity={0.85} />)}</g>
+);
+export const Scribe = ({t}) => {
+  const k = clamp((t % 6) / 5, 0, 1), wob = Math.sin(t * 9) * 5;
+  const fl = 1 + 0.15 * Math.sin(t * 17) * Math.sin(t * 5);
+  return (
+    <g>
+      <Defs /><GlowDefs /><PaperDefs /><Shadow w={700} />
+      <Person x={-190} t={t} talk={0} hair="#5a3a22" />
+      <path d={`M -170 70 L -20 ${52 + wob * 0.4}`} stroke={COAT} strokeWidth={26} strokeLinecap="round" />
+      <circle cx={-18} cy={52 + wob * 0.4} r={13} fill={SKIN} />
+      <path d={`M -18 ${52 + wob * 0.4} L 30 ${-8 + wob}`} stroke="#f6f0e2" strokeWidth={6} strokeLinecap="round" />
+      <path d={`M 30 ${-8 + wob} L 52 ${-52 + wob}`} stroke="#f6f0e2" strokeWidth={8} strokeLinecap="round" />
+      <path d="M 52 -52 Q 78 -96 98 -88 Q 82 -66 56 -50 Z" fill="#fbf4e0" transform={`translate(0,${wob})`} />
+      <rect x={-40} y={60} width={380} height={30} rx={8} fill="url(#wood)" stroke="#4a2c10" strokeWidth={4} />
+      <rect x={-10} y={90} width={26} height={30} fill="#6b4220" /><rect x={290} y={90} width={26} height={30} fill="#6b4220" />
+      <g transform="translate(20,0) skewX(-18)">
+        <rect x={20} y={-96} width={240} height={160} rx={6} fill="url(#paper)" stroke="#8a7a4a" strokeWidth={3} />
+        <Lines x={46} y={-70} w={190} n={7} k={k} />
+      </g>
+      <g transform="translate(330,0)">
+        <rect x={-24} y={-20} width={48} height={80} rx={6} fill="#e8d9b0" stroke={DARK} strokeOpacity={0.5} strokeWidth={3} />
+        <rect x={-3} y={-34} width={6} height={16} fill="#3a2a1c" />
+        <g transform={`translate(0,-48) scale(${fl},${fl})`}><ellipse cx={0} cy={0} rx={30} ry={46} fill="url(#halo)" /><path d="M 0 -26 Q 12 -4 0 12 Q -12 -4 0 -26 Z" fill="url(#flame)" /></g>
+      </g>
+      <g transform="translate(-230,60)"><rect x={-4} y={-4} width={4} height={4} fill="none" /></g>
+    </g>
+  );
+};
+const PressBase = ({t, stack}) => {
+  const P = 1.7, ph = (t % P) / P;
+  const down = ph < 0.35 ? ph / 0.35 : ph < 0.5 ? 1 : ph < 0.8 ? 1 - (ph - 0.5) / 0.3 : 0;
+  const e = down * down * (3 - 2 * down);
+  const py = -70 + e * 52, lever = Math.cos(e * Math.PI) ;
+  const sheets = Math.floor(t / P) % 7;
+  return (
+    <g>
+      <Defs /><GlowDefs /><PaperDefs /><Shadow w={620} />
+      <rect x={-170} y={-190} width={36} height={300} rx={6} fill="url(#wood)" stroke="#4a2c10" strokeWidth={4} />
+      <rect x={134} y={-190} width={36} height={300} rx={6} fill="url(#wood)" stroke="#4a2c10" strokeWidth={4} />
+      <rect x={-190} y={-210} width={380} height={46} rx={10} fill="url(#wood)" stroke="#4a2c10" strokeWidth={4} />
+      <rect x={-18} y={-166} width={36} height={py + 166 - 12} fill="url(#iron)" stroke={DARK} strokeOpacity={0.5} strokeWidth={3} />
+      {Array.from({length: 5}).map((_, i) => <line key={i} x1={-18} x2={18} y1={-150 + ((i * 22 + e * 60) % 110)} y2={-140 + ((i * 22 + e * 60) % 110)} stroke={DARK} strokeOpacity={0.45} strokeWidth={3} />)}
+      <g transform="translate(0,-232)"><rect x={-130 * lever - 4} y={-8} width={Math.abs(260 * lever) + 8} height={16} rx={8} fill="url(#gold)" stroke={DARK} strokeOpacity={0.5} strokeWidth={3} /><circle cx={-130 * lever} cy={0} r={16} fill="url(#iron)" /><circle cx={130 * lever} cy={0} r={16} fill="url(#iron)" /></g>
+      <rect x={-96} y={py - 12} width={192} height={26} rx={6} fill="url(#iron)" stroke={DARK} strokeOpacity={0.55} strokeWidth={4} />
+      <rect x={-120} y={50} width={240} height={26} rx={6} fill="url(#wood)" stroke="#4a2c10" strokeWidth={4} />
+      <rect x={-96} y={36} width={192} height={16} rx={3} fill="url(#lead)" />
+      <rect x={-96} y={22 + (1 - e) * -2} width={192} height={14} rx={3} fill="url(#paper)" stroke="#8a7a4a" strokeWidth={2} opacity={e > 0.2 ? 1 : 0.95} />
+      {e > 0.9 && <ellipse cx={0} cy={26} rx={150} ry={20} fill="url(#halo)" opacity={0.5} />}
+      <g transform="translate(250,0)">
+        {Array.from({length: stack ? sheets + 1 : 0}).map((_, i) => <rect key={i} x={-70} y={96 - (i + 1) * 12} width={140} height={10} rx={3} fill="url(#paper)" stroke="#8a7a4a" strokeWidth={2} />)}
+        {stack && <rect x={-70} y={96} width={140} height={14} rx={4} fill="url(#wood)" stroke="#4a2c10" strokeWidth={3} />}
+      </g>
+    </g>
+  );
+};
+export const Press = ({t}) => <PressBase t={t} stack={false} />;
+export const PressStack = ({t}) => <PressBase t={t} stack />;
+export const TypeSet = ({t}) => {
+  const word = "LIBROS", n = word.length, W = 84, x0 = -(n * W) / 2 + W / 2, cyc = 5, tt = t % cyc;
+  const reveal = clamp((tt - 3.0) / 0.4, 0, 1);
+  return (
+    <g>
+      <Defs /><GlowDefs /><PaperDefs /><g transform="translate(0,-70)"><Shadow w={620} />
+      <rect x={-290} y={-44} width={580} height={22} rx={6} fill="url(#wood)" stroke="#4a2c10" strokeWidth={4} />
+      {word.split("").map((ch, i) => {
+        const st = 0.2 + i * 0.35, u = clamp((tt - st) / 0.3, 0, 1), y = -70 - 220 * (1 - u) * (1 - u);
+        return (
+          <g key={i} transform={`translate(${x0 + i * W},${y})`} opacity={u > 0 ? 1 : 0}>
+            <rect x={-36} y={-62} width={72} height={86} rx={8} fill="url(#lead)" stroke={DARK} strokeOpacity={0.55} strokeWidth={4} />
+            <text x={0} y={2} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={56} fill="#161c36" transform="scale(-1,1)">{ch}</text>
+          </g>
+        );
+      })}
+      <g transform="translate(0,90)">
+        <rect x={-270} y={-10} width={540} height={110} rx={8} fill="url(#paper)" stroke="#8a7a4a" strokeWidth={3} />
+        <text x={0} y={70} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={76} fill="#2a1d10" letterSpacing={10} opacity={reveal}>{word}</text>
+        {reveal > 0 && reveal < 1 && <ellipse cx={0} cy={50} rx={240} ry={36} fill="url(#halo)" opacity={0.5 * (1 - reveal)} />}
+      </g>
+    </g></g>
+  );
+};
+
+export const ART = {scribe: Scribe, press: Press, pressstack: PressStack, typeset: TypeSet, phone: Phone, phonewire: PhoneWireA, phonecall: PhoneWireB, draisine: Draisine, velocipede: Velocipede, modern: Modern, potter: Potter, cart: Cart, toy: Toy, bulbflicker: BulbFlicker, bulbdim: BulbDim, bulbburn: BulbBurn, bulbbamboo: BulbBamboo};
 
 // 'both' = dos dibujos apilados (sin jinete). Devuelve SVG centrado en (540, CY).
 export const Art = ({kind, t}) => {

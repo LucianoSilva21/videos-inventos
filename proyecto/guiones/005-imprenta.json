@@ -1,0 +1,12 @@
+{
+ "tema": "La imprenta",
+ "scenes": [
+  {"text": "Cada libro se escribía a mano.", "art": "scribe", "speed": 1.0, "pause": 0.3, "emph": ["mano."], "slam": "TODO\nA MANO"},
+  {"text": "Mainz, Alemania, 1455. Gutenberg prepara una Biblia.", "say": "Mainz, Alemania, mil cuatrocientos cincuenta y cinco. Gutenberg prepara una Biblia.", "art": "press", "tag": "1455", "speed": 1.0, "pause": 0.3, "emph": ["Gutenberg"]},
+  {"text": "Y no hace una. Hace unas 180.", "say": "Y no hace una. Hace unas ciento ochenta.", "art": "pressstack", "speed": 1.0, "pause": 0.3, "emph": ["180."], "slam": "180\nBIBLIAS"},
+  {"text": "¿El truco?", "art": "typeset", "speed": 1.0, "pause": 0.4, "emph": ["truco?"]},
+  {"text": "Letras de metal sueltas: las ordenaba, imprimía y las volvía a usar.", "art": "typeset", "speed": 1.0, "pause": 0.3, "emph": ["sueltas:"]},
+  {"text": "Ya no hacía falta copiar a mano.", "art": "pressstack", "speed": 1.0, "pause": 0.3, "emph": ["mano."]},
+  {"text": "¿Cuál fue el último libro que leíste?", "art": "scribe", "speed": 1.0, "pause": 0.1, "emph": ["último"]}
+ ]
+}
