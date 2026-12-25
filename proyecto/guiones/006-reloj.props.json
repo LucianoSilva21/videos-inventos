@@ -1,0 +1,369 @@
+{
+ "scenes": [
+  {
+   "start": 0.0,
+   "end": 2.891,
+   "art": "bellclock",
+   "tag": "",
+   "slam": "SIN\nAGUJAS"
+  },
+  {
+   "start": 2.891,
+   "end": 5.504,
+   "art": "bellclock",
+   "tag": "",
+   "slam": "CAMPANAS"
+  },
+  {
+   "start": 5.504,
+   "end": 8.413,
+   "art": "sundial",
+   "tag": "",
+   "slam": ""
+  },
+  {
+   "start": 8.413,
+   "end": 13.061,
+   "art": "clepsydra",
+   "tag": "3500 AÑOS",
+   "slam": ""
+  },
+  {
+   "start": 13.061,
+   "end": 15.541,
+   "art": "clepsydra",
+   "tag": "",
+   "slam": "NUNCA\nEXACTO"
+  },
+  {
+   "start": 15.541,
+   "end": 18.474,
+   "art": "bellclock",
+   "tag": "",
+   "slam": ""
+  },
+  {
+   "start": 18.474,
+   "end": 20.934,
+   "art": "sundial",
+   "tag": "",
+   "slam": ""
+  }
+ ],
+ "words": [
+  {
+   "w": "Los",
+   "start": 0.08,
+   "end": 0.335,
+   "emph": false
+  },
+  {
+   "w": "primeros",
+   "start": 0.335,
+   "end": 0.908,
+   "emph": false
+  },
+  {
+   "w": "relojes",
+   "start": 0.908,
+   "end": 1.417,
+   "emph": false
+  },
+  {
+   "w": "no",
+   "start": 1.417,
+   "end": 1.608,
+   "emph": false
+  },
+  {
+   "w": "tenían",
+   "start": 1.608,
+   "end": 2.054,
+   "emph": false
+  },
+  {
+   "w": "agujas.",
+   "start": 2.054,
+   "end": 2.691,
+   "emph": true
+  },
+  {
+   "w": "¿Cómo",
+   "start": 2.891,
+   "end": 3.16,
+   "emph": false
+  },
+  {
+   "w": "marcaban",
+   "start": 3.16,
+   "end": 3.644,
+   "emph": false
+  },
+  {
+   "w": "la",
+   "start": 3.644,
+   "end": 3.805,
+   "emph": false
+  },
+  {
+   "w": "hora?",
+   "start": 3.805,
+   "end": 4.235,
+   "emph": false
+  },
+  {
+   "w": "Con",
+   "start": 4.235,
+   "end": 4.451,
+   "emph": false
+  },
+  {
+   "w": "campanadas.",
+   "start": 4.451,
+   "end": 5.204,
+   "emph": true
+  },
+  {
+   "w": "Antes",
+   "start": 5.504,
+   "end": 5.868,
+   "emph": false
+  },
+  {
+   "w": "mandaba",
+   "start": 5.868,
+   "end": 6.353,
+   "emph": false
+  },
+  {
+   "w": "el",
+   "start": 6.353,
+   "end": 6.535,
+   "emph": false
+  },
+  {
+   "w": "sol.",
+   "start": 6.535,
+   "end": 6.96,
+   "emph": true
+  },
+  {
+   "w": "De",
+   "start": 6.96,
+   "end": 7.142,
+   "emph": false
+  },
+  {
+   "w": "noche,",
+   "start": 7.142,
+   "end": 7.627,
+   "emph": false
+  },
+  {
+   "w": "nada.",
+   "start": 7.627,
+   "end": 8.113,
+   "emph": false
+  },
+  {
+   "w": "Los",
+   "start": 8.413,
+   "end": 8.655,
+   "emph": false
+  },
+  {
+   "w": "egipcios",
+   "start": 8.655,
+   "end": 9.198,
+   "emph": false
+  },
+  {
+   "w": "ya",
+   "start": 9.198,
+   "end": 9.379,
+   "emph": false
+  },
+  {
+   "w": "usaban",
+   "start": 9.379,
+   "end": 9.802,
+   "emph": false
+  },
+  {
+   "w": "relojes",
+   "start": 9.802,
+   "end": 10.285,
+   "emph": false
+  },
+  {
+   "w": "de",
+   "start": 10.285,
+   "end": 10.466,
+   "emph": false
+  },
+  {
+   "w": "agua",
+   "start": 10.466,
+   "end": 10.768,
+   "emph": true
+  },
+  {
+   "w": "hace",
+   "start": 10.768,
+   "end": 11.07,
+   "emph": false
+  },
+  {
+   "w": "unos",
+   "start": 11.07,
+   "end": 11.372,
+   "emph": false
+  },
+  {
+   "w": "3500",
+   "start": 11.372,
+   "end": 12.278,
+   "emph": false
+  },
+  {
+   "w": "años.",
+   "start": 12.278,
+   "end": 12.761,
+   "emph": false
+  },
+  {
+   "w": "Pero",
+   "start": 13.061,
+   "end": 13.355,
+   "emph": false
+  },
+  {
+   "w": "el",
+   "start": 13.355,
+   "end": 13.532,
+   "emph": false
+  },
+  {
+   "w": "agua",
+   "start": 13.532,
+   "end": 13.827,
+   "emph": false
+  },
+  {
+   "w": "nunca",
+   "start": 13.827,
+   "end": 14.18,
+   "emph": false
+  },
+  {
+   "w": "fue",
+   "start": 14.18,
+   "end": 14.416,
+   "emph": false
+  },
+  {
+   "w": "muy",
+   "start": 14.416,
+   "end": 14.652,
+   "emph": false
+  },
+  {
+   "w": "exacta.",
+   "start": 14.652,
+   "end": 15.241,
+   "emph": true
+  },
+  {
+   "w": "Hasta",
+   "start": 15.541,
+   "end": 15.863,
+   "emph": false
+  },
+  {
+   "w": "que",
+   "start": 15.863,
+   "end": 16.078,
+   "emph": false
+  },
+  {
+   "w": "los",
+   "start": 16.078,
+   "end": 16.293,
+   "emph": false
+  },
+  {
+   "w": "engranajes",
+   "start": 16.293,
+   "end": 16.885,
+   "emph": true
+  },
+  {
+   "w": "aprendieron",
+   "start": 16.885,
+   "end": 17.529,
+   "emph": false
+  },
+  {
+   "w": "a",
+   "start": 17.529,
+   "end": 17.637,
+   "emph": false
+  },
+  {
+   "w": "contar.",
+   "start": 17.637,
+   "end": 18.174,
+   "emph": false
+  },
+  {
+   "w": "¿Qué",
+   "start": 18.474,
+   "end": 18.705,
+   "emph": false
+  },
+  {
+   "w": "mirás",
+   "start": 18.705,
+   "end": 19.05,
+   "emph": false
+  },
+  {
+   "w": "más:",
+   "start": 19.05,
+   "end": 19.395,
+   "emph": false
+  },
+  {
+   "w": "el",
+   "start": 19.395,
+   "end": 19.568,
+   "emph": false
+  },
+  {
+   "w": "reloj",
+   "start": 19.568,
+   "end": 19.913,
+   "emph": true
+  },
+  {
+   "w": "o",
+   "start": 19.913,
+   "end": 20.029,
+   "emph": false
+  },
+  {
+   "w": "el",
+   "start": 20.029,
+   "end": 20.201,
+   "emph": false
+  },
+  {
+   "w": "celular?",
+   "start": 20.201,
+   "end": 20.834,
+   "emph": true
+  }
+ ],
+ "audio": "audio/006-reloj.mp3",
+ "total": 21.934
+}

@@ -1,0 +1,12 @@
+{
+ "tema": "El reloj",
+ "scenes": [
+  {"text": "Los primeros relojes no tenían agujas.", "art": "bellclock", "speed": 1.0, "pause": 0.2, "emph": ["agujas."], "slam": "SIN\nAGUJAS"},
+  {"text": "¿Cómo marcaban la hora? Con campanadas.", "art": "bellclock", "speed": 1.0, "pause": 0.3, "emph": ["campanadas."], "slam": "CAMPANAS"},
+  {"text": "Antes mandaba el sol. De noche, nada.", "art": "sundial", "speed": 1.0, "pause": 0.3, "emph": ["sol."]},
+  {"text": "Los egipcios ya usaban relojes de agua hace unos 3500 años.", "say": "Los egipcios ya usaban relojes de agua hace unos tres mil quinientos años.", "art": "clepsydra", "tag": "3500 AÑOS", "speed": 1.0, "pause": 0.3, "emph": ["agua"]},
+  {"text": "Pero el agua nunca fue muy exacta.", "art": "clepsydra", "speed": 1.0, "pause": 0.3, "emph": ["exacta."], "slam": "NUNCA\nEXACTO"},
+  {"text": "Hasta que los engranajes aprendieron a contar.", "art": "bellclock", "speed": 1.0, "pause": 0.3, "emph": ["engranajes"]},
+  {"text": "¿Qué mirás más: el reloj o el celular?", "art": "sundial", "speed": 1.0, "pause": 0.1, "emph": ["reloj", "celular?"]}
+ ]
+}

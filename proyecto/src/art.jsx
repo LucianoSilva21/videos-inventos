@@ -461,7 +461,108 @@ export const TypeSet = ({t}) => {
   );
 };
 
-export const ART = {scribe: Scribe, press: Press, pressstack: PressStack, typeset: TypeSet, phone: Phone, phonewire: PhoneWireA, phonecall: PhoneWireB, draisine: Draisine, velocipede: Velocipede, modern: Modern, potter: Potter, cart: Cart, toy: Toy, bulbflicker: BulbFlicker, bulbdim: BulbDim, bulbburn: BulbBurn, bulbbamboo: BulbBamboo};
+// ---------- reloj ----------
+const gearPath = (r, teeth, depth) => {
+  const pts = [];
+  for (let i = 0; i < teeth * 4; i++) {
+    const a = (i / (teeth * 4)) * Math.PI * 2, rr = (i % 4 === 1 || i % 4 === 2) ? r + depth : r;
+    pts.push(`${(Math.cos(a) * rr).toFixed(1)},${(Math.sin(a) * rr).toFixed(1)}`);
+  }
+  return "M " + pts.join(" L ") + " Z";
+};
+const Gear = ({x, y, r, teeth, ang}) => (
+  <g transform={`translate(${x},${y}) rotate(${(ang * 180) / Math.PI})`}>
+    <path d={gearPath(r, teeth, 12)} fill="url(#gold)" stroke={DARK} strokeOpacity={0.6} strokeWidth={4} />
+    <circle r={r * 0.62} fill="#1a2145" stroke={DARK} strokeOpacity={0.5} strokeWidth={3} />
+    {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={0} y1={0} x2={Math.cos((i * 2 * Math.PI) / 5) * r * 0.6} y2={Math.sin((i * 2 * Math.PI) / 5) * r * 0.6} stroke="url(#gold)" strokeWidth={7} strokeLinecap="round" />)}
+    <circle r={9} fill={DARK} />
+  </g>
+);
+export const BellClock = ({t}) => {
+  const ga = t * 1.2, swing = Math.sin(t * 5) * 0.42, fol = Math.sin(t * 6) * 0.3;
+  const ringP = (t * 2.5) % 1;
+  return (
+    <g>
+      <Defs /><GlowDefs /><Shadow w={640} />
+      <rect x={-250} y={-250} width={500} height={360} rx={14} fill="#2a3566" stroke={DARK} strokeOpacity={0.6} strokeWidth={5} />
+      <rect x={-232} y={-232} width={464} height={324} rx={8} fill="#161d3f" />
+      <rect x={-250} y={-290} width={500} height={44} rx={10} fill="url(#wood)" stroke="#4a2c10" strokeWidth={4} />
+      {/* campana */}
+      <g transform="translate(120,-232)">
+        <rect x={-70} y={-8} width={140} height={14} rx={5} fill="url(#wood)" stroke="#4a2c10" strokeWidth={3} />
+        <g transform={`rotate(${(swing * 180) / Math.PI})`}>
+          <path d="M -10 6 L 10 6 L 12 22 Q 56 40 62 110 L 70 124 L -70 124 L -62 110 Q -56 40 -12 22 Z" fill="url(#gold)" stroke={DARK} strokeOpacity={0.55} strokeWidth={4} />
+          <path d="M -34 56 Q -40 86 -44 108" fill="none" stroke="#fff" strokeWidth={5} opacity={0.35} strokeLinecap="round" />
+          <circle cx={0} cy={130} r={11} fill="url(#iron)" />
+        </g>
+      </g>
+      {[0, 1, 2].map((i) => { const u = (ringP + i / 3) % 1; return <path key={i} d={`M ${196 + u * 38} ${-70 - u * 40} Q ${214 + u * 44} ${-50} ${196 + u * 38} ${-30 + u * 40}`} fill="none" stroke={C.amber} strokeWidth={6} strokeLinecap="round" opacity={0.7 * (1 - u)} />; })}
+      {/* engranajes */}
+      <Gear x={-130} y={-60} r={72} teeth={14} ang={ga} />
+      <Gear x={4} y={-6} r={46} teeth={9} ang={-ga * (14 / 9)} />
+      <Gear x={-100} y={64} r={30} teeth={6} ang={ga * 2} />
+      {/* foliot */}
+      <g transform="translate(-130,-190)">
+        <line x1={0} y1={0} x2={0} y2={40} stroke="url(#iron)" strokeWidth={8} />
+        <g transform={`rotate(${(fol * 180) / Math.PI})`}>
+          <rect x={-90} y={-6} width={180} height={12} rx={6} fill="url(#iron)" stroke={DARK} strokeOpacity={0.5} strokeWidth={3} />
+          <circle cx={-90} cy={0} r={13} fill="url(#gold)" /><circle cx={90} cy={0} r={13} fill="url(#gold)" />
+        </g>
+      </g>
+      {/* peso */}
+      <g transform="translate(-205,-120)"><line x1={0} y1={0} x2={0} y2={140 + ((t * 8) % 60)} stroke="#e9dfc6" strokeWidth={4} /><rect x={-20} y={140 + ((t * 8) % 60)} width={40} height={52} rx={6} fill="url(#iron)" stroke={DARK} strokeOpacity={0.6} strokeWidth={4} /></g>
+      {/* pared lisa: sin agujas */}
+      <circle cx={150} cy={50} r={34} fill="none" stroke={C.line} strokeWidth={4} strokeDasharray="6 10" opacity={0.7} />
+    </g>
+  );
+};
+export const Sundial = ({t}) => {
+  const u = (t % 8) / 8, sunA = Math.PI * (0.12 + 0.76 * u), sx = -Math.cos(sunA) * 250, sy = -230 - Math.sin(sunA) * 120;
+  const shAng = Math.PI * (0.12 + 0.76 * u), shx = Math.cos(sunA) * 210, shy = 52 + Math.sin(sunA) * 8;
+  const ticks = Array.from({length: 9}).map((_, i) => { const a = Math.PI * (0.1 + 0.8 * i / 8); return [Math.cos(a), Math.sin(a), i]; });
+  return (
+    <g>
+      <Defs /><GlowDefs /><Shadow w={640} />
+      <ellipse cx={sx} cy={sy} rx={150} ry={150} fill="url(#halo)" />
+      <circle cx={sx} cy={sy} r={46} fill="url(#gold)" />
+      {Array.from({length: 12}).map((_, i) => { const a = (i / 12) * Math.PI * 2; return <line key={i} x1={sx + Math.cos(a) * 62} y1={sy + Math.sin(a) * 62} x2={sx + Math.cos(a) * 86} y2={sy + Math.sin(a) * 86} stroke={C.amber} strokeWidth={6} strokeLinecap="round" opacity={0.8} />; })}
+      <ellipse cx={0} cy={70} rx={300} ry={64} fill="#6a7390" stroke={DARK} strokeOpacity={0.6} strokeWidth={5} />
+      <ellipse cx={0} cy={52} rx={300} ry={64} fill="#aab3cc" stroke={DARK} strokeOpacity={0.4} strokeWidth={4} />
+      <ellipse cx={0} cy={52} rx={262} ry={52} fill="none" stroke="#5a6488" strokeWidth={3} />
+      {ticks.map(([c, s, i]) => <line key={i} x1={c * 210} y1={52 - s * 40} x2={c * 262} y2={52 - s * 50} stroke="#39436a" strokeWidth={6} strokeLinecap="round" />)}
+      <polygon points={`0,52 ${shx * 0.5 - 10},${shy + 6} ${shx},${shy} ${shx * 0.5 + 10},${shy - 2}`} fill="#1a2145" opacity={0.55} />
+      <polygon points="-22,52 22,52 0,-120" fill="url(#iron)" stroke={DARK} strokeOpacity={0.6} strokeWidth={4} />
+      <polygon points="0,52 22,52 0,-120" fill="#000" opacity={0.2} />
+    </g>
+  );
+};
+export const Clepsydra = ({t}) => {
+  const u = (t % 6) / 6, up = 1 - u, lo = u;
+  const jar = (y, h, lvl, label) => (
+    <g transform={`translate(0,${y})`}>
+      <path d={`M -110 0 L 110 0 L 90 ${h} Q 0 ${h + 22} -90 ${h} Z`} fill="#1e2a55" opacity={0.55} stroke="#c9d3ee" strokeOpacity={0.7} strokeWidth={5} />
+      <clipPath id={`cj${label}`}><path d={`M -110 0 L 110 0 L 90 ${h} Q 0 ${h + 22} -90 ${h} Z`} /></clipPath>
+      <g clipPath={`url(#cj${label})`}><rect x={-120} y={h - h * lvl} width={240} height={h * lvl + 30} fill="#4aa3ff" opacity={0.85} /><rect x={-120} y={h - h * lvl} width={240} height={6} fill="#bfe0ff" opacity={0.8} /></g>
+      <path d={`M -86 10 L -78 ${h - 8}`} stroke="#fff" strokeWidth={5} opacity={0.3} strokeLinecap="round" />
+    </g>
+  );
+  return (
+    <g>
+      <Defs /><GlowDefs /><Shadow w={560} />
+      <rect x={-150} y={-250} width={300} height={22} rx={8} fill="url(#wood)" stroke="#4a2c10" strokeWidth={4} />
+      <rect x={-130} y={-230} width={20} height={338} rx={5} fill="url(#wood)" stroke="#4a2c10" strokeWidth={3} />
+      <rect x={110} y={-230} width={20} height={338} rx={5} fill="url(#wood)" stroke="#4a2c10" strokeWidth={3} />
+      {jar(-222, 120, up, "a")}
+      <rect x={-6} y={-100} width={12} height={34} fill="#c9d3ee" opacity={0.5} />
+      <rect x={-3} y={-100} width={6} height={150} fill="#4aa3ff" opacity={0.85} />
+      {Array.from({length: 4}).map((_, i) => { const a = (t * 1.8 + i / 4) % 1; return <ellipse key={i} cx={0} cy={-90 + a * 150} rx={5} ry={8} fill="#bfe0ff" opacity={0.9} />; })}
+      {jar(-30, 128, lo, "b")}
+      {Array.from({length: 5}).map((_, i) => <g key={i}><line x1={92} y1={-30 + 128 - 22 * (i + 1) - 4} x2={116} y2={-30 + 128 - 22 * (i + 1) - 4} stroke={C.amber} strokeWidth={5} strokeLinecap="round" /></g>)}
+    </g>
+  );
+};
+
+export const ART = {bellclock: BellClock, sundial: Sundial, clepsydra: Clepsydra, scribe: Scribe, press: Press, pressstack: PressStack, typeset: TypeSet, phone: Phone, phonewire: PhoneWireA, phonecall: PhoneWireB, draisine: Draisine, velocipede: Velocipede, modern: Modern, potter: Potter, cart: Cart, toy: Toy, bulbflicker: BulbFlicker, bulbdim: BulbDim, bulbburn: BulbBurn, bulbbamboo: BulbBamboo};
 
 // 'both' = dos dibujos apilados (sin jinete). Devuelve SVG centrado en (540, CY).
 export const Art = ({kind, t}) => {
