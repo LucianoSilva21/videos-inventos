@@ -3,7 +3,6 @@
 Cómo se usa: la tarea diaria toma el PRIMER invento de "Pendientes" que no esté en el registro. Luciano puede agregar, quitar o reordenar líneas (una por invento, con el ángulo o gancho si tiene uno). Al publicar, el video pasa a "Hechos".
 
 ## Pendientes (en orden)
-3. El reloj - cómo se medía el tiempo sin relojes
 4. La brújula - el imán que cambió los mapas
 5. El avión - los hermanos Wright y sus 12 segundos
 6. La heladera - cómo se conservaba la comida antes
@@ -37,6 +36,7 @@ Cómo se usa: la tarea diaria toma el PRIMER invento de "Pendientes" que no est�
 - La luz (003)
 - El teléfono (004)
 - La imprenta (005)
+- El reloj (006)
 
 ## Ideas sueltas de Luciano
 (agregá acá lo que se te ocurra)
