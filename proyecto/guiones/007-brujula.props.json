@@ -1,0 +1,326 @@
+{
+ "scenes": [
+  {
+   "start": 0.0,
+   "end": 2.129,
+   "art": "compass",
+   "tag": "",
+   "slam": "NO PARA\nNAVEGAR"
+  },
+  {
+   "start": 2.129,
+   "end": 5.213,
+   "art": "sinan",
+   "tag": "",
+   "slam": ""
+  },
+  {
+   "start": 5.213,
+   "end": 8.072,
+   "art": "ship",
+   "tag": "AÑO 1100",
+   "slam": ""
+  },
+  {
+   "start": 8.072,
+   "end": 11.056,
+   "art": "compass",
+   "tag": "",
+   "slam": "SIN\nESTRELLAS"
+  },
+  {
+   "start": 11.056,
+   "end": 13.889,
+   "art": "ship",
+   "tag": "",
+   "slam": ""
+  },
+  {
+   "start": 13.889,
+   "end": 17.943,
+   "art": "sinan",
+   "tag": "",
+   "slam": ""
+  }
+ ],
+ "words": [
+  {
+   "w": "La",
+   "start": 0.08,
+   "end": 0.242,
+   "emph": false
+  },
+  {
+   "w": "brújula",
+   "start": 0.242,
+   "end": 0.676,
+   "emph": false
+  },
+  {
+   "w": "no",
+   "start": 0.676,
+   "end": 0.838,
+   "emph": false
+  },
+  {
+   "w": "nació",
+   "start": 0.838,
+   "end": 1.163,
+   "emph": false
+  },
+  {
+   "w": "para",
+   "start": 1.163,
+   "end": 1.434,
+   "emph": false
+  },
+  {
+   "w": "navegar.",
+   "start": 1.434,
+   "end": 2.029,
+   "emph": true
+  },
+  {
+   "w": "En",
+   "start": 2.129,
+   "end": 2.303,
+   "emph": false
+  },
+  {
+   "w": "China",
+   "start": 2.303,
+   "end": 2.651,
+   "emph": false
+  },
+  {
+   "w": "servía",
+   "start": 2.651,
+   "end": 3.057,
+   "emph": false
+  },
+  {
+   "w": "para",
+   "start": 3.057,
+   "end": 3.347,
+   "emph": false
+  },
+  {
+   "w": "ubicar",
+   "start": 3.347,
+   "end": 3.753,
+   "emph": false
+  },
+  {
+   "w": "casas",
+   "start": 3.753,
+   "end": 4.101,
+   "emph": false
+  },
+  {
+   "w": "y",
+   "start": 4.101,
+   "end": 4.217,
+   "emph": false
+  },
+  {
+   "w": "adivinar.",
+   "start": 4.217,
+   "end": 4.913,
+   "emph": true
+  },
+  {
+   "w": "Hacia",
+   "start": 5.213,
+   "end": 5.497,
+   "emph": false
+  },
+  {
+   "w": "el",
+   "start": 5.497,
+   "end": 5.639,
+   "emph": false
+  },
+  {
+   "w": "año",
+   "start": 5.639,
+   "end": 5.829,
+   "emph": false
+  },
+  {
+   "w": "1100",
+   "start": 5.829,
+   "end": 6.54,
+   "emph": false
+  },
+  {
+   "w": "la",
+   "start": 6.54,
+   "end": 6.682,
+   "emph": false
+  },
+  {
+   "w": "mencionan",
+   "start": 6.682,
+   "end": 7.156,
+   "emph": false
+  },
+  {
+   "w": "en",
+   "start": 7.156,
+   "end": 7.298,
+   "emph": false
+  },
+  {
+   "w": "barcos.",
+   "start": 7.298,
+   "end": 7.772,
+   "emph": true
+  },
+  {
+   "w": "Sin",
+   "start": 8.072,
+   "end": 8.295,
+   "emph": false
+  },
+  {
+   "w": "estrellas,",
+   "start": 8.295,
+   "end": 8.966,
+   "emph": false
+  },
+  {
+   "w": "los",
+   "start": 8.966,
+   "end": 9.19,
+   "emph": false
+  },
+  {
+   "w": "pilotos",
+   "start": 9.19,
+   "end": 9.637,
+   "emph": false
+  },
+  {
+   "w": "miraban",
+   "start": 9.637,
+   "end": 10.085,
+   "emph": false
+  },
+  {
+   "w": "la",
+   "start": 10.085,
+   "end": 10.252,
+   "emph": false
+  },
+  {
+   "w": "aguja.",
+   "start": 10.252,
+   "end": 10.756,
+   "emph": true
+  },
+  {
+   "w": "Y",
+   "start": 11.056,
+   "end": 11.179,
+   "emph": false
+  },
+  {
+   "w": "esa",
+   "start": 11.179,
+   "end": 11.426,
+   "emph": false
+  },
+  {
+   "w": "aguja",
+   "start": 11.426,
+   "end": 11.797,
+   "emph": false
+  },
+  {
+   "w": "empezó",
+   "start": 11.797,
+   "end": 12.23,
+   "emph": false
+  },
+  {
+   "w": "a",
+   "start": 12.23,
+   "end": 12.353,
+   "emph": false
+  },
+  {
+   "w": "llenar",
+   "start": 12.353,
+   "end": 12.786,
+   "emph": false
+  },
+  {
+   "w": "los",
+   "start": 12.786,
+   "end": 13.033,
+   "emph": false
+  },
+  {
+   "w": "mapas.",
+   "start": 13.033,
+   "end": 13.589,
+   "emph": true
+  },
+  {
+   "w": "Nació",
+   "start": 13.889,
+   "end": 14.248,
+   "emph": false
+  },
+  {
+   "w": "para",
+   "start": 14.248,
+   "end": 14.548,
+   "emph": false
+  },
+  {
+   "w": "adivinar.",
+   "start": 14.548,
+   "end": 15.267,
+   "emph": true
+  },
+  {
+   "w": "Terminó",
+   "start": 15.267,
+   "end": 15.746,
+   "emph": false
+  },
+  {
+   "w": "guiando",
+   "start": 15.746,
+   "end": 16.225,
+   "emph": false
+  },
+  {
+   "w": "barcos.",
+   "start": 16.225,
+   "end": 16.824,
+   "emph": false
+  },
+  {
+   "w": "¿Brújula",
+   "start": 16.824,
+   "end": 17.303,
+   "emph": false
+  },
+  {
+   "w": "o",
+   "start": 17.303,
+   "end": 17.423,
+   "emph": false
+  },
+  {
+   "w": "GPS?",
+   "start": 17.423,
+   "end": 17.843,
+   "emph": true
+  }
+ ],
+ "audio": "audio/007-brujula.mp3",
+ "total": 18.943
+}

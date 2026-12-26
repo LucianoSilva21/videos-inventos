@@ -562,7 +562,73 @@ export const Clepsydra = ({t}) => {
   );
 };
 
-export const ART = {bellclock: BellClock, sundial: Sundial, clepsydra: Clepsydra, scribe: Scribe, press: Press, pressstack: PressStack, typeset: TypeSet, phone: Phone, phonewire: PhoneWireA, phonecall: PhoneWireB, draisine: Draisine, velocipede: Velocipede, modern: Modern, potter: Potter, cart: Cart, toy: Toy, bulbflicker: BulbFlicker, bulbdim: BulbDim, bulbburn: BulbBurn, bulbbamboo: BulbBamboo};
+// ---------- brujula ----------
+const swing = (t, period = 6) => { const u = t % period; return Math.exp(-u * 0.9) * Math.cos(u * 7.5) * 1.2; };
+export const Sinan = ({t}) => {
+  const a = swing(t, 5) * 1.4 + 0.12;
+  return (
+    <g>
+      <Defs /><GlowDefs /><Shadow w={640} />
+      <g transform="translate(-190,-10)">
+        <rect x={-70} y={-40} width={140} height={130} fill="#c9a06a" stroke={DARK} strokeOpacity={0.5} strokeWidth={4} />
+        <polygon points="-96,-38 0,-120 96,-38" fill="#a8452f" stroke={DARK} strokeOpacity={0.5} strokeWidth={4} />
+        <rect x={-18} y={20} width={36} height={70} rx={4} fill="#5a3a1c" />
+        <rect x={34} y={-14} width={24} height={24} fill="#ffd36b" opacity={0.85} />
+      </g>
+      <ellipse cx={90} cy={78} rx={230} ry={50} fill="#6b4a1f" stroke={DARK} strokeOpacity={0.6} strokeWidth={5} />
+      <ellipse cx={90} cy={62} rx={230} ry={50} fill="url(#brass)" stroke={DARK} strokeOpacity={0.5} strokeWidth={4} />
+      <ellipse cx={90} cy={62} rx={170} ry={34} fill="none" stroke="#6e5120" strokeWidth={3} />
+      {Array.from({length: 12}).map((_, i) => { const q = (i / 12) * Math.PI * 2; return <line key={i} x1={90 + Math.cos(q) * 170} y1={62 + Math.sin(q) * 34} x2={90 + Math.cos(q) * 210} y2={62 + Math.sin(q) * 44} stroke="#6e5120" strokeWidth={4} strokeLinecap="round" />; })}
+      <g transform={`translate(90,50) scale(1,0.55) rotate(${a * 57.3})`}>
+        <ellipse cx={0} cy={0} rx={52} ry={52} fill="url(#wood)" stroke="#4a2c10" strokeWidth={4} />
+        <rect x={-14} y={-8} width={28} height={190} rx={10} fill="url(#wood)" stroke="#4a2c10" strokeWidth={4} transform="translate(0,40) rotate(180)" />
+        <ellipse cx={-14} cy={-18} rx={14} ry={10} fill="#fff" opacity={0.25} />
+      </g>
+      {[0, 1, 2].map((i) => { const k = (t * 0.8 + i / 3) % 1; return <text key={i} x={-20 + i * 70} y={-150 - k * 70} fontSize={54} fontFamily="Poppins" fontWeight="700" textAnchor="middle" fill={C.amber} opacity={Math.sin(k * Math.PI)}>?</text>; })}
+    </g>
+  );
+};
+const CompassFace = ({t, r = 190, period = 6}) => {
+  const a = swing(t, period) * 57.3;
+  return (
+    <g>
+      <circle r={r + 24} fill="none" stroke={DARK} strokeWidth={8} opacity={0.5} />
+      <circle r={r + 14} fill="url(#gold)" stroke={DARK} strokeOpacity={0.5} strokeWidth={4} />
+      <circle r={r} fill="#f6f0e2" stroke="#8a6a2a" strokeWidth={5} />
+      {Array.from({length: 24}).map((_, i) => { const q = (i / 24) * Math.PI * 2, big = i % 6 === 0; return <line key={i} x1={Math.sin(q) * (r - (big ? 40 : 22))} y1={-Math.cos(q) * (r - (big ? 40 : 22))} x2={Math.sin(q) * (r - 8)} y2={-Math.cos(q) * (r - 8)} stroke="#39436a" strokeWidth={big ? 7 : 3} strokeLinecap="round" />; })}
+      <text x={0} y={-r + 82} fontSize={50} fontFamily="Poppins" fontWeight="700" textAnchor="middle" fill="#a8261c">N</text>
+      <g transform={`rotate(${a})`}>
+        <polygon points={`-18,0 18,0 0,${-r + 50}`} fill="#d8382b" stroke={DARK} strokeOpacity={0.5} strokeWidth={3} />
+        <polygon points={`-18,0 18,0 0,${r - 50}`} fill="#e9eaf2" stroke={DARK} strokeOpacity={0.5} strokeWidth={3} />
+      </g>
+      <circle r={13} fill="url(#gold)" stroke={DARK} strokeOpacity={0.6} strokeWidth={3} />
+      <path d={`M ${-r * 0.7} ${-r * 0.45} A ${r * 0.85} ${r * 0.85} 0 0 1 ${-r * 0.2} ${-r * 0.82}`} fill="none" stroke="#fff" strokeWidth={8} opacity={0.5} strokeLinecap="round" />
+    </g>
+  );
+};
+export const Compass = ({t}) => (<g><Defs /><GlowDefs /><Shadow w={560} /><g transform="translate(0,-45) scale(0.8)"><CompassFace t={t} /></g></g>);
+export const Ship = ({t}) => {
+  const bob = Math.sin(t * 2.2) * 8, tilt = Math.sin(t * 2.2 + 1) * 2.5;
+  const wave = (y, amp, sp, col, op) => { let d = `M -640 ${y}`; for (let x = -640; x <= 640; x += 40) d += ` L ${x} ${y + Math.sin((x + t * sp) / 38) * amp}`; d += " L 640 135 L -640 135 Z"; return <path d={d} fill={col} opacity={op} />; };
+  return (
+    <g>
+      <Defs /><GlowDefs />
+      {[[-250, -190, 110], [-60, -230, 140], [190, -180, 120]].map(([x, y, w], i) => <ellipse key={i} cx={x + Math.sin(t * 0.5 + i) * 14} cy={y} rx={w} ry={42} fill="#3b4670" opacity={0.85} />)}
+      <g transform={`translate(0,${bob}) rotate(${tilt})`}>
+        <rect x={-6} y={-220} width={12} height={250} fill="url(#wood)" stroke="#4a2c10" strokeWidth={3} />
+        <path d="M 6 -210 Q 150 -130 6 -30 Z" fill="#f6f0e2" stroke={DARK} strokeOpacity={0.5} strokeWidth={4} />
+        <path d="M -6 -190 Q -110 -130 -6 -50 Z" fill="#e3d7ba" stroke={DARK} strokeOpacity={0.5} strokeWidth={4} />
+        <path d="M -190 30 L 190 30 L 140 100 L -140 100 Z" fill="url(#wood)" stroke="#4a2c10" strokeWidth={5} />
+        <rect x={-170} y={44} width={340} height={8} fill="#4a2c10" opacity={0.5} />
+      </g>
+      {wave(84, 10, 90, "#2a4f9c", 0.95)}
+      {wave(110, 8, -70, "#1d3b7a", 1)}
+      <g transform="translate(250,-20) scale(0.5)"><CompassFace t={t} r={190} period={6} /></g>
+    </g>
+  );
+};
+
+export const ART = {sinan: Sinan, compass: Compass, ship: Ship, bellclock: BellClock, sundial: Sundial, clepsydra: Clepsydra, scribe: Scribe, press: Press, pressstack: PressStack, typeset: TypeSet, phone: Phone, phonewire: PhoneWireA, phonecall: PhoneWireB, draisine: Draisine, velocipede: Velocipede, modern: Modern, potter: Potter, cart: Cart, toy: Toy, bulbflicker: BulbFlicker, bulbdim: BulbDim, bulbburn: BulbBurn, bulbbamboo: BulbBamboo};
 
 // 'both' = dos dibujos apilados (sin jinete). Devuelve SVG centrado en (540, CY).
 export const Art = ({kind, t}) => {

@@ -1,0 +1,11 @@
+{
+ "tema": "La brújula",
+ "scenes": [
+  {"text": "La brújula no nació para navegar.", "art": "compass", "speed": 1.0, "pause": 0.1, "emph": ["navegar."], "slam": "NO PARA\nNAVEGAR"},
+  {"text": "En China servía para ubicar casas y adivinar.", "art": "sinan", "speed": 1.0, "pause": 0.3, "emph": ["adivinar."]},
+  {"text": "Hacia el año 1100 la mencionan en barcos.", "say": "Hacia el año mil cien la mencionan en barcos.", "art": "ship", "tag": "AÑO 1100", "speed": 1.0, "pause": 0.3, "emph": ["barcos."]},
+  {"text": "Sin estrellas, los pilotos miraban la aguja.", "art": "compass", "speed": 1.0, "pause": 0.3, "emph": ["aguja."], "slam": "SIN\nESTRELLAS"},
+  {"text": "Y esa aguja empezó a llenar los mapas.", "art": "ship", "speed": 1.0, "pause": 0.3, "emph": ["mapas."]},
+  {"text": "Nació para adivinar. Terminó guiando barcos. ¿Brújula o GPS?", "say": "Nació para adivinar. Terminó guiando barcos. ¿Brújula o ge pe ese?", "art": "sinan", "speed": 1.0, "pause": 0.1, "emph": ["adivinar.", "GPS?"]}
+ ]
+}
