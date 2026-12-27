@@ -5,7 +5,7 @@ Cómo se usa: la tarea diaria toma el PRIMER invento de "Pendientes" que no est�
 ## Pendientes (en orden)
 Formato: invento | gancho del primer segundo | mecanismo que se ve por dentro | cierre
 1. El avión | "Lo difícil no era subir. Era no volcar" | la cadera del piloto mueve cables que tuercen las alas | ¿Los Wright o Santos Dumont? (HECHO: videos/009-avion.mp4, sale el 2026-12-28)
-2. La heladera | "El frío se compraba por kilo" | el gas se comprime afuera, se expande adentro y se lleva el calor | ¿Heladera ordenada o caos?
+2. La heladera | "Las primeras podían matarte" (gas tóxico) | el gas se lleva el calor de adentro y lo suelta atrás | ¿Ordenada o un caos? (HECHO: videos/010-heladera.mp4, sale el 2026-12-29)
 3. El motor a vapor | "No nació para los trenes" (sacaba agua de las minas) | vapor, cilindro, pistón y rueda | ¿Tren o avión?
 4. La cámara fotográfica | "La primera foto tardó horas" | la luz entra por el agujero y dibuja la imagen al revés | ¿Foto o video?
 5. El teléfono celular | "Pesaba casi un kilo" | el celular de ladrillo desarmado: casi todo batería; la llamada salta de antena en antena | ¿Llamada o mensaje?
