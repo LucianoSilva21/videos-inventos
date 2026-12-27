@@ -17,9 +17,19 @@ TIKTOK: no automatizable (TikTok rechaza el enlace de GitHub). Publicar a mano e
 - (retirado) piloto viejo mudo: YouTube cqn60e7_JKw pasado a privado; Reel viejo de Instagram 18121431478830619 sigue publicado, Luciano lo borra a mano desde la app.
 
 ## Aprendizajes
-(vacío hasta tener al menos 10 videos publicados)
+Los números de cada video están en `metricas.csv`. Punto de partida (2026-12-27, videos 002 a 007, estilo 2D): alcance de unas 100 personas por video, abandono inicial 38 a 57 % (promedio 47 %), se mira 26 a 41 % del video, 0 comentarios y 0 compartidos. Con tan poca gente las diferencias entre videos todavía pueden ser casualidad.
+### Experimentos (de a uno por vez)
+- E1, desde el 2026-12-27: estilo 3D contra 2D. Se decide con 6 videos 3D de más de 48 h. Meta: abandono promedio menor a 40 % y al menos un comentario o compartido por video.
+### Cambios hechos
+(anotar fecha, qué se cambió y qué números lo justifican)
 
 ## Notas de Luciano (instrucciones del dueño, tienen prioridad)
+- ESTILO NUEVO DESDE EL 2026-12-28 (pedido de Luciano, 2026-12-27): todos los videos se hacen con las animaciones 3D de `proyecto-3d/` (ver su README). Llevan música y efectos con instrumentos reales por debajo de la voz: esto reemplaza "sin música ni efectos" y la velocidad 0.96 de las notas viejas (en 3D la voz va a speed 1.0). Siguen valiendo: voz ef_dora, sin barra de progreso, animaciones centradas, unos 20 s, gancho de 1 segundo, Instagram primero.
+- SOLO PARA LA CORRIDA DEL 2026-12-28: NO producir. Publicar `videos/009-avion.mp4` (número 009, El avión), ya hecho y revisado, en Instagram y después en YouTube. Después, si queda tiempo, NO adelantar el siguiente.
+  - Enlace raw: https://raw.githubusercontent.com/LucianoSilva21/videos-inventos/main/videos/009-avion.mp4
+  - Instagram, caption: "Lo difícil no era subir. Era no volcar ✈️ En 1899, en su bicicletería, Wilbur Wright torció una caja de cartón y vio cómo controlar un avión. Cuatro años después volaron 12 segundos. En 1906, Santos Dumont voló en París ante el público. ¿Wright o Santos Dumont? Votá con una palabra 👇 Así nació: la historia de los inventos en 20 segundos. #inventos #historia #avion #santosdumont #sabiasque #asinacio" (is_ai_generated true)
+  - YouTube, título: "Una caja de cartón enseñó a volar ✈️ #Shorts". Descripción: "En 1899, Wilbur Wright torció una caja de cartón en su bicicletería y vio cómo controlar un avión. En 1903 volaron 12 segundos y 36 metros. ¿Los Wright o Santos Dumont? Así nació: la historia de los inventos en 20 segundos. #Shorts #inventos #historia #avion #santosdumont"
+  - Anotar en Videos: "estilo 3D, fondo azul oscuro, 19 s, con música, gancho contradicción, cierre elegir entre dos". Si el 009 ya figura como publicado, NO volver a publicarlo.
 - SOLO PARA LA CORRIDA DEL 2026-12-27 (aprobado por Luciano): NO producir un video nuevo. Publicar el que ya está hecho, `videos/008-ascensor.mp4` (número 008, tema: El ascensor), en Instagram y después en YouTube. Saltear los pasos 3 a 8 (tema, guion, dibujos, voz, render y control): ya está revisado, y su música y efectos están aprobados. No modificar el archivo.
   - Enlace raw: https://raw.githubusercontent.com/LucianoSilva21/videos-inventos/main/videos/008-ascensor.mp4
   - Instagram, caption: "¿Y si se corta el cable del ascensor? 😨 En 1854, Elisha Otis se subió y mandó cortarlo para probar su freno. 💬 ¿Qué invento sigue? Así nació: la historia de los inventos en 20 segundos. #inventos #historia #ascensor #sabiasque #asinacio" (is_ai_generated true)

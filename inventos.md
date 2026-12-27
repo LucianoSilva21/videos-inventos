@@ -1,33 +1,33 @@
 # Lista de inventos - Así nació
 
-Cómo se usa: la tarea diaria toma el PRIMER invento de "Pendientes" que no esté en el registro. Luciano puede agregar, quitar o reordenar líneas (una por invento, con el ángulo o gancho si tiene uno). Al publicar, el video pasa a "Hechos".
+Cómo se usa: la tarea diaria toma el PRIMER invento de "Pendientes" que no esté en el registro. Luciano puede agregar, quitar o reordenar líneas. Al publicar, el video pasa a "Hechos". Los ganchos son una guía: se verifican los datos antes de usarlos, y si uno no se confirma se cambia.
 
 ## Pendientes (en orden)
-5. El avión - los hermanos Wright y sus 12 segundos
-6. La heladera - cómo se conservaba la comida antes
-7. Internet - empezó con dos computadoras y una palabra
-8. El papel - de la corteza y la seda al papel
-9. El fuego - la primera tecnología
-10. El vidrio - del desierto a las ventanas
-11. La escritura - las primeras "cuentas" en arcilla
-12. El microscopio - el mundo invisible
-13. La vacuna - la lechera y la viruela
-14. El teléfono celular - de un ladrillo de 1 kg al bolsillo
-15. La batería - la pila de Volta
-16. La electricidad - el rayo y la llave
-17. El telescopio - de un juguete a las estrellas
-18. El jabón - la higiene que salvó vidas
-19. El dinero - del trueque a la tarjeta
-20. La cámara fotográfica - la primera foto tardó horas
-21. La radio - voces que viajan por el aire
-22. La televisión - la primera imagen
-23. El motor a vapor - la fuerza que movió el mundo
-24. El ascensor - lo que hizo posibles los rascacielos
-25. El paracaídas - Leonardo lo dibujó
-26. El anteojo (los lentes) - ver bien cambió todo
-27. El código QR - nació en una fábrica de autos
-28. El GPS - del cielo al celular
-29. La computadora - de una sala entera al bolsillo
+Formato: invento | gancho del primer segundo | mecanismo que se ve por dentro | cierre
+1. El avión | "Lo difícil no era subir. Era no volcar" | la cadera del piloto mueve cables que tuercen las alas | ¿Los Wright o Santos Dumont? (HECHO: videos/009-avion.mp4, sale el 2026-12-28)
+2. La heladera | "El frío se compraba por kilo" | el gas se comprime afuera, se expande adentro y se lleva el calor | ¿Heladera ordenada o caos?
+3. El motor a vapor | "No nació para los trenes" (sacaba agua de las minas) | vapor, cilindro, pistón y rueda | ¿Tren o avión?
+4. La cámara fotográfica | "La primera foto tardó horas" | la luz entra por el agujero y dibuja la imagen al revés | ¿Foto o video?
+5. El teléfono celular | "Pesaba casi un kilo" | el celular de ladrillo desarmado: casi todo batería; la llamada salta de antena en antena | ¿Llamada o mensaje?
+6. La batería | "Todo empezó con una rana" (Galvani y Volta) | discos de dos metales y sal: las cargas pasan de uno al otro | ¿Cuánta batería tenés ahora?
+7. El código QR | "Nació en una fábrica de autos" | los tres cuadrados le dicen a la cámara dónde está y cómo girarlo | ¿Menú en papel o QR?
+8. El microscopio | "Había bichos en su propia boca" (Leeuwenhoek) | una lente chiquita dobla la luz y agranda | ¿Te animarías a mirar?
+9. El paracaídas | "Leonardo lo dibujó. ¿Funcionaba?" | el aire frena la tela; el agujero de arriba la estabiliza | ¿Saltarías: sí o no?
+10. El GPS | "Tu celular escucha relojes en el espacio" | cuatro satélites, cuatro distancias, un punto | ¿GPS o preguntás?
+11. La vacuna | "La pista estaba en una vaca" (Jenner) | el cuerpo aprende la forma y arma la defensa | mandáselo a alguien que odie las agujas
+12. El telescopio | "Vio montañas en la Luna" (Galileo) | dos lentes en un tubo juntan la luz | ¿Luna o Marte?
+13. La radio | "Una voz cruzó el aire sin cables" | la antena sacude ondas y otra antena las siente | ¿Radio o Spotify?
+14. La televisión | "La imagen no existe: es un punto" | un haz recorre la pantalla línea por línea | ¿Tele o celular?
+15. El papel | "Escribíamos sobre animales" | fibras sueltas en agua que se enganchan al secarse | ¿Cuaderno o celular?
+16. Los lentes | "A los 45 te quedabas sin leer" | la lente corre el foco hasta el fondo del ojo | ¿Usás lentes: sí o no?
+17. El vidrio | "Esto antes era arena" | la arena se funde, se sopla y se estira | ¿Vaso de vidrio o plástico?
+18. El jabón | "El jabón no mata: arranca" | una punta agarra la grasa y la otra el agua | ¿Barra o líquido?
+19. La computadora | "Ocupaba una sala entera" | miles de llaves que se prenden y se apagan | ¿Compu o celular?
+20. Internet | "El primer mensaje se cortó en dos letras" | el mensaje se parte en paquetes y cada uno va por su camino | ¿Podrías un día sin internet?
+21. La electricidad | "Un imán que gira prende tu casa" | imán, bobina y corriente | ¿Qué apagás último?
+22. La escritura | "No nació para contar historias" (nació para las cuentas) | fichas de arcilla que pasan a ser signos | ¿A mano o teclado?
+23. El dinero | "Tu billete no vale nada" | del trueque a la moneda, el billete y la tarjeta | ¿Efectivo o tarjeta?
+24. El fuego | "Nos cambió la cara" | la fricción calienta la madera hasta la brasa | ¿Asado o pizza?
 
 ## Hechos
 - La bicicleta (001)
@@ -37,6 +37,7 @@ Cómo se usa: la tarea diaria toma el PRIMER invento de "Pendientes" que no est�
 - La imprenta (005)
 - El reloj (006)
 - La brújula (007)
+- El ascensor (008, sale el 2026-12-27)
 
 ## Ideas sueltas de Luciano
 (agregá acá lo que se te ocurra)
