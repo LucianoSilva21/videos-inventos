@@ -37,7 +37,7 @@ Formato: invento | gancho del primer segundo | mecanismo que se ve por dentro | 
 - La imprenta (005)
 - El reloj (006)
 - La brújula (007)
-- El ascensor (008, sale el 2026-12-27)
+- El ascensor (008, publicado el 2026-12-27)
 
 ## Ideas sueltas de Luciano
 (agregá acá lo que se te ocurra)
