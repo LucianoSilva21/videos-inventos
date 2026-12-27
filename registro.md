@@ -20,6 +20,13 @@ TIKTOK: no automatizable (TikTok rechaza el enlace de GitHub). Publicar a mano e
 (vacío hasta tener al menos 10 videos publicados)
 
 ## Notas de Luciano (instrucciones del dueño, tienen prioridad)
+- SOLO PARA LA CORRIDA DEL 2026-12-27 (aprobado por Luciano): NO producir un video nuevo. Publicar el que ya está hecho, `videos/008-ascensor.mp4` (número 008, tema: El ascensor), en Instagram y después en YouTube. Saltear los pasos 3 a 8 (tema, guion, dibujos, voz, render y control): ya está revisado, y su música y efectos están aprobados. No modificar el archivo.
+  - Enlace raw: https://raw.githubusercontent.com/LucianoSilva21/videos-inventos/main/videos/008-ascensor.mp4
+  - Instagram, caption: "¿Y si se corta el cable del ascensor? 😨 En 1854, Elisha Otis se subió y mandó cortarlo para probar su freno. 💬 ¿Qué invento sigue? Así nació: la historia de los inventos en 20 segundos. #inventos #historia #ascensor #sabiasque #asinacio" (is_ai_generated true)
+  - YouTube, título: "¿Y si se corta el cable del ascensor? 😨 #Shorts". Descripción: "En 1854, en Nueva York, Elisha Otis se subió a su plataforma y mandó cortar la soga: cayó apenas unos centímetros. Su freno de seguridad, junto con el acero, hizo posibles los rascacielos. Así nació: la historia de los inventos en 20 segundos. #Shorts #inventos #historia #ascensor #rascacielos"
+  - Al publicar: anotar el 008 en Videos con "estilo nuevo: Lemo-Opuscar, Color-Coded Mechanism, 20 s, con música", para compararlo con los demás, y en inventos.md pasar "El ascensor" de Pendientes a Hechos.
+  - Si el 008 ya figura en Videos como publicado, NO volver a publicarlo.
+  - El avión sigue primero en Pendientes: es el video del 2026-12-28, con el proceso normal. Esta nota no vale para otros días.
 - Voz de hombre, cálida y agradable, menos grave, que no se note que es un robot.
 - Sin estática ni ruido sintético en la voz: se prefiere una voz más plana antes que cualquier rastro de estática (corte fuerte de agudos en tools/build.py; no relajarlo). Sin música ni efectos sintéticos.
 - Más dinamismo y retención: gancho fuerte, frases cortas, cortes cada 2-4 segundos.
