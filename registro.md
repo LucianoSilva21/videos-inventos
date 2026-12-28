@@ -43,6 +43,16 @@ Los números de cada video están en `metricas.csv`. Punto de partida (2026-12-2
   - Al publicar: anotar el 008 en Videos con "estilo nuevo: Lemo-Opuscar, Color-Coded Mechanism, 20 s, con música", para compararlo con los demás, y en inventos.md pasar "El ascensor" de Pendientes a Hechos.
   - Si el 008 ya figura en Videos como publicado, NO volver a publicarlo.
   - El avión sigue primero en Pendientes: es el video del 2026-12-28, con el proceso normal. Esta nota no vale para otros días.
+- MEJORAS PARA VIRALIDAD (pedido de Luciano 2026-12-28, valen desde hoy y para todos los videos; si chocan con una nota vieja, vale esta):
+  1. Datos de partida: alcance ~100 por video, 0 comentarios y 0 compartidos. El cuello de botella es que nadie comparte; el abandono inicial promedio (47 %) es el segundo problema. Los ganchos de cifra o contradicción concreta (002, 003, 004) abandonaron 38 a 44 %; "afirmación" suelta (005) y 007 abandonaron 55 a 57 %. Muestra chica: tomarlo como pista, no como conclusión.
+  2. Gancho: la primera palabra del video y del texto en pantalla es la parte más chocante (cifra o peligro concreto). Nada de introducciones. Movimiento y slam en el cuadro 1, sin fundido de entrada.
+  3. Cierre pensado para compartir, alternando: un día "elegir entre dos con una palabra" y otro "Mandáselo a alguien que ..." (frase concreta del tema). La pregunta se dice en voz Y se escribe en pantalla en el último segundo.
+  4. Bucle: el último cuadro vuelve al primero (misma imagen o frase del gancho) para que el re-visionado cuente.
+  5. Caption: la primera línea es el gancho en 8 palabras o menos (es lo único que se ve antes de "más"); después 1 dato; después el cierre con la misma consigna que el video; 3 a 5 hashtags (2 del tema, 1 o 2 grandes como #sabiasque #curiosidades, y #asinacio). Sin repetir el slogan largo: "Así nació · historia de los inventos".
+  6. Portada del Reel: al publicar en Instagram pasar thumb_offset en el milisegundo del slam (alrededor de 1000 a 1500) para que la grilla del perfil muestre el texto grande y no el primer cuadro.
+  7. Comentarios: en cada corrida, después de publicar, mirar los comentarios de los últimos 3 videos (instagram, comentarios) y responder cada uno con una pregunta corta que invite a seguir la charla (instagram_reply_to_comment). Nunca borrar ni ocultar nada.
+  8. Para probar con Luciano a mano (no automatizable): publicar como Reel de prueba ("Trial Reel", llega solo a no seguidores) uno de cada tres videos; subir el mismo video a TikTok y a Reels de Facebook con el enlace raw; fijar un comentario con la pregunta del cierre.
+  9. Experimentos: E1 (3D contra 2D) sigue siendo el único experimento de estilo. Los puntos 2 a 7 son de empaque y se aplican a todos los videos desde hoy; al comparar antes y después del 2026-12-28 hay que tener en cuenta que cambiaron a la vez.
 - Voz de hombre, cálida y agradable, menos grave, que no se note que es un robot.
 - Sin estática ni ruido sintético en la voz: se prefiere una voz más plana antes que cualquier rastro de estática (corte fuerte de agudos en tools/build.py; no relajarlo). Sin música ni efectos sintéticos.
 - Más dinamismo y retención: gancho fuerte, frases cortas, cortes cada 2-4 segundos.
