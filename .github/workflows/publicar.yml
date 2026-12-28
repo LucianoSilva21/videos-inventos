@@ -1,0 +1,36 @@
+name: Publicar el video del día
+
+on:
+  push:
+    branches: [main]
+    paths: ["publicar/*.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    # Interruptor: no corre hasta que exista la variable PUBLICACION_DIRECTA = si.
+    if: vars.PUBLICACION_DIRECTA == 'si' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      # La punta de main, no el commit del evento: así un reintento ve los resultados ya guardados.
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Publicar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 publicador/publicador.py publicar
+      - name: Guardar el resultado
+        if: always()
+        run: bash publicador/guardar.sh publicar/resultados "Resultado de la publicación"
