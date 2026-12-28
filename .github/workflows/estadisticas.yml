@@ -1,0 +1,36 @@
+name: Leer estadísticas
+
+on:
+  schedule:
+    # 17:20 en Uruguay, con margen antes de la tarea diaria de las 18:35.
+    - cron: "20 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  estadisticas:
+    # A mano corre siempre: es la forma de probar las claves sin publicar.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || vars.PUBLICACION_DIRECTA == 'si')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Comprobar las claves
+        run: python3 publicador/publicador.py verificar
+      - name: Leer estadísticas
+        if: always()
+        run: python3 publicador/publicador.py estadisticas
+      - name: Guardar
+        if: always()
+        run: bash publicador/guardar.sh datos "Estadísticas del día"

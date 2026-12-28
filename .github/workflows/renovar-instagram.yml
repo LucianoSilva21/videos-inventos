@@ -1,0 +1,25 @@
+name: Renovar la clave de Instagram
+
+on:
+  schedule:
+    # Los lunes. La clave dura 60 días, así que hay varias oportunidades si una falla.
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  renovar:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || vars.PUBLICACION_DIRECTA == 'si')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Renovar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.CLAVE_RENOVADORA }}
+        run: python3 publicador/publicador.py renovar
