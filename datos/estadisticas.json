@@ -1,0 +1,28 @@
+{
+  "leido": "2026-12-28T15:44-03:00",
+  "instagram": {
+    "error": "Falta el secreto IG_TOKEN en el repositorio."
+  },
+  "youtube": [
+    {
+      "video": "21otP6fk4Y0",
+      "views": 1,
+      "engagedViews": 0,
+      "averageViewDuration": 0,
+      "averageViewPercentage": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "video": "cqn60e7_JKw",
+      "views": 1,
+      "engagedViews": 1,
+      "averageViewDuration": 26,
+      "averageViewPercentage": 103.84,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    }
+  ]
+}
