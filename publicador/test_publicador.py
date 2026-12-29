@@ -89,6 +89,7 @@ class Base(unittest.TestCase):
         (self.raiz / "videos").mkdir()
         (self.raiz / "publicar").mkdir()
         (self.raiz / "videos/026-x.mp4").write_bytes(b"0123456789")
+        self.hora = datetime(2027, 1, 15, 18, 40, tzinfo=p.ZONA)
         self.registro("MODO: publico\nINSTAGRAM: habilitado (cuenta x)\n")
         self.pedido()
         self.red = RedesFalsas()
@@ -105,9 +106,7 @@ class Base(unittest.TestCase):
             mock.patch.dict(os.environ, claves),
             mock.patch.object(p, "pedir", self.red),
             mock.patch.object(p.time, "sleep"),
-            mock.patch.object(
-                p, "ahora", lambda: datetime(2027, 1, 15, 18, 40, tzinfo=p.ZONA)
-            ),
+            mock.patch.object(p, "ahora", lambda: self.hora),
             contextlib.redirect_stdout(self.salida),
         ):
             parche.__enter__()
@@ -119,6 +118,7 @@ class Base(unittest.TestCase):
     def pedido(self, nombre="026-x", **cambios):
         pedido = {
             "fecha": HOY,
+            "turno": "tarde",
             "video": "videos/026-x.mp4",
             "instagram": {"caption": "Hola #asinacio"},
             "youtube": {"title": "Hola #Shorts", "description": "Texto"},
@@ -153,13 +153,13 @@ class Publicar(Base):
         self.assertTrue(p.publicar(self.raiz))
         self.assertEqual(self.red.pedidos, [])
 
-    def test_dos_pedidos_para_hoy_es_error(self):
+    def test_dos_pedidos_para_el_turno_es_error(self):
         self.pedido("027-y")
         with self.assertRaises(p.ErrorPublicador):
             p.publicar(self.raiz)
         self.assertEqual(self.red.pedidos, [])
 
-    def test_si_hoy_ya_salio_algo_no_publica(self):
+    def test_si_ya_salio_algo_en_el_turno_no_publica(self):
         # 01:00 UTC del 16 todavía es 15 en Uruguay.
         self.red.reels = [
             {"id": "otro", "timestamp": "2027-01-16T01:00:00+0000", "media_product_type": "REELS"}
@@ -169,6 +169,80 @@ class Publicar(Base):
         ]
         self.assertFalse(p.publicar(self.raiz))
         self.assertEqual(self.red.cuantos("media_publish") + self.red.cuantos("/upload/"), 0)
+
+    def al_mediodia(self):
+        """Publica el 027 al mediodía y deja las redes como quedarían después."""
+        self.hora = self.hora.replace(hour=12, minute=50)
+        (self.raiz / "videos/027-y.mp4").write_bytes(b"abc")
+        self.pedido("027-y", turno="mediodia", video="videos/027-y.mp4")
+        self.red.publicar_ig = lambda: (200, {}, {"id": "media-m"})
+        self.red.respuestas_subida.insert(0, (200, {}, {"id": "yt-m"}))
+        self.assertTrue(p.publicar(self.raiz))
+        self.hora = self.hora.replace(hour=18, minute=40)
+        self.red.publicar_ig = lambda: (200, {}, {"id": "media-9"})
+
+    def ya_salio(self, *publicaciones):
+        self.red.reels = [
+            {"id": f"media-{i}", "timestamp": f"2027-01-15T{h}:00+0000", "media_product_type": "REELS"}
+            for i, h in publicaciones
+        ]
+        self.red.subidos = [
+            {"snippet": {"publishedAt": f"2027-01-15T{h}:00Z", "resourceId": {"videoId": f"yt-{i}"}}}
+            for i, h in publicaciones
+        ]
+
+    def test_dos_turnos_en_el_dia(self):
+        self.al_mediodia()
+        self.ya_salio(("m", "15:55"))
+        self.assertTrue(p.publicar(self.raiz))
+        self.assertEqual(self.red.cuantos("media_publish"), 2)
+        self.assertEqual(self.red.cuantos("/upload/"), 2)
+
+    def test_mediodia_que_sale_pasadas_las_17_no_frena_la_tarde(self):
+        self.al_mediodia()
+        self.ya_salio(("m", "20:03"))  # 17:03 en Uruguay
+        self.assertTrue(p.publicar(self.raiz))
+        self.assertEqual(self.red.cuantos("media_publish"), 2)
+
+    def test_nunca_un_tercero(self):
+        self.ya_salio(("a", "14:00"), ("b", "15:30"))
+        self.assertFalse(p.publicar(self.raiz))
+        self.assertEqual(self.red.cuantos("media_publish") + self.red.cuantos("/upload/"), 0)
+
+    def test_pedido_del_otro_turno_no_se_publica(self):
+        self.pedido(turno="mediodia")
+        self.assertTrue(p.publicar(self.raiz))
+        self.assertEqual(self.red.pedidos, [])
+
+    def test_turno_mal_escrito_es_error(self):
+        self.pedido(turno="noche")
+        with self.assertRaises(p.ErrorPublicador):
+            p.publicar(self.raiz)
+
+    def test_un_video_no_se_repite_otro_dia_con_otro_pedido(self):
+        p.publicar(self.raiz)
+        self.hora = self.hora.replace(day=16)
+        self.pedido("030-z", fecha="2027-01-16")
+        self.assertFalse(p.publicar(self.raiz))
+        self.assertEqual(self.red.cuantos("media_publish"), 1)
+        self.assertEqual(self.red.cuantos("/upload/"), 1)
+
+    def test_no_se_reutiliza_un_pedido_ya_publicado(self):
+        p.publicar(self.raiz)
+        self.hora = self.hora.replace(day=16)
+        self.pedido(fecha="2027-01-16")
+        with self.assertRaises(p.ErrorPublicador):
+            p.publicar(self.raiz)
+        self.assertEqual(self.resultado()["fecha"], HOY)
+
+    def test_no_repite_lo_publicado_con_windsor(self):
+        self.registro(
+            "MODO: publico\nINSTAGRAM: habilitado\n"
+            "- 026 | X | publico (solo Instagram) | YouTube: omitido | Instagram media 123 | 19 s\n"
+        )
+        self.assertFalse(p.publicar(self.raiz))
+        self.assertEqual(self.red.cuantos("media_publish"), 0)
+        self.assertEqual(self.resultado()["youtube"]["id"], "yt-9")
 
     def test_modo_privado(self):
         self.registro("MODO: privado\nINSTAGRAM: habilitado\n")
@@ -222,7 +296,8 @@ class Publicar(Base):
     def test_datos_invalidos(self):
         for cambio in (
             {"video": "../registro.md"},
-            {"video": "videos/no-existe.mp4"},
+            {"video": "videos/099-no-existe.mp4"},
+            {"video": "videos/sin-numero.mp4"},
             {"instagram": {"caption": ""}},
             {"youtube": {"title": "a" * 101, "description": "x"}},
             {"youtube": {"title": "<b>", "description": "x"}},

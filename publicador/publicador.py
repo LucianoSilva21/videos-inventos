@@ -4,7 +4,7 @@ Corre en GitHub Actions; las claves llegan como variables de entorno desde los
 secretos del repositorio. Solo usa la biblioteca estándar de Python.
 
     python3 publicador.py verificar      comprueba las claves sin publicar
-    python3 publicador.py publicar       publica el pedido de hoy (publicar/*.json)
+    python3 publicador.py publicar       publica el pedido de este turno (publicar/*.json)
     python3 publicador.py estadisticas   guarda datos/estadisticas.json
     python3 publicador.py renovar        renueva la clave de Instagram
 """
@@ -35,6 +35,8 @@ CUENTA_IG = "17841453463295184"
 # corresponde al canal correcto.
 VIDEO_DEL_CANAL = "FPVEmQ40p3s"
 DESDE = "2026-12-20"
+CAMBIO_DE_TURNO = 17  # Hora de Uruguay: antes es "mediodia" y después, "tarde".
+TURNOS = ("mediodia", "tarde")
 METRICAS_IG = (
     "views,reach,ig_reels_avg_watch_time,reels_skip_rate,likes,comments,shares,saved"
 )
@@ -101,10 +103,18 @@ def ahora():
     return datetime.now(ZONA)
 
 
-def dia_local(fecha_iso):
-    """Convierte la fecha de una API (UTC) en el día de Uruguay."""
+def hora_local(fecha_iso):
+    """Convierte la fecha de una API (UTC) en la hora de Uruguay."""
     texto = re.sub(r"\+0000$|Z$", "+00:00", fecha_iso)
-    return datetime.fromisoformat(texto).astimezone(ZONA).date().isoformat()
+    return datetime.fromisoformat(texto).astimezone(ZONA)
+
+
+def dia_local(fecha_iso):
+    return hora_local(fecha_iso).date().isoformat()
+
+
+def turno_de(momento):
+    return TURNOS[momento.hour >= CAMBIO_DE_TURNO]
 
 
 # --- Instagram --------------------------------------------------------------
@@ -140,13 +150,14 @@ class Instagram:
         return self.get(f"{CUENTA_IG}/media", fields=campos, limit=50).get("data", [])
 
     def reels_de(self, dia):
-        return [
-            m
+        """Reels de ese día, del más nuevo al más viejo, como {id: fecha}."""
+        return {
+            m["id"]: m["timestamp"]
             for m in self.publicaciones()
             if m.get("media_product_type") == "REELS" and dia_local(m["timestamp"]) == dia
-        ]
+        }
 
-    def publicar(self, video_url, pedido, dia, pausa=20, intentos=30):
+    def publicar(self, video_url, pedido, dia, anteriores=(), pausa=20, intentos=30):
         contenedor = self.post(
             f"{CUENTA_IG}/media",
             media_type="REELS",
@@ -165,13 +176,13 @@ class Instagram:
             time.sleep(pausa)
             if self._estado(contenedor) != "PUBLISHED":
                 raise error
-            reels = self.reels_de(dia)
-            if not reels:
+            nuevos = [id_ for id_ in self.reels_de(dia) if id_ not in anteriores]
+            if not nuevos:
                 raise ErrorPublicador(
                     "Instagram dice que publicó, pero el Reel todavía no aparece. "
                     "Miralo en la app antes de reintentar."
                 ) from error
-            return {"id": reels[0]["id"], "enlace": reels[0].get("permalink")}
+            media = nuevos[0]
         try:
             enlace = self.get(media, fields="permalink").get("permalink")
         except (ErrorPublicador, OSError):
@@ -278,11 +289,11 @@ class YouTube:
         subidos = self.get(
             f"{YT}/playlistItems", part="snippet", playlistId=lista, maxResults=20
         )
-        return [
-            v["snippet"]["resourceId"]["videoId"]
+        return {
+            v["snippet"]["resourceId"]["videoId"]: v["snippet"]["publishedAt"]
             for v in subidos.get("items", [])
             if dia_local(v["snippet"]["publishedAt"]) == dia
-        ]
+        }
 
     def publicar(self, archivo, pedido, privacidad, pausa=10):
         ficha = {
@@ -370,7 +381,7 @@ class YouTube:
         return [dict(zip(nombres, fila)) for fila in informe.get("rows") or []]
 
 
-# --- Pedido del día ---------------------------------------------------------
+# --- Pedido del turno -------------------------------------------------------
 
 
 def leer_modo(raiz):
@@ -384,7 +395,7 @@ def leer_modo(raiz):
 
 def validar(pedido, raiz):
     video = pedido.get("video", "")
-    if not re.fullmatch(r"videos/[A-Za-z0-9._-]+\.mp4", video):
+    if not re.fullmatch(r"videos/\d{3,}-[A-Za-z0-9._-]+\.mp4", video):
         raise ErrorPublicador(f"Ruta de video no válida: {video!r}")
     if not (raiz / video).is_file():
         raise ErrorPublicador(f"No existe {video}")
@@ -403,16 +414,62 @@ def validar(pedido, raiz):
         raise ErrorPublicador("YouTube no acepta los signos < y >.")
 
 
-def pedido_de(dia, raiz):
-    """El único pedido con fecha de hoy. Los de otros días nunca se publican."""
-    hoy = []
+def pedido_de(dia, turno, raiz):
+    """El único pedido para este día y turno. Los demás no se publican."""
+    elegidos = []
     for archivo in sorted((raiz / "publicar").glob("*.json")):
         pedido = json.loads(archivo.read_text(encoding="utf-8"))
-        if pedido.get("fecha") == dia:
-            hoy.append((archivo.stem, pedido))
-    if len(hoy) > 1:
-        raise ErrorPublicador(f"Hay {len(hoy)} pedidos para {dia}; tiene que haber uno.")
-    return hoy[0] if hoy else None
+        if pedido.get("fecha") != dia:
+            continue
+        if pedido.get("turno") not in TURNOS:
+            raise ErrorPublicador(f'{archivo.name}: el turno debe ser "mediodia" o "tarde".')
+        if pedido["turno"] == turno:
+            elegidos.append((archivo.stem, pedido))
+    if len(elegidos) > 1:
+        raise ErrorPublicador(
+            f"Hay {len(elegidos)} pedidos para {dia}, turno {turno}; tiene que haber uno."
+        )
+    return elegidos[0] if elegidos else None
+
+
+def leer_resultados(raiz):
+    return {
+        archivo.stem: json.loads(archivo.read_text(encoding="utf-8"))
+        for archivo in (raiz / "publicar" / "resultados").glob("*.json")
+    }
+
+
+def numero(video):
+    return re.match(r"videos/(\d+)-", video)[1]
+
+
+def comprobar_nunca_publicado(red, video, raiz):
+    """Frena si este número de video ya salió alguna vez en esa red."""
+    nro = numero(video)
+    for nombre, anterior in leer_resultados(raiz).items():
+        if anterior.get(red, {}).get("id") and numero(anterior["video"]) == nro:
+            raise ErrorPublicador(f"El video {nro} ya salió en {red} (pedido {nombre}).")
+    # registro.md tiene también lo que se publicó con Windsor.
+    marca = {"instagram": r"Instagram media \d+", "youtube": r"youtube\.com/watch\?v="}[red]
+    registro = (raiz / "registro.md").read_text(encoding="utf-8")
+    for linea in re.findall(rf"^- {nro} \|.*$", registro, re.M):
+        if re.search(marca, linea):
+            raise ErrorPublicador(f"El video {nro} ya figura publicado en {red} en registro.md.")
+
+
+def comprobar_cupo(red, publicados, turno, raiz):
+    """Un video por turno y dos por día. `publicados` es {id: fecha} de hoy en esa red."""
+    # Un video del mediodía que terminó de salir pasadas las 17 sigue siendo del mediodía.
+    turnos = {
+        r[red]["id"]: r["turno"]
+        for r in leer_resultados(raiz).values()
+        if r.get(red, {}).get("id")
+    }
+    for id_, fecha in publicados.items():
+        if turnos.get(id_, turno_de(hora_local(fecha))) == turno:
+            raise ErrorPublicador(f"En el turno {turno} ya salió un video en {red} ({id_}).")
+    if len(publicados) >= len(TURNOS):
+        raise ErrorPublicador(f"Hoy ya salieron {len(publicados)} videos en {red}.")
 
 
 def guardar(ruta, contenido):
@@ -433,21 +490,23 @@ def url_publica(video):
     return url
 
 
-def publicar_instagram(pedido, dia):
+def publicar_instagram(pedido, raiz):
+    comprobar_nunca_publicado("instagram", pedido["video"], raiz)
     ig = Instagram()
     ig.verificar()
-    ya = ig.reels_de(dia)
-    if ya:
-        raise ErrorPublicador(f"Hoy ya salió un Reel en Instagram ({ya[0]['id']}).")
-    return ig.publicar(url_publica(pedido["video"]), pedido["instagram"], dia)
+    hoy = ig.reels_de(pedido["fecha"])
+    comprobar_cupo("instagram", hoy, pedido["turno"], raiz)
+    return ig.publicar(
+        url_publica(pedido["video"]), pedido["instagram"], pedido["fecha"], hoy
+    )
 
 
-def publicar_youtube(pedido, dia, raiz, publico):
+def publicar_youtube(pedido, raiz, publico):
+    comprobar_nunca_publicado("youtube", pedido["video"], raiz)
     yt = YouTube()
     yt.verificar()
-    ya = yt.subidos_el(dia)
-    if ya:
-        raise ErrorPublicador(f"Hoy ya se subió un video a YouTube ({ya[0]}).")
+    hoy = yt.subidos_el(pedido["fecha"])
+    comprobar_cupo("youtube", hoy, pedido["turno"], raiz)
     return yt.publicar(
         raiz / pedido["video"], pedido["youtube"], "public" if publico else "private"
     )
@@ -455,22 +514,27 @@ def publicar_youtube(pedido, dia, raiz, publico):
 
 def publicar(raiz=RAIZ):
     """Publica primero en Instagram y después en YouTube. Devuelve True si salió todo."""
-    dia = ahora().date().isoformat()
-    encontrado = pedido_de(dia, raiz)
+    momento = ahora()
+    dia, turno = momento.date().isoformat(), turno_de(momento)
+    encontrado = pedido_de(dia, turno, raiz)
     if not encontrado:
-        print(f"No hay ningún pedido con fecha {dia}. No se publicó nada.")
+        print(f"No hay ningún pedido para {dia}, turno {turno}. No se publicó nada.")
         return True
     nombre, pedido = encontrado
     validar(pedido, raiz)
     publico, instagram_habilitado = leer_modo(raiz)
 
     ruta = raiz / "publicar" / "resultados" / f"{nombre}.json"
-    resultado = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
-    resultado["fecha"] = dia
+    resultado = leer_resultados(raiz).get(nombre, {})
+    ya_salio = any(resultado.get(red, {}).get("id") for red in ("instagram", "youtube"))
+    if ya_salio and (resultado["fecha"], resultado["turno"]) != (dia, turno):
+        # Cambiarle la fecha borraría a qué turno perteneció lo que ya salió.
+        raise ErrorPublicador(f"El pedido {nombre} ya se usó el {resultado['fecha']}.")
+    resultado.update(fecha=dia, turno=turno, video=pedido["video"])
 
-    redes = {"youtube": lambda: publicar_youtube(pedido, dia, raiz, publico)}
+    redes = {"youtube": lambda: publicar_youtube(pedido, raiz, publico)}
     if instagram_habilitado:
-        redes = {"instagram": lambda: publicar_instagram(pedido, dia), **redes}
+        redes = {"instagram": lambda: publicar_instagram(pedido, raiz), **redes}
     else:
         resultado["instagram"] = {"omitido": "MODO privado o Instagram no habilitado"}
 
