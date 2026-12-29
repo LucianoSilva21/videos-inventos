@@ -10,12 +10,14 @@ Está **apagado** hasta que exista la variable `PUBLICACION_DIRECTA` con el valo
 
 | Flujo | Cuándo corre | Qué hace |
 |---|---|---|
-| Publicar el video del día | Al llegar a `main` un archivo `publicar/NNN-tema.json` | Publica en Instagram y después en YouTube. Deja el resultado en `publicar/resultados/` |
+| Publicar el video del turno | Al llegar a `main` un archivo `publicar/NNN-tema.json` | Publica en Instagram y después en YouTube. Deja el resultado en `publicar/resultados/` |
 | Leer estadísticas | Todos los días a las 17:20 (Uruguay), o a mano | Comprueba las claves y guarda `datos/estadisticas.json` |
 | Renovar la clave de Instagram | Los lunes, o a mano | Cambia la clave, que dura 60 días, por una nueva |
 
-Frenos: solo publica el pedido con fecha de hoy, no publica si hoy ya salió algo en esa
-red, comprueba que la cuenta y el canal sean los correctos, y respeta `MODO` e
+Hay dos turnos por día: `mediodia` (hasta las 17:00 de Uruguay) y `tarde` (después).
+
+Frenos: solo publica el pedido de hoy y de este turno; un video por turno y dos por día en
+cada red; un número de video que ya salió, también con Windsor, no se repite nunca. Además comprueba que la cuenta y el canal sean los correctos, y respeta `MODO` e
 `INSTAGRAM` de `registro.md`. Los videos van con la etiqueta de contenido hecho con IA
 en Instagram. Si algo falla, GitHub manda un correo.
 
@@ -94,9 +96,9 @@ Recién cuando la tarea diaria deje de publicar con Windsor, para que nada salga
 ## Para la tarea diaria
 
 - **Publicar:** subir a `main` el video y `publicar/NNN-tema.json` ([formato](../publicar/README.md))
-  con la fecha de hoy. Esperar `publicar/resultados/NNN-tema.json` (unos minutos) y copiar
+  con la fecha de hoy y el turno. Esperar `publicar/resultados/NNN-tema.json` (unos minutos) y copiar
   ids y enlaces a `registro.md`.
-- **Reintentar:** correr el flujo a mano el mismo día. Lo que ya salió no se repite.
+- **Reintentar:** correr el flujo a mano en el mismo turno. Lo que ya salió no se repite.
 - **Estadísticas:** leer `datos/estadisticas.json`. `ig_reels_avg_watch_time` y
   `reels_skip_rate` se guardan como los manda Instagram: la primera vez, comparar con los
   valores de `metricas.csv` para confirmar la unidad.

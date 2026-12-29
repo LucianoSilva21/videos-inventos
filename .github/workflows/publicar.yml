@@ -1,4 +1,4 @@
-name: Publicar el video del día
+name: Publicar el video del turno
 
 on:
   push:
