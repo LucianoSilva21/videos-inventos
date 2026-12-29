@@ -30,7 +30,7 @@ Los números de cada video están en `metricas.csv`. Punto de partida (2026-12-2
 Resume las notas de abajo, ya sin contradicciones. Si Luciano agrega una nota más nueva, vale la nota.
 - Formato: 3D, copiando `proyecto-3d/heladera`. El 2D (`proyecto/`) es solo el plan B.
 - Duración: 17 a 21 s, con 5 o 6 frases y 15 a 17,5 s de voz.
-- Voz: ef_dora, speed 1.0 en 3D y 0.96 en 2D. Nunca con estática.
+- Voz: desde el video 013, `mujer` u `hombre` (ver `voces/README.md`), con el guion con suspenso. Los videos 010, 011 y 012 quedan con ef_dora, speed 1.0. En 2D, ef_dora a 0.96. Nunca con estática.
 - Música y efectos: en 3D sí, con instrumentos reales y por debajo de la voz. En 2D no.
 - Caption: gancho de 8 palabras o menos, un dato, el cierre, "Así nació · historia de los inventos" y 3 a 5 hashtags.
 - Cierre: un día "elegir entre dos" y otro "Mandáselo a alguien que...". El 009 y el 010 son "elegir entre dos", así que el 011 va con "Mandáselo".
@@ -38,6 +38,7 @@ Resume las notas de abajo, ya sin contradicciones. Si Luciano agrega una nota m�
 - Publicación: 18:35 de Uruguay, primero Instagram (is_ai_generated true) y después YouTube, máximo 1 por día.
 
 ### Notas completas
+- VOCES NUEVAS (Luciano, 2026-12-28): eligió dos voces, una de mujer y una de hombre, con más ímpetu y un guion que dé ganas de escuchar lo que sigue. Reemplazan a ef_dora desde el video 013. Cómo se usan, cómo se controlan y cómo se escribe el guion: `voces/README.md`. Esto reemplaza la nota "Voz fija: ef_dora" para los videos 3D.
 - ESTILO NUEVO DESDE EL 2026-12-28 (pedido de Luciano, 2026-12-27): todos los videos se hacen con las animaciones 3D de `proyecto-3d/` (ver su README). El modelo para copiar es `proyecto-3d/heladera`, no `avion`. Llevan música y efectos con instrumentos reales por debajo de la voz: esto reemplaza "sin música ni efectos" y la velocidad 0.96 de las notas viejas (en 3D la voz va a speed 1.0). Siguen valiendo: voz ef_dora, sin barra de progreso, animaciones centradas, unos 20 s, gancho de 1 segundo, Instagram primero.
 - SOLO PARA LA CORRIDA DEL 2026-12-29: NO producir. Publicar `videos/010-heladera.mp4` (número 010, La heladera), ya hecho y revisado, en Instagram y después en YouTube. No adelantar el siguiente.
   - Enlace raw: https://raw.githubusercontent.com/LucianoSilva21/videos-inventos/main/videos/010-heladera.mp4
