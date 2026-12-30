@@ -23,7 +23,8 @@ TIKTOK: no automatizable (TikTok rechaza el enlace de GitHub). Publicar a mano e
 ## Aprendizajes
 Los números de cada video están en `metricas.csv`. Punto de partida (2026-12-27, videos 002 a 007, estilo 2D): alcance de unas 100 personas por video, abandono inicial 38 a 57 % (promedio 47 %), se mira 26 a 41 % del video, 0 comentarios y 0 compartidos. Con tan poca gente las diferencias entre videos todavía pueden ser casualidad.
 ### Experimentos (de a uno por vez)
-- E1, desde el 2026-12-27: estilo 3D contra 2D. Se decide con 6 videos 3D de más de 48 h. Meta: abandono promedio menor a 40 % y al menos un comentario o compartido por video.
+- E1, desde el 2026-12-27: estilo 3D contra 2D. Se cierra con 5 videos 3D (008 a 012) de más de 48 h, el 2027-01-03, porque desde el 013 cambia la voz. Meta: abandono promedio menor a 40 % y al menos un comentario o compartido por video.
+- E2, desde el 2027-01-01: voz 7 (mujer) contra voz 8 (hombre), 6 videos por voz, 3 en cada horario. Se decide el 2027-01-09. Gana la que tenga al menos 8 puntos menos de abandono; si no, "sin diferencia clara". Hasta cerrar E1 el 3/1 los dos conviven, sin mezclarse: E1 ya no suma videos.
 ### Cambios hechos
 (anotar fecha, qué se cambió y qué números lo justifican)
 - 2026-12-30, aprobado por Luciano: la escena del gancho pasa de 2 s como máximo a 2,5 s como mínimo, desde el próximo video que se produzca. Los 3 videos con cambio de escena antes de 2,4 s (005, 007, 008) perdieron alrededor del 57 % antes del segundo 3; los 6 que esperan más (002, 003, 004, 006, 009, 010), alrededor del 42 %. Muestra chica: es una pista, no una prueba.
@@ -31,17 +32,18 @@ Los números de cada video están en `metricas.csv`. Punto de partida (2026-12-2
 ## Notas de Luciano (instrucciones del dueño, tienen prioridad)
 ### Reglas vigentes (resumen al 2026-12-28)
 Resume las notas de abajo, ya sin contradicciones. Si Luciano agrega una nota más nueva, vale la nota.
-- Formato: 3D, copiando `proyecto-3d/heladera`. El 2D (`proyecto/`) es solo el plan B.
+- Formato: 3D, copiando `proyecto-3d/heladera` (en las evoluciones, `proyecto-3d/evo-01-bicicleta`). El 2D (`proyecto/`) es solo el plan B.
 - Duración: 17 a 21 s, con 5 o 6 frases y 15 a 17,5 s de voz.
 - Voz: desde el video 013, `mujer` u `hombre` (ver `voces/README.md`), con el guion con suspenso. Los videos 010, 011 y 012 quedan con ef_dora, speed 1.0. En 2D, ef_dora a 0.96. Nunca con estática.
 - Música y efectos: en 3D sí, con instrumentos reales y por debajo de la voz. En 2D no.
 - Caption: gancho de 8 palabras o menos, un dato, el cierre, "Así nació · historia de los inventos" y 3 a 5 hashtags.
-- Cierre: un día "elegir entre dos" y otro "Mandáselo a alguien que...". El 009 y el 010 son "elegir entre dos", así que el 011 va con "Mandáselo".
+- Cierre: un día "elegir entre dos" y otro "Mandáselo a alguien que...". El 009 y el 010 son "elegir entre dos", así que el 011 va con "Mandáselo". Las evoluciones no alternan: siempre "elegir entre dos".
 - Escena del gancho: dura al menos 2,5 s, con la acción empeorando adentro; recién después el primer cambio de escena, y ahí el nombre, el lugar o el año (Luciano, 2026-12-30).
 - Portada: thumb_offset en el momento del texto grande.
-- Publicación: 18:35 de Uruguay, primero Instagram (is_ai_generated true) y después YouTube, máximo 1 por día.
+- Publicación: hasta el 2026-12-31, un video por día a las 18:35 de Uruguay. Desde el 2027-01-01, dos: evolución a las 12:30 y origen a las 18:35. Primero Instagram (is_ai_generated true) y después YouTube, que lleva máximo 1 por día, el de las 18:35.
 
 ### Notas completas
+- DOS VIDEOS POR DÍA DESDE EL 2027-01-01 (pedidos de Luciano, 2026-12-28 y 2026-12-30): a las 12:30 una EVOLUCIÓN de un invento (lista y guía en `evoluciones.md`) y a las 18:35 un ORIGEN (`inventos.md`). El mismo día no se repite el invento. Uno va con la voz 7 (`mujer`) y el otro con la voz 8 (`hombre`): los días impares, mujer a las 12:30 y hombre a las 18:35; los pares, al revés. Las evoluciones copian `proyecto-3d/evo-01-bicicleta` y cierran siempre con "elegir entre dos". Reemplaza a "un video por día" y a la voz fija ef_dora. YouTube sigue con 1 por día, el de las 18:35. Hasta el 2026-12-31 inclusive sigue un solo video por día.
 - VOCES NUEVAS (Luciano, 2026-12-28): eligió dos voces, una de mujer y una de hombre, con más ímpetu y un guion que dé ganas de escuchar lo que sigue. Reemplazan a ef_dora desde el video 013. Cómo se usan, cómo se controlan y cómo se escribe el guion: `voces/README.md`. Esto reemplaza la nota "Voz fija: ef_dora" para los videos 3D.
 - ESTILO NUEVO DESDE EL 2026-12-28 (pedido de Luciano, 2026-12-27): todos los videos se hacen con las animaciones 3D de `proyecto-3d/` (ver su README). El modelo para copiar es `proyecto-3d/heladera`, no `avion`. Llevan música y efectos con instrumentos reales por debajo de la voz: esto reemplaza "sin música ni efectos" y la velocidad 0.96 de las notas viejas (en 3D la voz va a speed 1.0). Siguen valiendo: voz ef_dora, sin barra de progreso, animaciones centradas, unos 20 s, gancho de 1 segundo, Instagram primero.
 - SOLO PARA LA CORRIDA DEL 2026-12-31: NO producir. Publicar `videos/012-camara.mp4` (número 012, La cámara fotográfica), ya hecho y revisado, en Instagram y después en YouTube. No adelantar el siguiente.
