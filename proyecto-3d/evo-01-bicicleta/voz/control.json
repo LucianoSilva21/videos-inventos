@@ -1,0 +1,68 @@
+{
+ "l1": {
+  "ok": true,
+  "texto": 1.0,
+  "final": true,
+  "parecido": 0.63,
+  "otra": 0.39,
+  "tono": 3.6,
+  "nota": 1.9,
+  "oyo": "Esta bici te tiraba de cabeza.",
+  "intento": 1
+ },
+ "l2": {
+  "ok": true,
+  "texto": 1.0,
+  "final": true,
+  "parecido": 0.79,
+  "otra": 0.46,
+  "tono": -2.4,
+  "nota": 2.09,
+  "oyo": "y la primera ni siquiera tenía pedales.",
+  "intento": 1
+ },
+ "l3": {
+  "ok": true,
+  "texto": 1.0,
+  "final": true,
+  "parecido": 0.79,
+  "otra": 0.59,
+  "tono": -2.7,
+  "nota": 2.09,
+  "oyo": "Después los pusieron en la rueda de adelante.",
+  "intento": 1
+ },
+ "l4": {
+  "ok": true,
+  "texto": 0.98,
+  "final": true,
+  "parecido": 0.71,
+  "otra": 0.43,
+  "tono": 2.6,
+  "nota": 1.99,
+  "oyo": "Quería ser más rápido, había que agrandar la rueda y la caída.",
+  "intento": 1
+ },
+ "l5": {
+  "ok": true,
+  "texto": 1.0,
+  "final": true,
+  "parecido": 0.85,
+  "otra": 0.55,
+  "tono": -2.6,
+  "nota": 2.15,
+  "oyo": "Hasta que llegó la cadena, ruedas chicas y los pies cerca del piso.",
+  "intento": 1
+ },
+ "l6": {
+  "ok": true,
+  "texto": 0.97,
+  "final": true,
+  "parecido": 0.75,
+  "otra": 0.52,
+  "tono": 4.7,
+  "nota": 1.93,
+  "oyo": "y voz cuál probarías, la de madera o la gigante.",
+  "intento": 1
+ }
+}
