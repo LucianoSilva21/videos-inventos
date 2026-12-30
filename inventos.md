@@ -4,16 +4,17 @@ Cómo se usa: la tarea diaria toma el PRIMER invento de "Pendientes" que no est�
 
 ## Pendientes (en orden)
 Formato: invento | gancho del primer segundo | mecanismo que se ve por dentro | cierre
+Del 5 al 12 hay primer cuadro, segundo gancho y fuentes en `ideas/ganchos-013-a-020.md`.
 3. El motor a vapor | "No nació para los trenes" (sacaba agua de las minas) | vapor, cilindro, pistón y rueda | ¿Tren o avión?
 4. La cámara fotográfica | "La primera foto tardó horas" | la luz entra por el agujero y dibuja la imagen al revés | ¿Foto o video?
-5. El teléfono celular | "Pesaba casi un kilo" | el celular de ladrillo desarmado: casi todo batería; la llamada salta de antena en antena | ¿Llamada o mensaje?
-6. La batería | "Todo empezó con una rana" (Galvani y Volta) | discos de dos metales y sal: las cargas pasan de uno al otro | ¿Cuánta batería tenés ahora?
-7. El código QR | "Nació en una fábrica de autos" | los tres cuadrados le dicen a la cámara dónde está y cómo girarlo | ¿Menú en papel o QR?
-8. El microscopio | "Había bichos en su propia boca" (Leeuwenhoek) | una lente chiquita dobla la luz y agranda | ¿Te animarías a mirar?
-9. El paracaídas | "Leonardo lo dibujó. ¿Funcionaba?" | el aire frena la tela; el agujero de arriba la estabiliza | ¿Saltarías: sí o no?
-10. El GPS | "Tu celular escucha relojes en el espacio" | cuatro satélites, cuatro distancias, un punto | ¿GPS o preguntás?
-11. La vacuna | "La pista estaba en una vaca" (Jenner) | el cuerpo aprende la forma y arma la defensa | mandáselo a alguien que odie las agujas
-12. El telescopio | "Vio montañas en la Luna" (Galileo) | dos lentes en un tubo juntan la luz | ¿Luna o Marte?
+5. El teléfono celular | "Diez horas de carga para hablar media hora" | el celular de ladrillo desarmado; la llamada salta de antena en antena | mandáselo a alguien que vive sin batería
+6. La batería | "Una rana muerta movió las patas" (Galvani y Volta) | discos de dos metales y sal: las cargas pasan de uno al otro | ¿Cargás de noche o de a ratos?
+7. El código QR | "Rompé un pedazo: el QR funciona igual" | los tres cuadrados le dicen a la cámara dónde está y cómo girarlo | mandáselo a alguien que odia el menú en QR
+8. El microscopio | "Un país entero vive en tu boca" (Leeuwenhoek) | una lente chiquita dobla la luz y agranda | ¿Mirarías o preferís no saber?
+9. El paracaídas | "Sin este agujero, el paracaídas te revolea" | el aire frena la tela; el agujero de arriba la estabiliza | mandáselo a alguien que saltaría sin pensarlo
+10. El GPS | "Diez kilómetros de error. Por un reloj" | cuatro satélites, cuatro distancias, un punto | ¿GPS o preguntás?
+11. La vacuna | "Más de veinte chicos llevaron la vacuna encima" (expedición Balmis, 1803) | el cuerpo aprende la forma y arma la defensa | mandáselo a alguien que no conocía esta historia
+12. El telescopio | "Galileo no inventó el telescopio" | dos lentes en un tubo juntan la luz | ¿Luna o Marte?
 13. La radio | "Una voz cruzó el aire sin cables" | la antena sacude ondas y otra antena las siente | ¿Radio o Spotify?
 14. La televisión | "La imagen no existe: es un punto" | un haz recorre la pantalla línea por línea | ¿Tele o celular?
 15. El papel | "Escribíamos sobre animales" | fibras sueltas en agua que se enganchan al secarse | ¿Cuaderno o celular?

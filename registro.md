@@ -25,6 +25,7 @@ Los números de cada video están en `metricas.csv`. Punto de partida (2026-12-2
 - E1, desde el 2026-12-27: estilo 3D contra 2D. Se decide con 6 videos 3D de más de 48 h. Meta: abandono promedio menor a 40 % y al menos un comentario o compartido por video.
 ### Cambios hechos
 (anotar fecha, qué se cambió y qué números lo justifican)
+- 2026-12-30, aprobado por Luciano: la escena del gancho pasa de 2 s como máximo a 2,5 s como mínimo, desde el próximo video que se produzca. Los 3 videos con cambio de escena antes de 2,4 s (005, 007, 008) perdieron alrededor del 57 % antes del segundo 3; los 6 que esperan más (002, 003, 004, 006, 009, 010), alrededor del 42 %. Muestra chica: es una pista, no una prueba.
 
 ## Notas de Luciano (instrucciones del dueño, tienen prioridad)
 ### Reglas vigentes (resumen al 2026-12-28)
@@ -35,6 +36,7 @@ Resume las notas de abajo, ya sin contradicciones. Si Luciano agrega una nota m�
 - Música y efectos: en 3D sí, con instrumentos reales y por debajo de la voz. En 2D no.
 - Caption: gancho de 8 palabras o menos, un dato, el cierre, "Así nació · historia de los inventos" y 3 a 5 hashtags.
 - Cierre: un día "elegir entre dos" y otro "Mandáselo a alguien que...". El 009 y el 010 son "elegir entre dos", así que el 011 va con "Mandáselo".
+- Escena del gancho: dura al menos 2,5 s, con la acción empeorando adentro; recién después el primer cambio de escena, y ahí el nombre, el lugar o el año (Luciano, 2026-12-30).
 - Portada: thumb_offset en el momento del texto grande.
 - Publicación: 18:35 de Uruguay, primero Instagram (is_ai_generated true) y después YouTube, máximo 1 por día.
 
@@ -79,7 +81,7 @@ Resume las notas de abajo, ya sin contradicciones. Si Luciano agrega una nota m�
 
 - Instagram (2026-12-22): publicar con is_ai_generated true (etiqueta de contenido hecho con IA), aunque el paso 11 del prompt diga false. Un video nuevo por dia, un invento distinto cada vez, siempre a las 18:35 (Uruguay), para poder analizar la semana completa.
 - Ajustes 2026-12-23 (Luciano): (1) sin barra de progreso abajo; (2) animaciones centradas (ya en el codigo); (3) videos de unos 20 s: 17-21 s en 3D (el maximo de 23,5 s de build.py es solo del formato 2D); (4) Instagram es la prioridad: publicar primero en Instagram y despues en YouTube, 1 video por dia en YouTube (limite de Windsor), sin reintentar mas de 1 vez; (5) los temas salen de inventos.md (lista de Luciano, en orden); (6) retener en el primer segundo: ver "Gancho 1 segundo" abajo.
-- Gancho 1 segundo: la escena 1 dura max 2 s y trae un `slam` de 1 a 3 palabras con la afirmacion mas chocante o una contradiccion o cifra (ej. "SIN PEDALES"); la voz arranca en el segundo 0; la frase 1 tiene como maximo 8 palabras; abrir una pregunta que solo se responde en la ultima escena; cortes visuales cada 2 s; la ultima escena cierra el bucle volviendo a la idea del gancho y termina con el cierre que toque (ver MEJORAS PARA VIRALIDAD, punto 3).
+- Gancho 1 segundo: la escena 1 dura al menos 2,5 s (cambiado el 2026-12-30; antes, 2 s como máximo) y trae un `slam` de 1 a 3 palabras con la afirmacion mas chocante o una contradiccion o cifra (ej. "SIN PEDALES"); la voz arranca en el segundo 0; la frase 1 tiene como maximo 8 palabras; abrir una pregunta que solo se responde en la ultima escena; cortes visuales cada 2 s; la ultima escena cierra el bucle volviendo a la idea del gancho y termina con el cierre que toque (ver MEJORAS PARA VIRALIDAD, punto 3).
 - YouTube (2026-12-23, Luciano): maximo 1 video por dia en YouTube. Antes de subir, mirar el registro: si ya hay un video subido a YouTube con la fecha de hoy (Uruguay), NO intentar subir y anotar "YouTube: omitido (ya hay uno hoy)" con el enlace raw para subir a mano.
 - Reglas de viralidad (2026-12-23, investigacion + datos propios; probar de a una variable por video):
   1. Duracion vigente 17-21 s (15-17 s queda como idea para un experimento futuro) (la gente mira ~7-8 s sin importar el largo: mas corto = mayor % visto).
