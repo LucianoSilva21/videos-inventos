@@ -24,7 +24,7 @@ Leer `~/lemo-opuscar/styles/precise-mechanism/STYLE.md` antes de dibujar.
 - Color = función: amarillo la energía, verde lo que transmite, violeta lo que controla, rojo la pieza protagonista. Lo demás, neutro.
 - Un personaje maniquí en peligro o en acción en el primer segundo. El movimiento arranca antes de 0,3 s.
 - Cambiar el estado de algo cuando la voz lo nombra (en la heladera, las gotas se vuelven verdes al decir "tóxico").
-- Un cambio de plano o de acción cada 2 s. Al menos un plano cercano de la pieza clave funcionando de verdad.
+- La escena del gancho dura al menos 2,5 s: en ese tramo cambia la acción, no el plano. Después, un cambio de plano o de acción cada 2 s. Al menos un plano cercano de la pieza clave funcionando de verdad.
 - Títulos arriba (y 250 a 470), dibujo entre 480 y 1285, subtítulos en 1345. Nada importante a menos de 150 px de los costados.
 - El cierre alterna "elegir entre dos" y "Mandáselo a alguien que...", dicho por la voz y escrito en pantalla.
 - Los últimos 0,5 s vuelven al primer cuadro (bucle).
