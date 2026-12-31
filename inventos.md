@@ -5,7 +5,6 @@ Cómo se usa: la tarea diaria toma el PRIMER invento de "Pendientes" que no est�
 ## Pendientes (en orden)
 Formato: invento | gancho del primer segundo | mecanismo que se ve por dentro | cierre
 Del 5 al 12 hay primer cuadro, segundo gancho y fuentes en `ideas/ganchos-013-a-020.md`.
-4. La cámara fotográfica | "La primera foto tardó horas" | la luz entra por el agujero y dibuja la imagen al revés | ¿Foto o video?
 5. El teléfono celular | "Diez horas de carga para hablar media hora" | el celular de ladrillo desarmado; la llamada salta de antena en antena | mandáselo a alguien que vive sin batería
 6. La batería | "Una rana muerta movió las patas" (Galvani y Volta) | discos de dos metales y sal: las cargas pasan de uno al otro | ¿Cargás de noche o de a ratos?
 7. El código QR | "Rompé un pedazo: el QR funciona igual" | los tres cuadrados le dicen a la cámara dónde está y cómo girarlo | mandáselo a alguien que odia el menú en QR
@@ -39,6 +38,7 @@ Del 5 al 12 hay primer cuadro, segundo gancho y fuentes en `ideas/ganchos-013-a-
 - El avión (009, publicado el 2026-12-28)
 - La heladera (010, publicado el 2026-12-29)
 - El motor a vapor (011, publicado el 2026-12-30)
+- La cámara fotográfica (012, publicado el 2026-12-31)
 
 ## Ideas sueltas de Luciano
 (agregá acá lo que se te ocurra)
