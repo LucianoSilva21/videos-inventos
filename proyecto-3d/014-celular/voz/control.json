@@ -1,0 +1,68 @@
+{
+ "l1": {
+  "ok": true,
+  "texto": 1.0,
+  "final": true,
+  "parecido": 0.64,
+  "otra": 0.53,
+  "tono": 3.2,
+  "nota": 1.93,
+  "oyo": "10 horas de carga. ¿Para hablar cuánto?",
+  "intento": 5
+ },
+ "l2": {
+  "ok": true,
+  "texto": 1.0,
+  "final": true,
+  "parecido": 0.68,
+  "otra": 0.6,
+  "tono": 3.6,
+  "nota": 1.95,
+  "oyo": "En 1973, este ladrillo hizo la primera llamada celular.",
+  "intento": 1
+ },
+ "l3": {
+  "ok": true,
+  "texto": 1.0,
+  "final": true,
+  "parecido": 0.61,
+  "otra": 0.5,
+  "tono": 4.4,
+  "nota": 1.84,
+  "oyo": "y a quien llamaron a la competencia.",
+  "intento": 1
+ },
+ "l4": {
+  "ok": true,
+  "texto": 1.0,
+  "final": true,
+  "parecido": 0.77,
+  "otra": 0.52,
+  "tono": 1.0,
+  "nota": 2.07,
+  "oyo": "Tu voz viaja por radio a una antena, caminás y la agarra otra.",
+  "intento": 1
+ },
+ "l5": {
+  "ok": true,
+  "texto": 1.0,
+  "final": true,
+  "parecido": 0.69,
+  "otra": 0.64,
+  "tono": 4.3,
+  "nota": 1.93,
+  "oyo": "Y esas 10 horas de carga alcanzaban para media hora.",
+  "intento": 1
+ },
+ "l6": {
+  "ok": true,
+  "texto": 1.0,
+  "final": true,
+  "parecido": 0.7,
+  "otra": 0.55,
+  "tono": 2.2,
+  "nota": 2.0,
+  "oyo": "Mandáselo a alguien que vive sin batería.",
+  "intento": 1
+ }
+}
