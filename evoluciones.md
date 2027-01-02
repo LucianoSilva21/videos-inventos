@@ -6,7 +6,6 @@ La corrida del mediodía toma el PRIMERO de "Pendientes". Luciano puede agregar,
 
 ## Pendientes (en orden)
 Formato: invento | etapas que se ven | idea de gancho | votación final. Las etapas y los ganchos son una guía SIN VERIFICAR: hay que confirmar cada año y cada dato antes de usarlos.
-2. (EN PROCESO: 015, 2027-01-02, mediodía) El teléfono | de pared, de disco, celular ladrillo, con tapa, pantalla | uno que no te dejaba moverte | ¿disco o tapita?
 3. La tele | caja con pantalla mínima, mueble, tubo a color, plana | se veía más el mueble que la imagen | ¿tubo o plana?
 4. El reloj | de sol, de agua, de torre, de bolsillo, pulsera, digital | uno que de noche no servía | ¿agujas o números?
 5. La plancha | con brasas, de hierro al fuego, eléctrica, a vapor | adentro llevaba brasas prendidas | ¿planchás o arrugado?
@@ -22,6 +21,7 @@ Formato: invento | etapas que se ven | idea de gancho | votación final. Las eta
 
 ## Hechos
 - La bicicleta (013, 2027-01-01)
+- El teléfono (015, 2027-01-02)
 
 ## Cómo se hace
 Vale todo lo de `proyecto-3d/README.md` y `voces/README.md` (duración, controles, voz, gancho de 2,5 s o más, bucle). Copiar `proyecto-3d/evo-01-bicicleta`, no `heladera`. Lo propio de esta línea:
