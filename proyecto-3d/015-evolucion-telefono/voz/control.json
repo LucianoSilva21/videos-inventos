@@ -1,0 +1,68 @@
+{
+ "l1": {
+  "ok": true,
+  "texto": 1.0,
+  "final": true,
+  "parecido": 0.61,
+  "otra": 0.49,
+  "tono": 5.0,
+  "nota": 1.81,
+  "oyo": "alguien podía escuchar todas tus llamadas.",
+  "intento": 1
+ },
+ "l2": {
+  "ok": true,
+  "texto": 1.0,
+  "final": true,
+  "parecido": 0.68,
+  "otra": 0.44,
+  "tono": -0.8,
+  "nota": 1.98,
+  "oyo": "Este teléfono no tenía números, solo una manija.",
+  "intento": 1
+ },
+ "l3": {
+  "ok": true,
+  "texto": 1.0,
+  "final": true,
+  "parecido": 0.61,
+  "otra": 0.49,
+  "tono": 1.0,
+  "nota": 1.91,
+  "oyo": "¿Y quién te atendía? La operadora. Ella te conectaba y podía oír todo.",
+  "intento": 1
+ },
+ "l4": {
+  "ok": true,
+  "texto": 0.98,
+  "final": true,
+  "parecido": 0.74,
+  "otra": 0.6,
+  "tono": 4.4,
+  "nota": 1.95,
+  "oyo": "hasta que llegó el disco. Marcabas voz sin pedirle nada a nadie.",
+  "intento": 1
+ },
+ "l5": {
+  "ok": true,
+  "texto": 1.0,
+  "final": true,
+  "parecido": 0.7,
+  "otra": 0.51,
+  "tono": 5.0,
+  "nota": 1.9,
+  "oyo": "Después, perdió el cable y entró en tu bolsillo.",
+  "intento": 1
+ },
+ "l6": {
+  "ok": true,
+  "texto": 0.97,
+  "final": true,
+  "parecido": 0.67,
+  "otra": 0.48,
+  "tono": 1.7,
+  "nota": 1.94,
+  "oyo": "y voz cual querés, el de tapita o el de manija.",
+  "intento": 4
+ }
+}

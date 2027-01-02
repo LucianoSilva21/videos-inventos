@@ -38,3 +38,7 @@ Vale todo lo de `proyecto-3d/README.md` y `voces/README.md` (duración, controle
 - Instagram (thumb_offset 1000, is_ai_generated true), con los saltos de línea marcados con /: "Esta bici te tiraba de cabeza 🚲 / En 1871, para ir más rápido había que agrandar la rueda. / ¿Cuál probarías: madera o gigante? Votá con una palabra 👇 / Así nació · historia de los inventos / #bicicleta #evolucion #sabiasque #curiosidades #asinacio"
 - YouTube, solo si ese día queda lugar: título "Esta bici te tiraba de cabeza 🚲 #Shorts". Descripción: "De la bici de madera sin pedales de 1817 a la de hoy: cómo la cadena trajo las ruedas chicas y los pies cerca del piso. Así nació · historia de los inventos. #Shorts #bicicleta #historia #inventos"
 - Registro: "línea: evolución, estilo 3D, fondo petróleo oscuro, 19,9 s, con música, voz 7 (mujer), gancho peligro, cierre elegir entre dos".
+
+## Textos del teléfono (015)
+- Instagram (thumb_offset 1400, is_ai_generated true), con los saltos de línea marcados con /: "Alguien podía escuchar todas tus llamadas 👂 / Hacia 1892 el teléfono no tenía números: girabas una manija y una operadora te conectaba. / ¿Vos cuál querés: tapita o manija? Votá con una palabra 👇 / Así nació · historia de los inventos / #telefono #evolucion #sabiasque #curiosidades #asinacio"
+- Registro: "línea: evolución, estilo 3D, fondo azul noche, 19,5 s, con música, voz 8 (hombre), gancho misterio, cierre elegir entre dos".
